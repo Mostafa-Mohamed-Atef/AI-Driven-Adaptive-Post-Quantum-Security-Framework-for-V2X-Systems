@@ -65,7 +65,7 @@ def udp_listener():
         print(f"[{datetime.now().strftime('%H:%M:%S')}] ✓ UDP listener started on port 5008")
         
         while True:
-            data, addr = sock.recvfrom(1024)
+            data, addr = sock.recvfrom(65535)   # CAMs carry a pseudonym certificate (~1 KB in total)
             try:
                 msg = json.loads(data.decode())
 

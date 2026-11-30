@@ -1,166 +1,187 @@
 #!/usr/bin/env python3
 """
-Misbehavior Authority (MA) for V2X SCMS
-Detects and revokes misbehaving vehicles.
-Enhanced with IDS integration for AI-driven alert processing.
+Misbehavior Authority (MA) for the V2X SCMS.
+
+The IDS reports *evidence*; the MA decides. Alerts are stored per pseudonym
+certificate, and a certificate is revoked only when the evidence inside
+REVOCATION_WINDOW_S is independent or sustained:
+
+  * >= 2 reports that come from >= 2 different detection layers
+    (e.g. physics plausibility + ML) or >= 2 different reporters (IDS/RSU), or
+  * >= SUSTAINED_REPORTS reports (the vehicle kept misbehaving across
+    several IDS cool-down periods), or
+  * a report showing a revoked certificate still in use.
+
+Revocations go on the CRL, which the IDS pulls (GET /crl), and are forwarded to
+the PCA in the background. Nothing is sent back to the IDS as a training label:
+IDS alerts are not ground truth.
 """
 
-import os
 import logging
-import requests as req
+import os
+import threading
+import time
+from collections import defaultdict, deque
 from datetime import datetime
-from flask import Flask, request, jsonify
+from typing import Dict, List, Optional
+
+import requests as req
+from flask import Flask, jsonify, request
 
 app = Flask(__name__)
-logging.basicConfig(level=logging.INFO)
+logging.basicConfig(level=logging.INFO, format="%(asctime)s - MA - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
 
-IDS_URL = os.getenv("IDS_URL", "http://ids-service:5010")
+PCA_URL = os.getenv("PCA_URL", "http://pca:5006")
+REVOCATION_WINDOW_S = float(os.getenv("REVOCATION_WINDOW_S", "120"))
+SUSTAINED_REPORTS = int(os.getenv("SUSTAINED_REPORTS", "3"))
+MAX_REPORTS_PER_CERT = 50
 
-# Simulated Certificate Revocation List (CRL)
-crl = []
 
-# IDS alert tracking
-ids_alerts = []
-ids_stats = {
-    "total_ids_alerts": 0,
-    "auto_revocations": 0,
-    "attack_breakdown": {
-        "sybil": 0, "false_data_injection": 0,
-        "replay": 0, "dos": 0, "anomaly": 0,
-        "revoked_certificate": 0,
-    },
-}
+class EvidenceStore:
+    """Per-certificate evidence and the revocation decision. Thread-safe."""
 
-@app.route('/health', methods=['GET'])
+    def __init__(self, window_s: float = REVOCATION_WINDOW_S, sustained: int = SUSTAINED_REPORTS):
+        self.window_s = window_s
+        self.sustained = sustained
+        self.reports: Dict[str, deque] = defaultdict(lambda: deque(maxlen=MAX_REPORTS_PER_CERT))
+        self.crl: List[dict] = []
+        self._revoked = set()
+        self.stats = {"reports_received": 0, "reports_without_certificate": 0,
+                      "revocations": 0, "attack_breakdown": defaultdict(int)}
+        self._lock = threading.Lock()
+
+    def is_revoked(self, cert_id: str) -> bool:
+        return cert_id in self._revoked
+
+    def add_report(self, alert: dict, now: Optional[float] = None) -> dict:
+        """Store one IDS alert; return the decision for its certificate."""
+        now = time.time() if now is None else now
+        cert = alert.get("certificate_id") or ""
+        with self._lock:
+            self.stats["reports_received"] += 1
+            for kind in alert.get("kinds", []) or [alert.get("attack_type", "unknown")]:
+                self.stats["attack_breakdown"][kind] += 1
+            if not cert:
+                self.stats["reports_without_certificate"] += 1
+                return {"status": "recorded", "decision": "no_certificate"}
+            if cert in self._revoked:
+                return {"status": "recorded", "decision": "already_revoked", "certificate_id": cert}
+
+            entry = {"time": now, "reporter": alert.get("reporter", "unknown"),
+                     "layers": list(alert.get("layers", [])), "kinds": list(alert.get("kinds", [])),
+                     "severity": alert.get("severity", "medium"), "score": alert.get("score"),
+                     "vehicle_id": alert.get("vehicle_id"), "alert_id": alert.get("alert_id")}
+            q = self.reports[cert]
+            q.append(entry)
+            while q and now - q[0]["time"] > self.window_s:
+                q.popleft()
+
+            reason = self.revocation_reason(list(q))
+            if reason is None:
+                return {"status": "recorded", "decision": "pending", "certificate_id": cert,
+                        "reports_in_window": len(q)}
+            crl_entry = self._revoke(cert, entry.get("vehicle_id"), reason, list(q), now)
+        threading.Thread(target=_notify_pca, args=(cert,), daemon=True).start()
+        return {"status": "recorded", "decision": "revoked", "certificate_id": cert, "crl_entry": crl_entry}
+
+    def revocation_reason(self, reports: List[dict]) -> Optional[str]:
+        if any("revoked_certificate" in r["kinds"] for r in reports):
+            return "revoked certificate still in use"
+        if len(reports) >= 2:
+            layers = {layer for r in reports for layer in r["layers"]}
+            reporters = {r["reporter"] for r in reports}
+            if len(layers) >= 2:
+                return f"{len(reports)} reports from independent detection layers {sorted(layers)}"
+            if len(reporters) >= 2:
+                return f"{len(reports)} reports from independent reporters {sorted(reporters)}"
+        if len(reports) >= self.sustained:
+            return f"sustained misbehaviour: {len(reports)} reports within {self.window_s:.0f}s"
+        return None
+
+    def revoke_manual(self, cert: str, vehicle_id, reason: str) -> Optional[dict]:
+        with self._lock:
+            if cert in self._revoked:
+                return None
+            return self._revoke(cert, vehicle_id, reason, [], time.time())
+
+    def _revoke(self, cert, vehicle_id, reason, evidence, now) -> dict:
+        entry = {"certificate_id": cert, "vehicle_id": vehicle_id, "reason": reason,
+                 "timestamp": datetime.fromtimestamp(now).isoformat(), "revoked_by": "MA",
+                 "evidence": evidence}
+        self.crl.append(entry)
+        self._revoked.add(cert)
+        self.stats["revocations"] += 1
+        self.reports.pop(cert, None)
+        logger.warning("REVOKED %s (vehicle %s): %s", cert, vehicle_id, reason)
+        return entry
+
+    def snapshot(self) -> dict:
+        with self._lock:
+            return {
+                "pending": {c: list(q) for c, q in self.reports.items() if q},
+                "revoked": len(self._revoked),
+                "stats": dict(self.stats, attack_breakdown=dict(self.stats["attack_breakdown"])),
+                "policy": {"window_s": self.window_s, "sustained_reports": self.sustained},
+            }
+
+
+def _notify_pca(cert: str) -> None:
+    try:
+        req.post(f"{PCA_URL}/revoke_certificate", json={"certificate_id": cert}, timeout=2)
+    except Exception as exc:
+        logger.debug("PCA notification failed for %s: %s", cert, exc)
+
+
+store = EvidenceStore()
+
+
+@app.route("/health", methods=["GET"])
 def health():
     return jsonify({
         "service": "Misbehavior Authority",
         "status": "running",
-        "revoked_certificates": len(crl),
-        "ids_alerts_received": ids_stats["total_ids_alerts"],
+        "revoked_certificates": len(store.crl),
+        "ids_alerts_received": store.stats["reports_received"],
     }), 200
 
-@app.route('/report_misbehavior', methods=['POST'])
-def report_misbehavior():
-    """Report vehicle misbehavior"""
-    data = request.get_json()
-    certificate_id = data.get('certificate_id')
-    vehicle_id = data.get('vehicle_id')
-    reason = data.get('reason', 'unspecified')
-    
-    if not certificate_id:
-        return jsonify({"error": "Missing certificate_id"}), 400
-    
-    # Check if already revoked
-    if any(e["certificate_id"] == certificate_id for e in crl):
-        return jsonify({
-            "status": "already_revoked",
-            "certificate_id": certificate_id,
-        }), 200
 
-    # Add to CRL
-    revocation_entry = {
-        "certificate_id": certificate_id,
-        "vehicle_id": vehicle_id,
-        "reason": reason,
-        "timestamp": datetime.now().isoformat(),
-        "revoked_by": "MA"
-    }
-    
-    crl.append(revocation_entry)
-    
-    logger.warning(f"Revoked certificate {certificate_id} for reason: {reason}")
-
-    try:
-        req.post("http://pca:5006/revoke_certificate",
-                 json={"certificate_id": certificate_id}, timeout=2)
-    except Exception:
-        pass
-    
-    return jsonify({
-        "status": "revoked",
-        "certificate_id": certificate_id,
-        "crl_entry": revocation_entry
-    }), 200
-
-@app.route('/crl', methods=['GET'])
-def get_crl():
-    """Get Certificate Revocation List"""
-    return jsonify({
-        "count": len(crl),
-        "crl": crl
-    }), 200
-
-@app.route('/ids_alert', methods=['POST'])
+@app.route("/ids_alert", methods=["POST"])
 def receive_ids_alert():
-    """
-    Receive an alert from the IDS service.
-    Critical/high-severity alerts trigger automatic certificate revocation.
-    """
-    alert = request.get_json()
-    ids_alerts.append(alert)
-    ids_stats["total_ids_alerts"] += 1
+    """Evidence from the IDS (ids/layers/l4_reporting.py)."""
+    alert = request.get_json(silent=True)
+    if not isinstance(alert, dict):
+        return jsonify({"error": "JSON object required"}), 400
+    return jsonify(store.add_report(alert)), 200
 
-    attack_type = alert.get("attack_type", "unknown")
-    if attack_type in ids_stats["attack_breakdown"]:
-        ids_stats["attack_breakdown"][attack_type] += 1
 
-    severity = alert.get("severity", "low")
-    vehicle_id = alert.get("vehicle_id", "unknown")
+@app.route("/report_misbehavior", methods=["POST"])
+def report_misbehavior():
+    """Direct revocation request (operator or PCA)."""
+    data = request.get_json(silent=True) or {}
+    cert = data.get("certificate_id")
+    if not cert:
+        return jsonify({"error": "Missing certificate_id"}), 400
+    entry = store.revoke_manual(cert, data.get("vehicle_id"), data.get("reason", "unspecified"))
+    if entry is None:
+        return jsonify({"status": "already_revoked", "certificate_id": cert}), 200
+    return jsonify({"status": "revoked", "certificate_id": cert, "crl_entry": entry}), 200
 
-    logger.info(
-        "IDS ALERT [%s] %s — vehicle: %s — %s",
-        severity.upper(), attack_type, vehicle_id,
-        alert.get("description", "")[:80],
-    )
 
-    # Auto-revoke on critical severity and send confirmed label back to IDS
-    if severity == "critical":
-        cert_id = f"cert_{vehicle_id}"
-        if not any(e["certificate_id"] == cert_id for e in crl):
-            crl.append({
-                "certificate_id": cert_id,
-                "vehicle_id": vehicle_id,
-                "reason": f"IDS auto-revocation: {attack_type}",
-                "timestamp": datetime.now().isoformat(),
-                "revoked_by": "MA-IDS",
-            })
-            ids_stats["auto_revocations"] += 1
-            logger.warning(
-                "AUTO-REVOKED certificate %s due to IDS %s alert",
-                cert_id, attack_type,
-            )
+@app.route("/crl", methods=["GET"])
+def get_crl():
+    return jsonify({"count": len(store.crl), "crl": store.crl}), 200
 
-        # Feed confirmed attack back to IDS for adaptive fine-tuning
-        try:
-            req.post(
-                f"{IDS_URL}/api/ids/adapt",
-                json={"vehicle_id": vehicle_id, "label": 1},
-                timeout=2,
-            )
-            logger.info("Sent confirmed attack label to IDS for fine-tuning (vehicle=%s)", vehicle_id)
-        except Exception as exc:
-            logger.debug("Could not notify IDS for fine-tuning: %s", exc)
 
-    elif severity in ("high", "medium"):
-        # High/medium alerts confirmed — still fine-tune but don't revoke
-        try:
-            req.post(
-                f"{IDS_URL}/api/ids/adapt",
-                json={"vehicle_id": vehicle_id, "label": 1},
-                timeout=2,
-            )
-        except Exception:
-            pass
+@app.route("/evidence", methods=["GET"])
+def evidence():
+    return jsonify(store.snapshot()), 200
 
-    return jsonify({"status": "received", "alert_id": ids_stats["total_ids_alerts"]}), 200
 
-@app.route('/ids_stats', methods=['GET'])
+@app.route("/ids_stats", methods=["GET"])
 def get_ids_stats():
-    """Return IDS-related statistics."""
-    return jsonify(ids_stats), 200
+    return jsonify(store.snapshot()["stats"]), 200
 
-if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5004, debug=True)
 
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5004, debug=False, threaded=True)

@@ -1,0 +1,15 @@
+.git
+.claude
+myenv
+env
+venv
+.venv
+dataset
+data
+**/__pycache__
+*.pdf
+*.zip
+*.log
+ids/notebooks
+ids/tests
+ids/experiments/results

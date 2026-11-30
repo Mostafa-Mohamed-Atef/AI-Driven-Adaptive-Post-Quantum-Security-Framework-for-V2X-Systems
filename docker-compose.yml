@@ -80,25 +80,23 @@ services:
     ports:
       - "5004:5004"
 
-  # AI-Driven Intrusion Detection System (IDS)
+  # Layered, evidence-based Intrusion Detection System (IDS)
   ids-service:
     build:
       context: .
       dockerfile: ids/Dockerfile
     volumes:
       - ./ids:/app/ids
-      - ./ids/models/saved:/app/ids/models/saved   # bind mount — Colab models go here
+      - ./ids/artifacts:/app/ids/artifacts   # deploy trained model artifacts (manifest.json + model) here
     depends_on:
       - ma
-      - redis
+      - pca
     environment:
       - MA_URL=http://ma:5004
-      - REDIS_HOST=redis
-      - REDIS_PORT=6379
+      - PCA_URL=http://pca:5006
       - IDS_HTTP_PORT=5010
       - IDS_UDP_PORT=5011
-      - ANOMALY_THRESHOLD=0.65
-      - TRAINING_EPOCHS=50
+      - IDS_API_TOKEN=${IDS_API_TOKEN:-}
     ports:
       - "5010:5010"
       - "5011:5011/udp"
@@ -115,8 +113,7 @@ services:
       - ma
       - ids-service
     environment:
-      - RA_URL=http://ra:5003
-      - MA_URL=http://ma:5004
+      - PCA_URL=http://pca:5006
       - IDS_HOST=ids-service
       - IDS_PORT=5011
       - DASHBOARD_HOST=dashboard
@@ -133,6 +130,28 @@ services:
       - ma
       - ids-service
     environment:
+      - PCA_URL=http://pca:5006
+      - IDS_HOST=ids-service
+      - IDS_PORT=5011
+      - DASHBOARD_HOST=dashboard
+      - DASHBOARD_PORT=5008
+
+  # Misbehaving insider for demos: docker-compose --profile attack up
+  #   ATTACK=reversedHeading ATTACK_START=30 docker-compose --profile attack up
+  vehicle-attacker:
+    build: .
+    command: python vehicles/vehicle.py --id 9
+    profiles: ["attack"]
+    volumes:
+      - ./vehicles:/app/vehicles
+      - ./data/vehicles:/app/data/vehicles
+    depends_on:
+      - pca
+      - ids-service
+    environment:
+      - ATTACK=${ATTACK:-constSpeedOffset}
+      - ATTACK_START=${ATTACK_START:-20}
+      - PCA_URL=http://pca:5006
       - IDS_HOST=ids-service
       - IDS_PORT=5011
       - DASHBOARD_HOST=dashboard
