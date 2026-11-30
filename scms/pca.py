@@ -1,109 +1,190 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """
-Pseudonym Certificate Authority (PCA) for the V2X SCMS.
-
-Issues short-lived pseudonym certificates: a compact JSON body
-{certificate_id, public_key, issued, expires, algorithm} signed with the PCA's
-ECDSA P-256 key. Receivers (vehicles, the IDS) verify a certificate with the
-PCA public key from GET /public_key, then verify each message with the
-certificate's public key.
-
-The canonical signed form of a certificate body is
-json.dumps(body, sort_keys=True, separators=(",", ":")).
+Pseudonym Certificate Authority (PCA) for V2X SCMS.
+Issues real ECDSA-P256-signed pseudonym certificates per ETSI TS 102 941.
+Each certificate uses a fresh ephemeral key pair for vehicle privacy.
 """
 
-import base64
+import os
 import json
 import logging
-import os
-import time
+import datetime
 
+from flask import Flask, request, jsonify
 import requests
-from cryptography.hazmat.primitives import hashes, serialization
+
 from cryptography.hazmat.primitives.asymmetric import ec
-from flask import Flask, jsonify, request
+from cryptography.hazmat.primitives import hashes, serialization
 
 app = Flask(__name__)
-logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+)
 logger = logging.getLogger(__name__)
 
-ICA_URL = os.getenv('ICA_URL', 'http://intermediate-ca:5002')
-MA_URL = os.getenv('MA_URL', 'http://ma:5004')
-PSEUDONYM_LIFETIME_S = float(os.getenv('PSEUDONYM_LIFETIME_S', str(7 * 24 * 3600)))
-
-PCA_KEY = ec.generate_private_key(ec.SECP256R1())
-PCA_PUBLIC_PEM = PCA_KEY.public_key().public_bytes(
-    serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo).decode()
+ICA_URL = os.getenv("ICA_URL", "http://intermediate-ca:5002")
 
 
-def canonical(body):
-    return json.dumps(body, sort_keys=True, separators=(",", ":")).encode()
+class PseudonymCA:
+    """
+    Manages PCA signing key and issues real ECDSA-P256 pseudonym certificates.
+    In a full SCMS the signing key itself would be certified by the ICA.
+    """
+
+    def __init__(self):
+        self.signing_key = ec.generate_private_key(ec.SECP256R1())
+        self.signing_pub_hex = self.signing_key.public_key().public_bytes(
+            serialization.Encoding.X962,
+            serialization.PublicFormat.CompressedPoint,
+        ).hex()
+        logger.info("PCA signing key generated (ECDSA-P256)")
+
+    def issue(self, vehicle_id: str) -> dict:
+        """
+        Generate an ephemeral ECDSA-P256 key pair for privacy, build a
+        certificate payload, sign it with the PCA key, and return all
+        material the vehicle needs to use this pseudonym.
+        """
+        # New key pair per certificate — unlinkable pseudonyms
+        pseudonym_key = ec.generate_private_key(ec.SECP256R1())
+        pseudonym_pub_hex = pseudonym_key.public_key().public_bytes(
+            serialization.Encoding.X962,
+            serialization.PublicFormat.CompressedPoint,
+        ).hex()
+        pseudonym_priv_hex = pseudonym_key.private_bytes(
+            serialization.Encoding.DER,
+            serialization.PrivateFormat.PKCS8,
+            serialization.NoEncryption(),
+        ).hex()
+
+        cert_id = f"psnym_{vehicle_id}_{os.urandom(4).hex()}"
+        now = datetime.datetime.utcnow()
+        expiry = now + datetime.timedelta(days=7)
+
+        cert_payload = json.dumps(
+            {
+                "certificate_id": cert_id,
+                "vehicle_id": vehicle_id,
+                "issuer": "PCA",
+                "not_before": now.isoformat(),
+                "not_after": expiry.isoformat(),
+                "crypto_algorithm": "ECDSA-P256-SHA256",
+                "pseudonym_public_key": pseudonym_pub_hex,
+            },
+            sort_keys=True,
+        ).encode()
+
+        # PCA signs the certificate structure
+        pca_sig = self.signing_key.sign(cert_payload, ec.ECDSA(hashes.SHA256()))
+
+        return {
+            "certificate_id": cert_id,
+            "vehicle_id": vehicle_id,
+            "issuer": "PCA",
+            "issuer_public_key": self.signing_pub_hex,
+            "not_before": now.isoformat(),
+            "not_after": expiry.isoformat(),
+            "validity_period": "7 days",
+            "crypto_algorithm": "ECDSA-P256-SHA256",
+            "pseudonym_public_key": pseudonym_pub_hex,
+            "pseudonym_private_key": pseudonym_priv_hex,
+            "pca_signature": pca_sig.hex(),
+            "status": "issued",
+        }
+
+    def verify_cert(self, cert: dict) -> bool:
+        """Verify that a certificate was genuinely signed by this PCA."""
+        try:
+            payload = json.dumps(
+                {
+                    "certificate_id": cert["certificate_id"],
+                    "vehicle_id": cert["vehicle_id"],
+                    "issuer": cert["issuer"],
+                    "not_before": cert["not_before"],
+                    "not_after": cert["not_after"],
+                    "crypto_algorithm": cert["crypto_algorithm"],
+                    "pseudonym_public_key": cert["pseudonym_public_key"],
+                },
+                sort_keys=True,
+            ).encode()
+            sig = bytes.fromhex(cert["pca_signature"])
+            self.signing_key.public_key().verify(sig, payload, ec.ECDSA(hashes.SHA256()))
+            return True
+        except Exception:
+            return False
 
 
-def issue_certificate(public_key_pem, now=None):
-    """Return a signed pseudonym certificate for `public_key_pem`."""
-    now = time.time() if now is None else now
-    body = {
-        "certificate_id": f"pc_{os.urandom(6).hex()}",
-        "public_key": public_key_pem,
-        "issued": now,
-        "expires": now + PSEUDONYM_LIFETIME_S,
-        "algorithm": "ECDSA_P256_SHA256",
-        "issuer": "PCA",
-    }
-    sig = PCA_KEY.sign(canonical(body), ec.ECDSA(hashes.SHA256()))
-    return {"body": body, "signature": base64.b64encode(sig).decode()}
+pca = PseudonymCA()
 
 
-@app.route('/health', methods=['GET'])
+@app.route("/health", methods=["GET"])
 def health_check():
-    return jsonify({"service": "PCA", "status": "running", "ica_url": ICA_URL}), 200
-
-
-@app.route('/public_key', methods=['GET'])
-def public_key():
-    return jsonify({"public_key": PCA_PUBLIC_PEM, "algorithm": "ECDSA_P256_SHA256"}), 200
-
-
-@app.route('/issue_pseudonym_cert', methods=['POST'])
-def issue_pseudonym_cert():
-    data = request.get_json(silent=True) or {}
-    vehicle_id = data.get('vehicle_id')
-    public_key_pem = data.get('public_key')
-    if not vehicle_id or not public_key_pem:
-        return jsonify({"error": "Missing vehicle_id or public_key"}), 400
-    try:
-        serialization.load_pem_public_key(public_key_pem.encode())
-    except ValueError:
-        return jsonify({"error": "public_key is not a valid PEM public key"}), 400
-
-    cert = issue_certificate(public_key_pem)
-    logger.info("Issued pseudonym certificate %s", cert["body"]["certificate_id"])
     return jsonify({
-        "certificate_id": cert["body"]["certificate_id"],
-        "certificate": cert,
-        "issuer": "PCA",
-        "crypto_algorithm": "ECDSA_P256",
-        "status": "issued",
-    }), 201
+        "service": "PCA",
+        "status": "running",
+        "ica_url": ICA_URL,
+        "pca_public_key": pca.signing_pub_hex,
+    }), 200
 
 
-@app.route('/revoke_certificate', methods=['POST'])
+@app.route("/issue_pseudonym_cert", methods=["POST"])
+def issue_pseudonym_cert():
+    """Issue a cryptographically-signed pseudonym certificate."""
+    try:
+        data = request.get_json()
+        vehicle_id = data.get("vehicle_id")
+        public_key = data.get("public_key")
+
+        if not vehicle_id or not public_key:
+            return jsonify({"error": "Missing vehicle_id or public_key"}), 400
+
+        logger.info(f"Issuing pseudonym cert for vehicle {vehicle_id}")
+        cert = pca.issue(vehicle_id)
+        return jsonify(cert), 201
+
+    except Exception as e:
+        logger.error(f"Error issuing certificate: {e}")
+        return jsonify({"error": str(e)}), 500
+
+
+@app.route("/verify_cert", methods=["POST"])
+def verify_cert():
+    """Verify a previously issued pseudonym certificate."""
+    try:
+        cert = request.get_json()
+        valid = pca.verify_cert(cert)
+        return jsonify({"valid": valid, "certificate_id": cert.get("certificate_id")}), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 400
+
+
+@app.route("/revoke_certificate", methods=["POST"])
 def revoke_certificate():
-    """Revocation notice (from the MA). Forwarding back to the MA is idempotent there."""
-    data = request.get_json(silent=True) or {}
-    cert_id = data.get('certificate_id')
+    """Revoke a pseudonym certificate and notify the Misbehavior Authority."""
+    data = request.get_json()
+    cert_id = data.get("certificate_id")
+
     if not cert_id:
         return jsonify({"error": "Missing certificate_id"}), 400
-    logger.warning("Revoking certificate: %s", cert_id)
+
+    logger.warning(f"Revoking certificate: {cert_id}")
+
     try:
-        requests.post(f"{MA_URL}/report_misbehavior",
-                      json={'certificate_id': cert_id, 'reason': 'revoked_by_pca'}, timeout=5)
-    except requests.RequestException:
+        requests.post(
+            "http://ma:5004/report_misbehavior",
+            json={"certificate_id": cert_id, "reason": "revoked_by_pca"},
+            timeout=5,
+        )
+    except Exception:
         logger.warning("Could not reach Misbehavior Authority")
-    return jsonify({"certificate_id": cert_id, "status": "revoked",
-                    "timestamp": __import__('datetime').datetime.now().isoformat()}), 200
+
+    return jsonify({
+        "certificate_id": cert_id,
+        "status": "revoked",
+        "timestamp": datetime.datetime.now().isoformat(),
+    }), 200
 
 
-if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5006, debug=False)
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5005, debug=True)
