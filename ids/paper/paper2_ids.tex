@@ -1,0 +1,881 @@
+%% Paper 2 — layered, evidence-based, safely adaptive IDS for a post-quantum aware V2X SCMS
+%% E-JUST 2026. Compile: pdflatex -> bibtex -> pdflatex x2 (e.g. on Overleaf).
+%% Every number in this file comes from ids/experiments/results/ (see the
+%% comment next to each table for the source file).
+
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+
+\tikzset{
+  layer/.style = {rectangle, draw, rounded corners, fill=blue!8, minimum width=3.9cm,
+                  minimum height=0.52cm, font=\scriptsize, align=center},
+  side/.style  = {rectangle, draw, rounded corners, fill=orange!12, minimum width=2.0cm,
+                  minimum height=0.52cm, font=\scriptsize, align=center},
+  ext/.style   = {rectangle, draw, rounded corners, fill=green!10, minimum width=2.0cm,
+                  minimum height=0.52cm, font=\scriptsize, align=center},
+  arr/.style   = {-{Stealth[length=3pt]}, thick},
+  darr/.style  = {-{Stealth[length=3pt]}, thick, dashed},
+}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\begin{document}
+
+\title{Trust the Signature, Verify the Story:\\
+A Layered, Evidence-Based and Safely Adaptive\\
+Misbehaviour Detection System for Post-Quantum V2X}
+
+\author{
+\IEEEauthorblockN{Mostafa Mohamed Atef\textsuperscript{*},
+                  Ahmed Fikry\textsuperscript{*},
+                  Ebrahim Ramadan Diab\textsuperscript{*},
+                  Mazen Mohamed\textsuperscript{*},
+                  Kareem Kamel Elfiky\textsuperscript{*},
+                  Ahmed Saber Mohamed\textsuperscript{*},
+                  Prof.\ Ahmed \ Arafa \textsuperscript{*}}
+\IEEEauthorblockA{\textsuperscript{*}Faculty of Computer Science and Information Technology,\\
+Egypt-Japan University of Science and Technology (E-JUST), Alexandria, Egypt\\
+\small\{mostafa.atef, ahmed.fikry, ebrahim.torad, mazen.abohanifa, kareem.elfeky, ahmed.yousef\}@ejust.edu.eg\\
+\small samir.elsagheer@ejust.edu.eg}
+}
+
+\maketitle
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{abstract}
+A post-quantum signature proves \emph{who} sent a V2X message, not whether its
+content is true: an insider with a valid pseudonym certificate can still
+broadcast a false position, speed or heading. We present the behavioural layer
+of a post-quantum aware Security Credential Management System (SCMS): a
+layered, evidence-based misbehaviour detection system in which certificate
+checks, physics plausibility checks and a gradient-boosted classifier each
+contribute \emph{evidence}, an evidence-fusion stage raises at most one alert
+per vehicle, and the Misbehavior Authority revokes a certificate only on
+independent or sustained evidence. A road-map prior learned from benign
+traffic lets the model see lies that are physically self-consistent. On VeReMi
+NextGen, under a leakage-free protocol (deduplicated receptions, per-message
+labels, vehicle-disjoint splits, thresholds chosen at a 1\,\% vehicle false-alarm
+target), the model detects $91.3\pm2.4$\,\% of attacker vehicles at a
+$1.1\pm0.9$\,\% false-alarm rate (vehicle AUC $0.991$); the full pipeline revokes
+$76.5$\,\% of non-Sybil attackers with a median of $5.5$\,s per scenario and no
+honest vehicle. Gradient-boosted trees match or beat GRU and Mamba sequence
+models at a fraction of the cost. In a containerised prototype, all 14
+simulated attacks are detected and revoked end to end in about 11\,s without a
+single false alert. Finally, the ML layer adapts safely at run time: a drift
+monitor, a bounded and freezable threshold, a fallback that strips the model's
+authority under confirmed drift, and gated shadow promotion cut false
+revocations of honest vehicles under sensor degradation by 79--85\,\%, while
+attackers that try to poison the adaptation cannot move the threshold.
+\end{abstract}
+
+\begin{IEEEkeywords}
+V2X security, misbehaviour detection, intrusion detection, SCMS, post-quantum
+cryptography, VeReMi, concept drift, safe adaptation, XGBoost
+\end{IEEEkeywords}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Introduction}
+\label{sec:intro}
+
+Connected vehicles broadcast Cooperative Awareness Messages (CAMs) several
+times per second, announcing their position, speed, heading and acceleration.
+Neighbouring vehicles use them for collision warnings and cooperative
+manoeuvres, so a false message is a safety hazard, not only a security one.
+The SCMS~\cite{whyte2013scms,ieee16092} answers the authentication part of
+this problem: every message is signed under a short-lived pseudonym
+certificate. Our companion work~\cite{pqascms2026} makes this layer
+quantum-safe at practical cost by applying CRYSTALS-Dilithium~\cite{ducas2018dilithium,fips204}
+selectively.
+
+Authentication, however, says nothing about \emph{content}. A vehicle that
+holds valid credentials --- a compromised on-board unit, a modified firmware, a
+malicious owner --- signs its lies correctly. Detecting such insiders requires
+checking whether the reported motion is plausible and consistent over time
+and with its surroundings~\cite{vanderheijden2019survey}, and then acting on
+that judgement without revoking honest vehicles.
+
+Machine-learning misbehaviour detectors report very high scores on public
+benchmarks~\cite{boualouache2023survey}, but three gaps separate such scores
+from a deployable system. First, \emph{evaluation}: V2X datasets contain
+traps --- duplicated receptions, scenario-level instead of per-message labels,
+vehicles shared across files --- that inflate results when ignored, a
+well-known failure mode of ML in security~\cite{sommer2010closed,arp2022dos,kaufman2012leakage}.
+We found all of them in an earlier version of our own pipeline. Second,
+\emph{integration}: an alert is not a revocation; the detector must feed a
+revocation authority that tolerates false alarms. Third, \emph{operation}: a
+model deployed on roads it was not trained on, with sensors that degrade, will
+drift~\cite{gama2014drift,lu2019drift}, and naive online adaptation can be
+poisoned by the very attackers it should catch~\cite{biggio2012poisoning}.
+
+This paper addresses all three. Our contributions are:
+\begin{enumerate}
+\item A \textbf{layered, evidence-based IDS} integrated with a post-quantum
+      aware SCMS (Sec.~\ref{sec:arch}): certificate and CRL checks (L0),
+      physics plausibility checks (L1), an XGBoost classifier over a shared
+      feature definition with a road-map prior (L2), evidence fusion (L3) and
+      reporting to a Misbehavior Authority (MA) that revokes only on
+      independent or sustained evidence (L4).
+\item A \textbf{leakage-free evaluation protocol for VeReMi NextGen}
+      (Sec.~\ref{sec:method}) and a quantification of its traps, including a
+      previously unreported labelling error in one scenario.
+\item A \textbf{model study} (Sec.~\ref{sec:results}) showing that, on
+      engineered window features, gradient-boosted trees match or beat GRU and
+      Mamba~\cite{gu2023mamba} sequence models, and that the road-map prior,
+      not the model family, is what detects self-consistent lies.
+\item A \textbf{safe adaptation mechanism} for the ML layer
+      (Sec.~\ref{sec:adapt}) --- drift monitoring, a bounded, rate-limited and
+      freezable threshold, a fallback that reduces the model's authority under
+      confirmed drift, and gated shadow promotion with rollback --- evaluated
+      under sensor drift and poisoning.
+\item An \textbf{end-to-end prototype} (Sec.~\ref{sec:e2e}): SCMS services,
+      IDS, MA and simulated vehicles in containers, with measured
+      attack-to-revocation times, a transfer study from VeReMi to the
+      simulated road, and the finding that training on randomised sensor
+      quality matters more than run-time adaptation.
+\end{enumerate}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Background and Related Work}
+\label{sec:related}
+
+\textbf{SCMS and misbehaviour handling.} In the SCMS~\cite{whyte2013scms}, a
+pseudonym certificate authority (PCA) issues short-lived certificates, linkage
+authorities allow revocation without exposing identity, and a Misbehavior
+Authority (MA) receives misbehaviour reports and decides on revocation,
+distributed through a certificate revocation list (CRL). ETSI standardises the
+report format~\cite{etsi103759}. Paper~1~\cite{pqascms2026} makes the
+credential chain post-quantum aware; this paper supplies the detector whose
+reports the MA consumes.
+
+\textbf{Misbehaviour detection.} Detectors range from plausibility checks on
+single messages to consistency checks over a vehicle's history and its
+neighbours~\cite{vanderheijden2019survey}. The VeReMi dataset~\cite{vanderheijden2018veremi},
+its extension~\cite{kamel2020veremi} built with the F2MD framework~\cite{kamel2020f2md},
+and VeReMi NextGen~\cite{veremi_nextgen} made results comparable, and a large
+body of ML detectors has followed~\cite{boualouache2023survey}. Most report
+message-level scores of a single classifier. We instead evaluate at the
+vehicle level, which is what a revocation decision needs, and we evaluate the
+whole chain to revocation.
+
+\textbf{Pitfalls of ML in security.} Data leakage, sampling bias and
+unrealistic evaluation are common in security ML~\cite{sommer2010closed,arp2022dos,kaufman2012leakage}.
+Sec.~\ref{sec:data} shows how each appears in VeReMi NextGen.
+
+\textbf{Drift and safe adaptation.} Concept drift --- a change in the input
+distribution or its relation to the label --- is the norm for deployed
+models~\cite{gama2014drift,lu2019drift}. Adapting to it online from unlabelled
+traffic is risky in security, because an adversary can poison what the model
+learns from~\cite{biggio2012poisoning}. Our design adapts only a bounded
+decision threshold and the weight of the ML evidence, never the model or the
+physics rules, and learns only from traffic that no layer accuses.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{System and Threat Model}
+\label{sec:threat}
+
+Vehicles broadcast CAMs at 1\,Hz, each signed with ECDSA under a PCA-issued
+pseudonym certificate that is attached to the message; DENMs use the
+post-quantum scheme of Paper~1~\cite{pqascms2026}. An IDS instance runs at a
+road-side unit (RSU), hears the messages in its range, and reports to the MA.
+
+\textbf{Adversary.} The main adversary is an \emph{insider}: a vehicle with
+valid credentials that falsifies the content of its own messages --- position,
+speed, heading, acceleration, timing and message rate --- or impersonates
+additional vehicles (Sybil), the 14 attack types of VeReMi
+NextGen~\cite{veremi_nextgen}. An \emph{outsider} who alters messages in
+transit, or forges them, is caught by signature verification (L0); forged
+messages are alerted but never lead to revocation, because they prove nothing
+about the certificate holder. Attackers may also try to manipulate the
+adaptation mechanism (Sec.~\ref{sec:adapt}) by flooding it with traffic that
+only the ML layer flags.
+
+\textbf{Out of scope.} Physical-layer evidence (signal strength, time of
+flight), which is the only reliable way to detect pure message delays;
+collusion between many attackers that report consistent false positions; and
+compromise of the SCMS itself.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Architecture}
+\label{sec:arch}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=0.16cm]
+  \node[ext]   (veh)  {Vehicles (CAM/DENM)};
+  \node[layer, below=0.30cm of veh] (parse) {Parse \& units (schema)};
+  \node[layer, below=of parse] (l0) {L0: certificate, signature, CRL};
+  \node[layer, below=of l0]    (feat) {Features: 21 per message, 85 per window\\+ road-map prior};
+  \node[layer, below=of feat]  (l1) {L1: physics plausibility checks};
+  \node[layer, below=of l1]    (l2) {L2: XGBoost score $\geq \tau$};
+  \node[layer, below=of l2]    (l3) {L3: evidence fusion (one alert/vehicle)};
+  \node[layer, below=of l3]    (l4) {L4: asynchronous report};
+  \node[ext,   below=0.30cm of l4] (ma) {Misbehavior Authority\\(independent evidence $\Rightarrow$ revoke)};
+  \node[side,  right=0.45cm of l2] (ad) {Safe adaptation:\\drift, bounded $\tau$,\\fallback, shadow};
+  \node[ext,   left=0.45cm of l0]  (pca) {PCA\\(public key)};
+  \draw[arr] (veh) -- (parse);
+  \draw[arr] (parse) -- (l0); \draw[arr] (l0) -- (feat); \draw[arr] (feat) -- (l1);
+  \draw[arr] (l1) -- (l2); \draw[arr] (l2) -- (l3); \draw[arr] (l3) -- (l4); \draw[arr] (l4) -- (ma);
+  \draw[darr] (ad) -- (l2);
+  \draw[darr] (l3.east) -| (ad.south);
+  \draw[darr] (pca) -- (l0);
+  \draw[darr] (ma.west) -- ++(-2.55,0) |- node[pos=0.25, left, font=\scriptsize]{CRL} (l0.west);
+\end{tikzpicture}
+\caption{The IDS. Every layer contributes evidence; only the MA revokes.
+The adaptation component changes only the ML threshold and the weight of ML
+evidence.}
+\label{fig:arch}
+\end{figure}
+
+Fig.~\ref{fig:arch} shows the pipeline. A UDP listener stamps each message
+with its receive time and places it in a bounded queue; a single worker runs
+the layers in order, so per-vehicle state needs no locks. All quantities use
+one set of units: position in metres east/north of a local origin, speed in
+m/s, heading in compass degrees, acceleration in m/s$^2$, time in seconds.
+Malformed messages are rejected, never clamped: an implausible value is
+evidence, not noise.
+
+\subsection{Evidence}
+Each layer emits \emph{evidence}: a kind (e.g.\ \texttt{heading\_mismatch}), a
+weight --- \emph{strong} ($w=1$, enough to alert alone) or \emph{weak}
+($w=0.5$, needs corroboration) --- a human-readable detail and the layer that
+produced it. Evidence, not a classifier output, is the unit the system
+reasons about, which keeps every alert explainable.
+
+\subsection{L0: cryptographic checks}
+The IDS verifies the PCA signature on the attached pseudonym certificate, the
+message signature under that certificate, and the certificate's absence from
+the CRL, which it pulls from the MA in the background. A message that fails a
+signature check is alerted under an \texttt{unauthenticated} identity, carries
+no certificate (so the MA cannot revoke anyone on its basis), and is kept out
+of the behavioural state of the vehicle it claims to be.
+
+\subsection{Features and the road-map prior}
+One feature extractor serves both training and the live service, so the two
+cannot diverge. For every message it computes 21 features: the claimed speed
+and acceleration, latency, beacon interval, the four claimed confidence
+values, displacement since the previous message, the kinematic prediction
+error, the consistency between claimed and position-derived speed, heading and
+acceleration, speed and heading changes, the number of and distance to
+neighbours heard recently, and three road-map features. Windows over up to the
+last 20 messages of the vehicle, available from its first message, aggregate
+each feature by mean, standard deviation, maximum and last value, plus the
+history length: 85 features.
+
+The \emph{road-map prior} is a grid of 5\,m cells learned from benign traffic.
+Each cell stores the number of messages, a 16-bin histogram of headings, and
+how many vehicles first appeared there. For a message it yields the traffic
+density around the position, the angular distance from the heading to the
+nearest common lane direction, and the local entry rate. This turns
+physically self-consistent lies --- a constant position offset that places a
+car beside the road, a Sybil ghost that appears in the middle of a lane ---
+into visible anomalies. The map comes from the reference traffic of the
+deployment road, the geometry an RSU would be configured with; it holds no
+speed information, so it cannot leak vehicle behaviour into the features.
+
+\subsection{L1: physics plausibility}
+Deterministic checks compare the message with the previous one of the same
+vehicle and with its neighbours: maximum speed and acceleration, kinematic
+prediction error, claimed versus position-derived speed, heading and
+acceleration, beacon rate, overlap with another vehicle's position, latency
+and future timestamps, and replayed signatures. Thresholds were calibrated on
+benign VeReMi traffic.
+
+\subsection{L2: the classifier}
+An XGBoost model~\cite{chen2016xgboost} scores each 85-feature window; a score
+$s \ge \tau$ yields strong evidence \texttt{ml\_anomaly}. The deployed artefact
+carries a manifest with the exact feature list, and the service refuses a
+model whose features differ from the extractor's.
+
+\subsection{L3: evidence fusion}
+Evidence is accumulated per sender over a 10\,s window. The fused score is
+\begin{equation}
+S = \sum_{k \notin C} \max_{e \in E_k} \tilde w(e) \;+\; \sum_{k \in C} \sum_{e \in E_k} w(e),
+\label{eq:fusion}
+\end{equation}
+where $E_k$ is the window's evidence of kind $k$ and $C$ the kinds whose
+repetition is itself the attack (flooding, sustained acceleration lies). A
+weak kind that keeps firing therefore counts once and needs a \emph{different}
+kind to corroborate it --- sensor noise does not add up to an alert --- unless
+it is \emph{sustained}: present in at least 8 messages and 80\,\% of the
+sender's messages in the window, in which case $\tilde w=\max(w,1)$. Noise is
+intermittent; a lie that never stops is not. When $S\ge1$ one alert is
+raised, listing all contributing evidence, and the sender is quiet for 10\,s.
+When a sender's certificate changes, its evidence window restarts: evidence
+belongs to the certificate it was observed under.
+
+\subsection{L4 and the Misbehavior Authority}
+Alerts are posted asynchronously to the MA, which stores them per certificate
+and revokes when, within 120\,s, it has (i) reports from two different
+detection layers, (ii) reports from two different reporters, (iii) three
+reports, or (iv) evidence that a revoked certificate is still in use. A single
+alert never revokes.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Safe Adaptation of the ML Layer}
+\label{sec:adapt}
+
+A model trained on one road and one sensor fleet will meet others. The
+adaptation component (Algorithm~\ref{alg:adapt}) lets the ML layer follow such
+changes without giving an attacker a lever. Its scope is deliberately narrow:
+it changes only the ML threshold $\tau$ and the weight of ML evidence. The
+model, the physics thresholds, the fusion rules and the MA policy never change
+at run time.
+
+\textbf{Reference.} At deployment, benign traffic of the deployment road is
+replayed through the same sampling code that runs live, recording the 90th
+percentile $q_{\text{ref}}$ of benign scores (in logit units) and the
+distribution of seven window features (kinematic error, speed, heading and
+acceleration consistency, lane-direction deviation, neighbour count, speed).
+Building the reference any other way --- e.g.\ from all messages --- produced
+a spurious shift on unchanged traffic in our first version.
+
+\textbf{Benign sample.} A vehicle is \emph{presumed benign} if no physics or
+crypto evidence has been raised against it for 60\,s and it was never part of
+a corroborated alert (two layers, or crypto). Each such vehicle contributes
+only its 10 latest scores; vehicles that the model flags on most of their
+messages are left out, since they are either attackers or already alerted.
+Vehicles not heard for 600\,s drop out.
+
+\textbf{Drift monitor.} Every 30\,s the population stability index
+$\mathrm{PSI}=\sum_i (p_i-r_i)\ln(p_i/r_i)$ is computed per watched feature
+between the live sample ($p$) and the reference ($r$) over ten
+reference-quantile bins; the worst feature gives the status: stable,
+warning ($\ge0.10$) or drift ($\ge0.25$). It requires at least 30 vehicles.
+
+\textbf{Bounded threshold.} The score shift $\Delta$ is the median, over the
+last five updates, of $Q_{0.9}(\text{live logits})-q_{\text{ref}}$. If
+$|\Delta|<0.5$ it is treated as sampling noise. Otherwise the target is
+$\operatorname{logit}\tau^\star=\operatorname{logit}\tau_0+\operatorname{clip}(\Delta,-0.5,+2)$
+around the trained threshold $\tau_0$, approached in steps of at most 0.25
+logit per update. Adaptation is \emph{frozen} while at least 15\,\% of recent
+vehicles are under corroborated alerts (an attack is in progress), or while
+fewer than 30 presumed-benign vehicles are available.
+
+\textbf{Fallback.} If drift is confirmed and at least 30\,\% of the
+uncorroborated vehicles heard in the last 120\,s were flagged by the model at
+all (normally about 1\,\%), the model is out of its depth: ML evidence drops
+to weak weight, so it can only corroborate physics evidence. Full weight
+returns after four consecutive calm updates.
+
+\textbf{Shadow promotion.} A candidate model scores the same live windows
+without producing evidence. On an operator's request it replaces the active
+model only if a gate passes: at least 2{,}000 messages scored; a flag rate on
+presumed-benign messages at most $1.2\times$ the active model's (+0.1
+percentage point); at least 95\,\% of the active model's flag rate on vehicles
+with corroborated alerts; and the same road map. Promotion is reversible
+(rollback), and every threshold change, fallback and promotion is logged.
+
+\begin{algorithm}[t]
+\caption{Adaptation update (every 30\,s of traffic)}
+\label{alg:adapt}
+\begin{algorithmic}[1]
+\STATE $V \leftarrow$ uncorroborated vehicles heard in the last 600\,s
+\IF{$|V| < 30$} \STATE state $\leftarrow$ insufficient data; \textbf{return} \ENDIF
+\STATE drift $\leftarrow$ PSI(features of $V$, reference)
+\STATE $f \leftarrow$ share of $V$ heard in 120\,s with any score $\ge \tau$
+\STATE fallback $\leftarrow$ (drift and $f\ge0.3$) \textbf{or} (fallback and not 4 calm updates)
+\STATE $B \leftarrow \{v\in V : \operatorname{median}(\text{scores}_v) < \tau\}$
+\IF{$|B|<30$ \textbf{or} corroborated share $\ge 0.15$} \STATE \textbf{return} (frozen) \ENDIF
+\STATE $\Delta \leftarrow \operatorname{median}_5\big(Q_{0.9}(\text{logits of }B)-q_{\text{ref}}\big)$
+\STATE $\Delta \leftarrow 0$ \textbf{if} $|\Delta|<0.5$
+\STATE $t^\star \leftarrow \operatorname{logit}\tau_0+\operatorname{clip}(\Delta,-0.5,2)$
+\STATE $\tau \leftarrow \sigma\big(\operatorname{logit}\tau+\operatorname{clip}(t^\star-\operatorname{logit}\tau,-0.25,0.25)\big)$; log the change
+\end{algorithmic}
+\end{algorithm}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Evaluation Methodology}
+\label{sec:method}
+
+\subsection{VeReMi NextGen and its traps}
+\label{sec:data}
+We use the highway part of VeReMi NextGen~\cite{veremi_nextgen}: 15 scenario
+files (benign traffic and 14 attacks) with 619{,}097 logged receptions. The
+same benign traffic of 482 real vehicles is replayed in every file, with a
+share of vehicles turned into attackers; the Sybil scenario adds 18{,}513
+ghost identities. Four properties of the data change results if ignored:
+\begin{enumerate}
+\item \textbf{Duplicate receptions.} About 49\,\% of rows are the same
+      broadcast logged by two receivers ($\approx$300\,ns apart). A single IDS
+      hears each broadcast once, so we keep the first reception (315{,}261
+      messages remain). Without this step, calibrating physics thresholds and
+      splitting data are both distorted.
+\item \textbf{Labels.} The scenario name is not the label: only 21.1\,\% of
+      messages are malicious, even in attack files. We use the per-message
+      attacker flag.
+\item \textbf{Units.} Headings are compass degrees and receive times are in
+      nanoseconds; treating them as radians and seconds silently breaks every
+      kinematic feature.
+\item \textbf{Shared vehicles.} Because every file replays the same traffic,
+      a row-level split puts the same vehicle in training and test. We split
+      by vehicle identity (70/10/20\,\%) and report vehicle-level metrics.
+\end{enumerate}
+An earlier version of our own pipeline fell into the first three traps and
+reported a message-level F1 above 0.99; we report only results obtained under
+the protocol below.
+
+We also found a labelling error. Comparing each attack file with the benign
+file row by row (they replay identical traffic), \texttt{suddenConstantSpeed}
+contains 1{,}285 altered messages (frozen speed) labelled benign, against 738
+labelled malicious: 25 ``benign'' vehicles are in fact attacking, 7 of them in
+our test split. The other scenarios show no such error of consequence. We keep
+the official labels in all tables and note where the error matters.
+
+\subsection{Training protocol}
+Training uses deduplicated messages, per-message labels, a vehicle-disjoint
+split, sample weights that balance attack types (Sybil ghosts would otherwise
+dominate), early stopping on the validation set with the booster cut at its
+best iteration, and a road map built from the benign file. The decision
+threshold is chosen from out-of-fold scores (4-fold, grouped by vehicle) so
+that 1\,\% of benign vehicles would be flagged; a threshold chosen on the
+small validation set alone proved unstable. Every experiment is repeated over
+five vehicle splits (three for the deep models), reported as mean $\pm$
+standard deviation.
+
+\subsection{Metrics}
+Revocation acts on vehicles, so the main metrics are vehicle-level:
+\emph{detection rate} (attacker vehicles with at least one alert),
+\emph{false-alarm rate} (benign vehicles with at least one alert), vehicle
+AUC (from the maximum score per vehicle), and the share of vehicles the MA
+would \emph{revoke}, obtained by replaying the pipeline's alerts through the
+MA policy. Sybil ghosts are reported separately, because 18{,}513 one-message
+ghosts would otherwise dominate any average.
+
+\subsection{Pipeline replay and prototype}
+Pipeline results replay the whole deduplicated dataset through the live
+\texttt{IDSPipeline} (all vehicles, because neighbour features need them) and
+score only the held-out test vehicles. The prototype (Sec.~\ref{sec:e2e}) runs
+the SCMS services, the IDS, the MA and simulated vehicles as processes or
+Docker containers. All runs used one laptop CPU (Intel Core i7-6820HQ,
+16\,GB RAM), Python~3.11 and XGBoost~2.1.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Results on VeReMi NextGen}
+\label{sec:results}
+
+\subsection{Detection}
+
+% source: results/xgb_veremi.json (5 vehicle splits)
+\begin{table}[t]
+\caption{XGBoost on held-out VeReMi NextGen vehicles (5 splits, mean $\pm$ std).}
+\label{tab:xgb}
+\centering\footnotesize
+\begin{tabular}{@{}lc@{\hspace{1.2em}}lc@{}}
+\toprule
+\multicolumn{2}{c}{Message level} & \multicolumn{2}{c}{Vehicle level} \\
+\midrule
+F1          & $0.875\pm0.017$ & Detection rate   & $91.3\pm2.4$\,\% \\
+Precision   & $0.992\pm0.014$ & False-alarm rate & $1.1\pm0.9$\,\% \\
+Recall      & $0.784\pm0.031$ & AUC              & $0.991\pm0.002$ \\
+ROC-AUC     & $0.974\pm0.009$ & & \\
+MCC         & $0.856\pm0.017$ & & \\
+Specificity & $0.998\pm0.003$ & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:xgb} gives the classifier alone. At the vehicle level it
+detects 91.3\,\% of attacker traces while alerting on 1.1\,\% of benign ones,
+close to the 1\,\% target the threshold was chosen for. The message-level
+recall of 0.78 is lower by design: once a vehicle is flagged, later messages
+add nothing, and the threshold is chosen for vehicles, not messages. The most
+important features (by gain) are acceleration consistency, the lane-direction
+deviation from the road map, displacement, kinematic error and speed
+consistency --- physics and map, not identity or timing artefacts.
+
+% source: results/xgb_veremi.json (ML alone, per scenario) and
+%         results/sustained_fix/{rules_on,xgb_on}.json (pipeline, held-out senders of split 0)
+\begin{table*}[t]
+\caption{Per attack, held-out vehicles. ML alone: vehicle detection rate (5 splits).
+Pipeline: attacker vehicles detected / revoked under the MA policy (split 0),
+and the median time from a vehicle's first message to revocation.}
+\label{tab:perattack}
+\centering\footnotesize
+\begin{tabular}{@{}lrrcrcrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Rules only (L0+L1)} & \multicolumn{3}{c}{Rules + ML (L0+L1+L2)} & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+Attack & ML alone & detected & revoked & detected & revoked & time to revoke & $n$ \\
+\midrule
+randomPositionOffset       & 100.0\,\% & 100.0\,\% & 15 & 100.0\,\% & 18 & 1.0\,s  & 19 \\
+reversedHeading            & 94.6\,\%  & 100.0\,\% & 16 & 100.0\,\% & 16 & 2.0\,s  & 19 \\
+zeroSpeedReport            & 100.0\,\% & 95.8\,\%  & 15 & 100.0\,\% & 23 & 2.0\,s  & 24 \\
+randomSpeedOffset          & 100.0\,\% & 100.0\,\% & 12 & 100.0\,\% & 15 & 3.0\,s  & 17 \\
+dosAttack                  & 100.0\,\% & 100.0\,\% & 12 & 100.0\,\% & 15 & 0.3\,s  & 17 \\
+accelerationMultiplication & 98.2\,\%  & 85.0\,\%  & 8  & 100.0\,\% & 17 & 5.0\,s  & 20 \\
+feignedBraking             & 99.3\,\%  & 79.3\,\%  & 14 & 100.0\,\% & 24 & 6.0\,s  & 29 \\
+constantPositionOffset     & 98.2\,\%  & 0.0\,\%   & 0  & 95.7\,\%  & 20 & 13.0\,s & 23 \\
+dataReplay                 & 74.4\,\%  & 94.1\,\%  & 10 & 94.1\,\%  & 12 & 9.5\,s  & 17 \\
+suddenStop                 & 76.8\,\%  & 93.3\,\%  & 1  & 93.3\,\%  & 7  & 17.0\,s & 15 \\
+suddenConstantSpeed        & 79.8\,\%  & 88.9\,\%  & 5  & 88.9\,\%  & 7  & 30.0\,s & 9 \\
+positionMirroring          & 64.3\,\%  & 8.0\,\%   & 0  & 72.0\,\%  & 15 & 16.0\,s & 25 \\
+timeDelayAttack            & 3.9\,\%   & 0.0\,\%   & 0  & 7.7\,\%   & 0  & ---     & 13 \\
+\midrule
+All except Sybil           & ---       & 70.9\,\%  & 108 (43.7\,\%) & 90.7\,\% & 189 (76.5\,\%) & 5.5\,s$^\dagger$ & 247 \\
+Sybil ghosts               & 91.7\,\%  & 0.0\,\%   & ---  & 92.2\,\% & ---$^\ddagger$ & --- & 3{,}706 \\
+\midrule
+Benign vehicles alerted    & --- & \multicolumn{2}{c}{1.5\,\% (18 / 1{,}208)} & \multicolumn{3}{c}{1.7\,\% (21 / 1{,}208)} & \\
+Benign vehicles revoked    & --- & \multicolumn{2}{c}{0$^\S$} & \multicolumn{3}{c}{0$^\S$} & \\
+\bottomrule
+\multicolumn{8}{@{}l}{\scriptsize $^\dagger$ median over scenarios of the per-scenario median.
+$^\ddagger$ one message per ghost identity; in the prototype ghosts share the attacker's certificate (Sec.~\ref{sec:e2e}).}\\
+\multicolumn{8}{@{}l}{\scriptsize $^\S$ one vehicle labelled benign is revoked in \texttt{suddenConstantSpeed}; it is one of the mislabelled attackers (Sec.~\ref{sec:data}).}
+\end{tabular}
+\end{table*}
+
+\subsection{What each layer contributes}
+Table~\ref{tab:perattack} replays the full pipeline. The physics rules alone
+already detect 70.9\,\% of non-Sybil attacker vehicles, at a 1.5\,\% benign
+false-alarm rate. Adding the classifier raises detection to 90.7\,\% for
++0.2 points of false alarms, and raises the share the MA actually revokes from
+43.7\,\% to 76.5\,\%. The median time to revocation drops from 18.5\,s to
+5.5\,s. The gain in revocations is larger than the gain in detection because the MA's
+``two independent layers'' rule applies as soon as ML and physics agree, while
+rules alone must wait for three reports. The classifier is decisive exactly
+where the lie is self-consistent: \texttt{constantPositionOffset} (0\,\% $\to$
+95.7\,\%), \texttt{positionMirroring} (8\,\% $\to$ 72\,\%) and Sybil ghosts
+(0\,\% $\to$ 92\,\%). These are the attacks the road map exposes.
+
+No honest vehicle is revoked. The benign false-alarm rate is inflated in two
+scenarios: \texttt{suddenConstantSpeed} (5.7\,\%), which drops to 1.2\,\% once
+the mislabelled attackers of Sec.~\ref{sec:data} are counted as attackers, and
+the Sybil scenario (4.1\,\% with ML), where honest vehicles drive among
+thousands of ghosts.
+
+\texttt{timeDelayAttack} remains undetected: the attacker sends its true,
+internally consistent messages a few seconds late, which no content-based
+detector can distinguish without physical-layer timing; we do not claim to
+detect it.
+
+The rule for sustained weak evidence (Eq.~\ref{eq:fusion}) leaves false-alarm
+rates unchanged on VeReMi and adds three detected vehicles. It raises
+rules-only revocations from
+100 to 108 vehicles, e.g.\ \texttt{zeroSpeedReport} from 8 to 15 of 24, and
+makes a constant speed offset revocable in the prototype.
+
+\subsection{The road-map prior}
+Building the road map from training vehicles only, instead of the reference
+traffic of the road, lowers vehicle detection from $91.3\pm2.4$ to
+$73.4\pm15.3$\,\%, raises false alarms from $1.1\pm0.9$ to $5.4\pm4.7$\,\%, and
+lowers vehicle AUC from 0.991 to 0.950. Test vehicles on stretches of road
+that training vehicles never covered look off-road. The map is part of the
+deployment, like the road geometry an RSU is configured with; it must
+describe the whole road.
+
+% source: results/mamba_comparison.json (3 splits)
+\begin{table}[t]
+\caption{Model families on identical splits and features (3 splits). Vehicle
+AUC and attackers detected exclude Sybil ghosts; detection at 1\,\% vehicle
+FAR on the test vehicles. Latency per message on one CPU core.}
+\label{tab:models}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Model & Veh.\ AUC & Attackers & Sybil & Train & ms/msg \\
+\midrule
+XGBoost        & $0.964\pm0.014$ & $85.6\pm6.2$\,\%  & $92.9\pm5.2$\,\%  & 11\,s  & 0.55 \\
+LightGBM       & $0.962\pm0.014$ & $87.0\pm5.2$\,\%  & $93.8\pm2.5$\,\%  & 9\,s   & 1.66 \\
+GRU            & $0.961\pm0.014$ & $79.5\pm15.6$\,\% & $67.4\pm47.8$\,\% & 51\,s  & 2.0 \\
+Mamba + window & $0.958\pm0.014$ & $73.5\pm15.4$\,\% & $82.2\pm8.1$\,\%  & 501\,s & 3.0 \\
+Mamba          & $0.949\pm0.013$ & $60.9\pm18.2$\,\% & $53.1\pm46.8$\,\% & 473\,s & 2.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Model families}
+Table~\ref{tab:models} compares gradient-boosted trees~\cite{chen2016xgboost,ke2017lightgbm}
+on the 85 window features with sequence models on the per-message feature
+sequences: a GRU~\cite{cho2014gru} and Mamba~\cite{gu2023mamba}, a selective
+state-space model, implemented in TensorFlow since the reference
+implementation requires a GPU. A Mamba variant that also receives the window
+features is included. The trees are best or tied on every metric, train
+40--55$\times$ faster than Mamba, and are the most stable across splits.
+Mamba is worse than XGBoost on all three splits ($\Delta$AUC $-0.015$). Giving
+it the engineered features closes most of the gap, which shows that the
+detection power comes from the features rather than the sequence model. With
+windows of at most 20 messages and one-message Sybil ghosts, there is little
+long-range structure for a sequence model to exploit. A single-split screen
+of further models ranked logistic regression (vehicle AUC 0.943), an MLP
+(0.933) and a random forest (0.966) below the boosted trees (0.971). We deploy
+XGBoost for its accuracy, its 0.55\,ms latency and its explainable gain-based
+feature importance.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{From Dataset to Deployment}
+\label{sec:e2e}
+
+\subsection{Prototype}
+The prototype runs the SCMS services of Paper~1 (root and intermediate CAs,
+registration authority, PCA, linkage authorities), the MA, the IDS and a
+dashboard, plus simulated vehicles, each as a container. Vehicles obtain a
+PCA-signed pseudonym certificate, broadcast signed 1\,Hz CAMs and DENMs
+with a simulated post-quantum signature, and drive on a 2.5\,km two-way ring highway (three
+lanes each way, four on-ramps, one speed per lane so that independent
+vehicles never collide). GPS, speed and heading noise and the claimed
+confidence values are matched to benign VeReMi traffic. Any vehicle can run
+one of 14 attacks mirroring VeReMi NextGen (plus message tampering), and logs
+its ground truth.
+
+The simulator also writes its traffic in VeReMi's format. This yields an
+offline dataset of the deployment road --- the same hour of traffic (430
+vehicles) replayed in 12 attack scenarios plus a benign one --- on which the
+unchanged training and evaluation code runs.
+
+% source: results/sim/*.json, results/xgb_sim*.json
+\begin{table}[t]
+\caption{Detectors on the simulated road (held-out vehicles unless noted).
+Revoked = MA policy replay.}
+\label{tab:sim}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Detector & Sensors & Attackers revoked & Honest alerted & Honest revoked \\
+\midrule
+Rules only (all vehicles)             & nominal & 63.7\,\% & 0.0\,\% & 0 \\
+VeReMi model + sim.\ map (all)        & nominal & 85.6\,\% & 0.0\,\% & 0 \\
+VeReMi model + sim.\ map              & nominal & 83.8\,\% & 0.0\,\% & 0 \\
+Model trained on sim.                 & nominal & 99.5\,\% & 0.1\,\% & 0 \\
+Model trained on sim., robust         & nominal & 98.2\,\% & 0.0\,\% & 0 \\
+\midrule
+Model trained on sim.                 & 1--4$\times$ noise & 100\,\% & 80.2\,\% & 652/932 \\
+Model trained on sim., robust         & 1--4$\times$ noise & 98.1\,\% & 1.4\,\%  & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Transfer and robustness}
+Table~\ref{tab:sim} first asks whether the VeReMi model transfers. Given only
+a road map of the simulated road, and no retraining, it raises revocations on
+simulator traffic from 63.7\,\% (rules) to 85.6\,\% without a single honest
+vehicle alerted; constant position offsets go from 0 to 108 of 109 revoked.
+The road-map prior is what makes the model portable: it encodes the road,
+while the classifier encodes physics.
+
+A model trained on simulator traffic with the same protocol is better still
+(99.5\,\% revoked), but it hides a weakness: trained with one fixed sensor
+quality, it alerts on 80\,\% of honest vehicles once sensor noise varies
+between 1 and 4 times nominal, and 652 of 932 would be revoked. Training on
+simulated vehicles whose sensor quality is drawn at random per vehicle
+(domain randomisation~\cite{tobin2017domain}) removes the problem --- 1.4\,\%
+alerted, none revoked --- at a cost of about one point of attacker
+revocations on nominal traffic. This robust model is the one deployed.
+
+% source: results/e2e/*_ml_robust.json, *_ml.json, <attack>.json
+\begin{table}[t]
+\caption{Live end-to-end runs (processes; honest vehicles 1, 2 + attacker 9;
+attack from $t{=}20$\,s). Seconds from the first malicious message to the
+first alert, to revocation by the MA, and to the IDS flagging the revoked
+certificate. Honest vehicles: no alert in any run.}
+\label{tab:e2e}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccc|c@{}}
+\toprule
+ & \multicolumn{3}{c|}{Rules + ML (deployed)} & Rules only \\
+Attack & alert & revoked & CRL hit & revoked \\
+\midrule
+sybil               & 0.0 & 0.1  & 9.1  & 1.3 \\
+feignedBraking      & 0.0 & 10.0 & 20.4 & 21.1 \\
+constPosOffset      & 0.0 & 10.4 & 19.1 & never \\
+dos                 & 0.0 & 10.4 & 19.0 & 20.3 \\
+reversedHeading     & 1.0 & 11.1 & 20.0 & 23.3 \\
+accelMultiplication & 0.0 & 11.2 & 18.5 & 29.1 \\
+constSpeedOffset    & 0.0 & 11.3 & 19.0 & 21.0 \\
+suddenStop          & 0.0 & 11.3 & 19.1 & never \\
+zeroSpeed           & 0.0 & 11.3 & 19.0 & 22.5 \\
+timeDelay           & 0.0 & 11.4 & 19.4 & 21.3 \\
+randomSpeedOffset   & 0.0 & 11.4 & 20.4 & 24.1 \\
+randomPosOffset     & 0.0 & 11.5 & 19.1 & 21.2 \\
+replay$^\dagger$    & 20.0 & 30.4 & 39.0 & 41.1 \\
+tamper (forgery)    & 0.0 & not revoked & --- & not revoked \\
+\bottomrule
+\multicolumn{5}{@{}l}{\scriptsize $^\dagger$ the attacker replays only after recording 20\,s of messages.}\\
+\multicolumn{5}{@{}l}{\scriptsize Rules-only runs were measured on an earlier straight-road version of the simulator.}
+\end{tabular}
+\end{table}
+
+\subsection{End to end}
+Table~\ref{tab:e2e} measures the whole chain: attack, IDS alert, report, MA
+decision, CRL, and the IDS flagging every later message of the revoked
+certificate. With the deployed model all 14 attacks are handled correctly:
+every insider is revoked about 11\,s after its attack starts (two reports from
+independent layers), Sybil ghosts --- which share the attacker's certificate
+--- within 0.1\,s, and the forger is alerted but correctly not revoked. With
+rules only, two self-consistent attacks are never revoked, and revocation
+takes about twice as long. The remaining 8--10\,s to the CRL hit is the IDS's
+10\,s CRL refresh period. Processing takes 2.2--2.4\,ms per message on
+average (p99 8--10\,ms), including signature verification, well within the
+100\,ms budget of V2X safety applications.
+
+In the full Docker deployment, a \texttt{suddenStop} attacker --- invisible to
+the physics rules --- was revoked 11.0\,s after its attack started, and the
+two honest vehicles received no alert during 13 minutes of driving.
+
+Running the system end to end exposed two problems that offline evaluation
+could not. First, the non-robust model raised scattered false flags on honest
+vehicles after several minutes of continuous driving (training trips last
+20--90\,s), which in a Docker run led to two false revocations after about
+6.5 minutes of driving; the
+robust model produces no flag in a 30-minute replay of the same vehicles.
+Second, when a vehicle restarted with a new pseudonym certificate, evidence
+about its revoked certificate was reported under the new one, and the MA
+revoked that too; evidence windows now restart on a certificate change
+(Sec.~\ref{sec:arch}). Pseudonym changes are routine in V2X, so the second bug
+matters well beyond restarts.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Safe Adaptation Under Drift and Poisoning}
+\label{sec:adapt_results}
+
+We stream simulator traffic through the live pipeline in simulated time,
+90\,min per run, with vehicles entering every 8\,s on average and staying
+20--90\,s (676 vehicles, 5\,\% attackers with a random attack each).
+After 30\,min the sensors degrade: \emph{moderate} drift raises GPS noise from
+0.1 to 0.2\,m and heading noise from 2.5 to 3.5$^\circ$; \emph{severe} drift
+(GPS 0.6\,m, heading 10$^\circ$, speed 0.3\,m/s) lies well beyond the robust
+model's training range. In \emph{poisoning} runs, 5, 10 or 20\,\% of vehicles
+run attacks only the ML layer sees (\texttt{constPosOffset},
+\texttt{suddenStop}), trying to push the threshold up. Each run compares the
+static IDS with the adaptive one on identical traffic; only vehicles whose
+whole trip falls after the change are counted.
+
+% source: results/adaptation/adaptation_eval_{xgb_sim,robust_moderate,robust_severe,shadow}.json
+\begin{table}[t]
+\caption{After sensor degradation: honest vehicles alerted and revoked, and
+attackers revoked (of 418 honest and 33 attacker vehicles).}
+\label{tab:adapt}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Model, drift & IDS & Honest alerted & Honest revoked & Attackers revoked \\
+\midrule
+Sim.\ model, moderate    & static   & 85.2\,\% & 270 & 31 \\
+                         & adaptive & 46.2\,\% & \textbf{57} & 29 \\
+Robust model, moderate   & static   & 0.0\,\%  & 0   & 29 \\
+                         & adaptive & 0.0\,\%  & 0   & 29 \\
+Robust model, severe     & static   & 40.4\,\% & 87  & 30 \\
+                         & adaptive & 14.6\,\% & \textbf{13} & 29 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/adaptation_timeline.png}
+\caption{ML threshold over time under drift (dashed: sensors degrade; amber:
+drift detected; red bar: fallback active). The threshold rises within its
+bound and the fallback engages; honest revocations after the change drop from
+270 to 57 (top) and from 87 to 13 (bottom).}
+\label{fig:adapt}
+\end{figure}
+
+\textbf{Drift.} Table~\ref{tab:adapt} and Fig.~\ref{fig:adapt} show the
+result. Drift is detected 11.7\,s after the sensors degrade. For the
+non-robust model the threshold climbs to its bound and the fallback engages
+after 72\,s; honest revocations fall from 270 to 57 (79\,\%). For the robust
+model, moderate drift needs no adaptation at all (no false alarm either way).
+Under severe drift, honest revocations fall from 87 to 13 (85\,\%); the
+fallback engages after 343\,s, because the robust model's false flags are
+scattered across many vehicles rather than concentrated. Adaptation costs one
+or two attackers (29 instead of 30--31 of 33): it trades a little detection
+for far fewer false revocations, and never raises detection.
+
+\textbf{Poisoning.} With 5, 10 and 20\,\% of vehicles flagged only by the ML
+layer, the adaptive IDS behaves exactly like the static one, for both models:
+the threshold is never changed, the fallback never engages, and every such
+attacker is still revoked (e.g.\ 19/19, 35/35 and 65/66 with the robust
+model). The attackers are excluded from the benign sample because the model
+flags them on most of their messages, and they cause no feature drift.
+
+\textbf{Shadow promotion.} With the non-robust model active and the robust
+model in shadow, an operator requested promotion 10\,min into moderate drift.
+Over 17{,}825 messages scored in shadow, the candidate flagged 0.006\,\% of
+presumed-benign messages against 12.2\,\% for the active model, and 94.2\,\%
+of messages from vehicles with corroborated alerts against 97.4\,\% (within
+the 95\,\% requirement). The gate passed. After promotion no honest vehicle
+was alerted (0 of 340) and 22 of 25 attackers were revoked.
+
+\textbf{Lesson.} Robust training did more than run-time adaptation:
+randomising sensor quality removed the false alarms that adaptation could
+only reduce. Adaptation is the safety net for conditions beyond the training
+range, and shadow promotion is how a retrained model enters service without
+risk.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+\textbf{Delays and collusion.} Pure message delays (\texttt{timeDelayAttack})
+need physical-layer evidence. Colluding attackers that report mutually
+consistent false positions defeat neighbour checks; several RSUs reporting
+independently (the MA's ``two reporters'' rule) are the intended counter, and
+remain to be evaluated.
+
+\textbf{Simulation.} The prototype's road and traffic are simulated, and the
+best live model is trained on the same simulator, which makes its task easier
+than VeReMi's; we therefore keep VeReMi as the source of our detection
+claims, and use the simulator for integration, timing, transfer and
+adaptation. The post-quantum DENM signature is simulated in the prototype
+(Paper~1 evaluates its cost).
+
+\textbf{Pseudonym changes.} Per-vehicle windows and evidence restart when a
+certificate changes; an attacker who changes pseudonyms often shortens the
+evidence available against each certificate. Linking pseudonyms belongs to
+the MA and the linkage authorities, not to the IDS.
+
+\textbf{Adaptation.} With fewer than 30 vehicles in range, adaptation stays
+inactive, which is safe but means a small deployment cannot benefit from it.
+The freeze (15\,\%) and fallback (30\,\%) thresholds are design choices, not
+fitted to attack data. An adversary controlling more than 30\,\% of vehicles
+\emph{and} causing feature drift could trigger the fallback; this would only
+reduce the ML layer's authority, not disable detection.
+
+\textbf{Data.} VeReMi NextGen remains a simulation; its labelling error in
+\texttt{suddenConstantSpeed} suggests auditing datasets by comparing attack
+files with the benign replay, which any dataset built this way allows.
+
+% ─────────────────────────────────────────────────────────────────────────────
+\section{Conclusion}
+\label{sec:conclusion}
+
+Post-quantum signatures make V2X identities trustworthy; they cannot make
+messages truthful. We presented the behavioural layer that complements a
+post-quantum aware SCMS. It is a layered, evidence-based IDS in which every
+layer contributes explainable evidence and only the MA revokes, on independent
+or sustained evidence. Under a leakage-free protocol on VeReMi NextGen it
+detects 91.3\,\% of attacker vehicles at a 1.1\,\% false-alarm rate, and its
+pipeline revokes 76.5\,\% of non-Sybil attackers with a median of 5.5\,s and
+no honest vehicle. A road-map prior makes self-consistent lies visible and the
+model portable to a new road. Gradient-boosted trees remain the right model
+for this feature representation. In a containerised prototype every simulated
+attack is revoked end to end in about 11\,s, and safe adaptation reduces false
+revocations under sensor drift by 79--85\,\% without being steerable by
+attackers. Future work: multi-RSU evidence and its effect on collusion,
+physical-layer features for delay attacks, real liboqs Dilithium in the
+prototype, and an adaptive cryptographic policy in which the IDS risk level
+decides which messages require post-quantum signatures.
+
+\section*{Acknowledgment}
+The authors thank the creators of the VeReMi, VeReMi Extension and VeReMi
+NextGen datasets. \todo{funding / acknowledgements}
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs_paper2}
+
+\end{document}
