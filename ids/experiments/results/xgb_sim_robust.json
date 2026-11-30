@@ -1,0 +1,850 @@
+{
+  "experiment": "xgb_veremi",
+  "feature_version": "v4-85",
+  "ids_version": "2.0.0",
+  "map_source": "reference",
+  "max_vehicle_far_target": 0.01,
+  "seeds": 5,
+  "summary": {
+    "overall": {
+      "accuracy": {
+        "mean": 0.9849570960305606,
+        "std": 0.0020346161335623824
+      },
+      "precision": {
+        "mean": 0.9991116839167888,
+        "std": 0.0007734565162020281
+      },
+      "recall": {
+        "mean": 0.9547430669503962,
+        "std": 0.0074031997236409
+      },
+      "f1": {
+        "mean": 0.9764075348698235,
+        "std": 0.0037568411742312257
+      },
+      "roc_auc": {
+        "mean": 0.9889121232881856,
+        "std": 0.00032425071094344213
+      },
+      "mcc": {
+        "mean": 0.9658482338555967,
+        "std": 0.004612975018795551
+      },
+      "specificity": {
+        "mean": 0.9996053117322135,
+        "std": 0.00033567967605895184
+      }
+    },
+    "vehicle": {
+      "detection_rate": {
+        "mean": 0.9968687682166614,
+        "std": 0.003500839593500766
+      },
+      "false_alarm_rate": {
+        "mean": 0.008779031787726278,
+        "std": 0.007177839555795545
+      },
+      "auc": {
+        "mean": 0.9999612355156471,
+        "std": 5.491642738178633e-05
+      }
+    },
+    "per_scenario": {
+      "accelMultiplication": {
+        "recall_mean": 0.9859648773827688,
+        "recall_std": 0.0033110715282510706,
+        "benign_fpr_mean": 0.0003808665357636699,
+        "vehicle_detection_mean": 1.0,
+        "vehicle_detection_std": 0.0,
+        "vehicle_far_mean": 0.008571428571428572
+      },
+      "constPosOffset": {
+        "recall_mean": 1.0,
+        "recall_std": 0.0,
+        "benign_fpr_mean": 0.0004288972754370609,
+        "vehicle_detection_mean": 1.0,
+        "vehicle_detection_std": 0.0,
+        "vehicle_far_mean": 0.008571428571428572
+      },
+      "constSpeedOffset": {
+        "recall_mean": 0.9973452516321679,
+        "recall_std": 0.0007981322607828398,
+        "benign_fpr_mean": 0.0003808665357636699,
+        "vehicle_detection_mean": 1.0,
+        "vehicle_detection_std": 0.0,
+        "vehicle_far_mean": 0.008571428571428572
+      },
+      "dos": {
+        "recall_mean": 0.9978980307872899,
+        "recall_std": 0.0002469152302319911,
+        "benign_fpr_mean": 0.0003808665357636699,
+        "vehicle_detection_mean": 1.0,
+        "vehicle_detection_std": 0.0,
+        "vehicle_far_mean": 0.008571428571428572
+      },
+      "feignedBraking": {
+        "recall_mean": 0.9973452516321679,
+        "recall_std": 0.0007981322607828398,
+        "benign_fpr_mean": 0.0003808665357636699,
+        "vehicle_detection_mean": 1.0,
+        "vehicle_detection_std": 0.0,
+        "vehicle_far_mean": 0.008571428571428572
+      },
+      "normal": {
+        "recall_mean": null,
+        "recall_std": null,
+        "benign_fpr_mean": 0.0003016054360399642,
+        "vehicle_detection_mean": null,
+        "vehicle_detection_std": null,
+        "vehicle_far_mean": 0.006386306347989956
+      },
+      "randomPosOffset": {
+        "recall_mean": 0.999533138324707,
+        "recall_std": 0.0003860527399460767,
+        "benign_fpr_mean": 0.0003808665357636699,
+        "vehicle_detection_mean": 1.0,
+        "vehicle_detection_std": 0.0,
+        "vehicle_far_mean": 0.008571428571428572
+      },
+      "randomSpeedOffset": {
+        "recall_mean": 0.9969896960766125,
+        "recall_std": 0.0010729256044921783,
+        "benign_fpr_mean": 0.0003808665357636699,
+        "vehicle_detection_mean": 1.0,
+        "vehicle_detection_std": 0.0,
+        "vehicle_far_mean": 0.008571428571428572
+      },
+      "reversedHeading": {
+        "recall_mean": 0.9918468042618376,
+        "recall_std": 0.007025010702861449,
+        "benign_fpr_mean": 0.0003808665357636699,
+        "vehicle_detection_mean": 1.0,
+        "vehicle_detection_std": 0.0,
+        "vehicle_far_mean": 0.008571428571428572
+      },
+      "suddenStop": {
+        "recall_mean": 0.9887405170974531,
+        "recall_std": 0.014886434266661738,
+        "benign_fpr_mean": 0.0004273457363214203,
+        "vehicle_detection_mean": 1.0,
+        "vehicle_detection_std": 0.0,
+        "vehicle_far_mean": 0.008571428571428572
+      },
+      "sybil": {
+        "recall_mean": 0.8892404624955054,
+        "recall_std": 0.03950657540855254,
+        "benign_fpr_mean": 0.0005234072156682023,
+        "vehicle_detection_mean": 0.9878048780487806,
+        "vehicle_detection_std": 0.013359086768418698,
+        "vehicle_far_mean": 0.014285714285714285
+      },
+      "timeDelay": {
+        "recall_mean": 0.41621843599419855,
+        "recall_std": 0.049127864357888185,
+        "benign_fpr_mean": 0.0004288972754370609,
+        "vehicle_detection_mean": 1.0,
+        "vehicle_detection_std": 0.0,
+        "vehicle_far_mean": 0.008571428571428572
+      },
+      "zeroSpeed": {
+        "recall_mean": 0.9979632348391461,
+        "recall_std": 0.0010636390643158878,
+        "benign_fpr_mean": 0.0003808665357636699,
+        "vehicle_detection_mean": 1.0,
+        "vehicle_detection_std": 0.0,
+        "vehicle_far_mean": 0.008571428571428572
+      }
+    }
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "threshold": 0.9293238520622253,
+      "best_iteration": 55,
+      "train_seconds": 13.7,
+      "inference_ms_per_message": 0.6356,
+      "split": {
+        "train_messages": 279879,
+        "val_messages": 45030,
+        "test_messages": 76122,
+        "train_senders": 532,
+        "test_senders": 152
+      },
+      "test": {
+        "accuracy": 0.986955150941909,
+        "precision": 0.9980612447802744,
+        "recall": 0.9546383909466978,
+        "f1": 0.9758670133910127,
+        "roc_auc": 0.9885523985459235,
+        "mcc": 0.9673840435237211,
+        "specificity": 0.999292080376105,
+        "n": 76122,
+        "positives": 21031
+      },
+      "test_vehicle": {
+        "traces": 1256,
+        "attackers": 324,
+        "detection_rate": 0.9969135802469136,
+        "false_alarm_rate": 0.013948497854077254,
+        "auc": 0.9998576008053833
+      },
+      "per_scenario": {
+        "accelMultiplication": {
+          "attack_messages": 855,
+          "recall": 0.9871345029239766,
+          "benign_fpr": 0.0007190795781399808,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "constPosOffset": {
+          "attack_messages": 855,
+          "recall": 1.0,
+          "benign_fpr": 0.0007190795781399808,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "constSpeedOffset": {
+          "attack_messages": 855,
+          "recall": 0.9988304093567252,
+          "benign_fpr": 0.0007190795781399808,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "dos": {
+          "attack_messages": 8550,
+          "recall": 0.9974269005847953,
+          "benign_fpr": 0.0007190795781399808,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "feignedBraking": {
+          "attack_messages": 855,
+          "recall": 0.9988304093567252,
+          "benign_fpr": 0.0007190795781399808,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "normal": {
+          "attack_messages": 0,
+          "recall": null,
+          "benign_fpr": 0.0005967774020290431,
+          "vehicle_detection": null,
+          "vehicle_far": 0.010869565217391304
+        },
+        "randomPosOffset": {
+          "attack_messages": 855,
+          "recall": 1.0,
+          "benign_fpr": 0.0007190795781399808,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "randomSpeedOffset": {
+          "attack_messages": 855,
+          "recall": 0.9988304093567252,
+          "benign_fpr": 0.0007190795781399808,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "reversedHeading": {
+          "attack_messages": 855,
+          "recall": 1.0,
+          "benign_fpr": 0.0007190795781399808,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "suddenStop": {
+          "attack_messages": 855,
+          "recall": 0.9894736842105263,
+          "benign_fpr": 0.0007190795781399808,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "sybil": {
+          "attack_messages": 3931,
+          "recall": 0.875349783770033,
+          "benign_fpr": 0.0007190795781399808,
+          "vehicle_detection": 0.9878048780487805,
+          "vehicle_far": 0.014285714285714285
+        },
+        "timeDelay": {
+          "attack_messages": 855,
+          "recall": 0.5111111111111111,
+          "benign_fpr": 0.0007190795781399808,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "zeroSpeed": {
+          "attack_messages": 855,
+          "recall": 0.9988304093567252,
+          "benign_fpr": 0.0007190795781399808,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "threshold": 0.8775535225868225,
+      "best_iteration": 75,
+      "train_seconds": 17.7,
+      "inference_ms_per_message": 0.9055,
+      "split": {
+        "train_messages": 275752,
+        "val_messages": 36587,
+        "test_messages": 88692,
+        "train_senders": 532,
+        "test_senders": 152
+      },
+      "test": {
+        "accuracy": 0.9852974338159022,
+        "precision": 1.0,
+        "recall": 0.959979130221281,
+        "f1": 0.9795809714697316,
+        "roc_auc": 0.9894720373760163,
+        "mcc": 0.9685945917724677,
+        "specificity": 1.0,
+        "n": 88692,
+        "positives": 32583
+      },
+      "test_vehicle": {
+        "traces": 1304,
+        "attackers": 368,
+        "detection_rate": 1.0,
+        "false_alarm_rate": 0.0,
+        "auc": 1.0
+      },
+      "per_scenario": {
+        "accelMultiplication": {
+          "attack_messages": 1405,
+          "recall": 0.9886120996441281,
+          "benign_fpr": 0.0,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.0
+        },
+        "constPosOffset": {
+          "attack_messages": 1405,
+          "recall": 1.0,
+          "benign_fpr": 0.0,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.0
+        },
+        "constSpeedOffset": {
+          "attack_messages": 1405,
+          "recall": 0.99644128113879,
+          "benign_fpr": 0.0,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.0
+        },
+        "dos": {
+          "attack_messages": 14050,
+          "recall": 0.9981494661921708,
+          "benign_fpr": 0.0,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.0
+        },
+        "feignedBraking": {
+          "attack_messages": 1405,
+          "recall": 0.99644128113879,
+          "benign_fpr": 0.0,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.0
+        },
+        "normal": {
+          "attack_messages": 0,
+          "recall": null,
+          "benign_fpr": 0.0,
+          "vehicle_detection": null,
+          "vehicle_far": 0.0
+        },
+        "randomPosOffset": {
+          "attack_messages": 1405,
+          "recall": 0.999288256227758,
+          "benign_fpr": 0.0,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.0
+        },
+        "randomSpeedOffset": {
+          "attack_messages": 1405,
+          "recall": 0.99644128113879,
+          "benign_fpr": 0.0,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.0
+        },
+        "reversedHeading": {
+          "attack_messages": 1405,
+          "recall": 0.99644128113879,
+          "benign_fpr": 0.0,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.0
+        },
+        "suddenStop": {
+          "attack_messages": 1405,
+          "recall": 0.997864768683274,
+          "benign_fpr": 0.0,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.0
+        },
+        "sybil": {
+          "attack_messages": 4483,
+          "recall": 0.9223734106625028,
+          "benign_fpr": 0.0,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.0
+        },
+        "timeDelay": {
+          "attack_messages": 1405,
+          "recall": 0.3701067615658363,
+          "benign_fpr": 0.0,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.0
+        },
+        "zeroSpeed": {
+          "attack_messages": 1405,
+          "recall": 0.99644128113879,
+          "benign_fpr": 0.0,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.0
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "threshold": 0.9702922701835632,
+      "best_iteration": 57,
+      "train_seconds": 20.8,
+      "inference_ms_per_message": 0.8097,
+      "split": {
+        "train_messages": 283390,
+        "val_messages": 40946,
+        "test_messages": 76695,
+        "train_senders": 532,
+        "test_senders": 152
+      },
+      "test": {
+        "accuracy": 0.981080904882978,
+        "precision": 1.0,
+        "recall": 0.9406058125255833,
+        "f1": 0.969393996920416,
+        "roc_auc": 0.9890016677579728,
+        "mcc": 0.9566596878863028,
+        "specificity": 1.0,
+        "n": 76695,
+        "positives": 24430
+      },
+      "test_vehicle": {
+        "traces": 1244,
+        "attackers": 313,
+        "detection_rate": 0.9904153354632588,
+        "false_alarm_rate": 0.0,
+        "auc": 0.9999965683263384
+      },
+      "per_scenario": {
+        "accelMultiplication": {
+          "attack_messages": 1019,
+          "recall": 0.9862610402355251,
+          "benign_fpr": 0.0,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.0
+        },
+        "constPosOffset": {
+          "attack_messages": 1019,
+          "recall": 1.0,
+          "benign_fpr": 0.0,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.0
+        },
+        "constSpeedOffset": {
+          "attack_messages": 1019,
+          "recall": 0.9970559371933267,
+          "benign_fpr": 0.0,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.0
+        },
+        "dos": {
+          "attack_messages": 10190,
+          "recall": 0.9979391560353288,
+          "benign_fpr": 0.0,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.0
+        },
+        "feignedBraking": {
+          "attack_messages": 1019,
+          "recall": 0.9970559371933267,
+          "benign_fpr": 0.0,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.0
+        },
+        "normal": {
+          "attack_messages": 0,
+          "recall": null,
+          "benign_fpr": 0.0,
+          "vehicle_detection": null,
+          "vehicle_far": 0.0
+        },
+        "randomPosOffset": {
+          "attack_messages": 1019,
+          "recall": 1.0,
+          "benign_fpr": 0.0,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.0
+        },
+        "randomSpeedOffset": {
+          "attack_messages": 1019,
+          "recall": 0.9970559371933267,
+          "benign_fpr": 0.0,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.0
+        },
+        "reversedHeading": {
+          "attack_messages": 1019,
+          "recall": 0.9803729146221786,
+          "benign_fpr": 0.0,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.0
+        },
+        "suddenStop": {
+          "attack_messages": 1019,
+          "recall": 0.9597644749754661,
+          "benign_fpr": 0.0,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.0
+        },
+        "sybil": {
+          "attack_messages": 4050,
+          "recall": 0.8185185185185185,
+          "benign_fpr": 0.0,
+          "vehicle_detection": 0.9634146341463414,
+          "vehicle_far": 0.0
+        },
+        "timeDelay": {
+          "attack_messages": 1019,
+          "recall": 0.40333660451422965,
+          "benign_fpr": 0.0,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.0
+        },
+        "zeroSpeed": {
+          "attack_messages": 1019,
+          "recall": 0.9970559371933267,
+          "benign_fpr": 0.0,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.0
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "threshold": 0.9300057888031006,
+      "best_iteration": 86,
+      "train_seconds": 26.6,
+      "inference_ms_per_message": 0.7092,
+      "split": {
+        "train_messages": 278478,
+        "val_messages": 38933,
+        "test_messages": 83620,
+        "train_senders": 532,
+        "test_senders": 152
+      },
+      "test": {
+        "accuracy": 0.9861635972255441,
+        "precision": 0.9989000196425064,
+        "recall": 0.957486067178792,
+        "f1": 0.9777547057353252,
+        "roc_auc": 0.9888953108373604,
+        "mcc": 0.9681772296076752,
+        "specificity": 0.9995093228655545,
+        "n": 83620,
+        "positives": 26556
+      },
+      "test_vehicle": {
+        "traces": 1268,
+        "attackers": 335,
+        "detection_rate": 0.9970149253731343,
+        "false_alarm_rate": 0.015005359056806002,
+        "auc": 0.9999520084465134
+      },
+      "per_scenario": {
+        "accelMultiplication": {
+          "attack_messages": 1125,
+          "recall": 0.9795555555555555,
+          "benign_fpr": 0.00046479200557750407,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "constPosOffset": {
+          "attack_messages": 1125,
+          "recall": 1.0,
+          "benign_fpr": 0.00046479200557750407,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "constSpeedOffset": {
+          "attack_messages": 1125,
+          "recall": 0.9973333333333333,
+          "benign_fpr": 0.00046479200557750407,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "dos": {
+          "attack_messages": 11250,
+          "recall": 0.9979555555555556,
+          "benign_fpr": 0.00046479200557750407,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "feignedBraking": {
+          "attack_messages": 1125,
+          "recall": 0.9973333333333333,
+          "benign_fpr": 0.00046479200557750407,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "normal": {
+          "attack_messages": 0,
+          "recall": null,
+          "benign_fpr": 0.00036845983787767134,
+          "vehicle_detection": null,
+          "vehicle_far": 0.010752688172043012
+        },
+        "randomPosOffset": {
+          "attack_messages": 1125,
+          "recall": 0.9991111111111111,
+          "benign_fpr": 0.00046479200557750407,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "randomSpeedOffset": {
+          "attack_messages": 1125,
+          "recall": 0.9955555555555555,
+          "benign_fpr": 0.00046479200557750407,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "reversedHeading": {
+          "attack_messages": 1125,
+          "recall": 0.9875555555555555,
+          "benign_fpr": 0.00046479200557750407,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "suddenStop": {
+          "attack_messages": 1125,
+          "recall": 0.9973333333333333,
+          "benign_fpr": 0.0006971880083662561,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "sybil": {
+          "attack_messages": 4056,
+          "recall": 0.9053254437869822,
+          "benign_fpr": 0.0006971880083662561,
+          "vehicle_detection": 0.9878048780487805,
+          "vehicle_far": 0.02857142857142857
+        },
+        "timeDelay": {
+          "attack_messages": 1125,
+          "recall": 0.4062222222222222,
+          "benign_fpr": 0.00046479200557750407,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "zeroSpeed": {
+          "attack_messages": 1125,
+          "recall": 0.9982222222222222,
+          "benign_fpr": 0.00046479200557750407,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "threshold": 0.8918082118034363,
+      "best_iteration": 100,
+      "train_seconds": 34.0,
+      "inference_ms_per_message": 1.1228,
+      "split": {
+        "train_messages": 269211,
+        "val_messages": 44474,
+        "test_messages": 87346,
+        "train_senders": 532,
+        "test_senders": 152
+      },
+      "test": {
+        "accuracy": 0.9852883932864699,
+        "precision": 0.998597155161164,
+        "recall": 0.961005933879627,
+        "f1": 0.979440986832632,
+        "roc_auc": 0.9886392019236544,
+        "mcc": 0.9684256164878167,
+        "specificity": 0.9992251554194072,
+        "n": 87346,
+        "positives": 31851
+      },
+      "test_vehicle": {
+        "traces": 1316,
+        "attackers": 379,
+        "detection_rate": 1.0,
+        "false_alarm_rate": 0.014941302027748132,
+        "auc": 1.0
+      },
+      "per_scenario": {
+        "accelMultiplication": {
+          "attack_messages": 1363,
+          "recall": 0.9882611885546588,
+          "benign_fpr": 0.0007204610951008645,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "constPosOffset": {
+          "attack_messages": 1363,
+          "recall": 1.0,
+          "benign_fpr": 0.0009606147934678194,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "constSpeedOffset": {
+          "attack_messages": 1363,
+          "recall": 0.9970652971386648,
+          "benign_fpr": 0.0007204610951008645,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "dos": {
+          "attack_messages": 13630,
+          "recall": 0.9980190755685987,
+          "benign_fpr": 0.0007204610951008645,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "feignedBraking": {
+          "attack_messages": 1363,
+          "recall": 0.9970652971386648,
+          "benign_fpr": 0.0007204610951008645,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "normal": {
+          "attack_messages": 0,
+          "recall": null,
+          "benign_fpr": 0.0005427899402931065,
+          "vehicle_detection": null,
+          "vehicle_far": 0.010309278350515464
+        },
+        "randomPosOffset": {
+          "attack_messages": 1363,
+          "recall": 0.9992663242846662,
+          "benign_fpr": 0.0007204610951008645,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "randomSpeedOffset": {
+          "attack_messages": 1363,
+          "recall": 0.9970652971386648,
+          "benign_fpr": 0.0007204610951008645,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "reversedHeading": {
+          "attack_messages": 1363,
+          "recall": 0.9948642699926632,
+          "benign_fpr": 0.0007204610951008645,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "suddenStop": {
+          "attack_messages": 1363,
+          "recall": 0.9992663242846662,
+          "benign_fpr": 0.0007204610951008645,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "sybil": {
+          "attack_messages": 4591,
+          "recall": 0.9246351557394903,
+          "benign_fpr": 0.0012007684918347744,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.02857142857142857
+        },
+        "timeDelay": {
+          "attack_messages": 1363,
+          "recall": 0.3903154805575935,
+          "benign_fpr": 0.0009606147934678194,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        },
+        "zeroSpeed": {
+          "attack_messages": 1363,
+          "recall": 0.9992663242846662,
+          "benign_fpr": 0.0007204610951008645,
+          "vehicle_detection": 1.0,
+          "vehicle_far": 0.014285714285714285
+        }
+      }
+    }
+  ],
+  "top_features_gain": [
+    [
+      "speed_consistency_max",
+      12859.9423828125
+    ],
+    [
+      "map_heading_dev_std",
+      9040.6279296875
+    ],
+    [
+      "speed_consistency_mean",
+      7140.6787109375
+    ],
+    [
+      "map_heading_dev_mean",
+      7052.0888671875
+    ],
+    [
+      "accel_consistency_max",
+      5321.04296875
+    ],
+    [
+      "map_heading_dev_last",
+      4593.3037109375
+    ],
+    [
+      "accel_consistency_std",
+      4102.583984375
+    ],
+    [
+      "kinematic_error_mean",
+      4066.83984375
+    ],
+    [
+      "accel_consistency_mean",
+      1969.0418701171875
+    ],
+    [
+      "map_heading_dev_max",
+      1941.7972412109375
+    ],
+    [
+      "heading_consistency_mean",
+      1633.7073974609375
+    ],
+    [
+      "map_density_mean",
+      1036.997802734375
+    ],
+    [
+      "kinematic_error_max",
+      928.8564453125
+    ],
+    [
+      "speed_consistency_last",
+      817.669189453125
+    ],
+    [
+      "min_neighbor_dist_last",
+      644.11572265625
+    ]
+  ],
+  "created": "2026-11-27T17:21:12.625915+00:00"
+}
