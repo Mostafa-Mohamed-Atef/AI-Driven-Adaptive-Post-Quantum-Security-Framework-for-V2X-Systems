@@ -19,7 +19,7 @@ IDS_HOST = os.getenv("IDS_HOST", "0.0.0.0")
 IDS_HTTP_PORT = _i("IDS_HTTP_PORT", 5010)
 IDS_UDP_PORT = _i("IDS_UDP_PORT", 5011)
 MA_URL = os.getenv("MA_URL", "http://ma:5004")
-PCA_URL = os.getenv("PCA_URL", "http://pca:5006")
+PCA_URL = os.getenv("PCA_URL", "http://pca:5005")   # published PCA port
 # Identifies this IDS (e.g. one per RSU) in MA reports; the MA counts distinct reporters.
 IDS_INSTANCE_ID = os.getenv("IDS_INSTANCE_ID", "ids-1")
 # Shared secret for control endpoints. Empty = development mode (open).

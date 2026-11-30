@@ -11,7 +11,7 @@ from ids.core.features import WINDOW_FEATURES
 from ids.layers.l3_fusion import EvidenceFusion, fused_score
 from ids.core.evidence import STRONG, WEAK, Evidence
 from ids.service import IDSPipeline
-from vehicle import ATTACKS, Vehicle
+from ids_vehicle import ATTACKS, Vehicle
 
 
 def simulate(attack, seconds=90, attack_start=20):

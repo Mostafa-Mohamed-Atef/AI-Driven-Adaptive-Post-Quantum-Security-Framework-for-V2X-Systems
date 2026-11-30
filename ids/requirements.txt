@@ -5,3 +5,6 @@ numpy==2.4.4
 pandas==3.0.2
 xgboost==2.1.4
 cryptography==47.0.0
+
+# real CRYSTALS-Dilithium2 verification of DENMs (as in the published vehicles)
+dilithium-py>=1.0.0

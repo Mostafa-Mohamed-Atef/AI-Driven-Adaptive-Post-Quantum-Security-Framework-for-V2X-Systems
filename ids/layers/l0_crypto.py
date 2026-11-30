@@ -1,12 +1,20 @@
 """
-L0 — credential checks.
+L0 — credential checks, on the published Paper 1 message formats.
 
 * `CRLCache`: the CRL is pulled from the Misbehavior Authority by a background
   thread with exponential backoff; the message path only reads an in-memory set.
-* `SignatureVerifier`: checks the pseudonym certificate attached to a message
-  (PCA signature, expiry, matching certificate id) and the message signature
-  made with the certificate's key (scms/pca.py, vehicles/vehicle.py). The PCA
-  public key is fetched in the background; verified certificates are cached.
+* `SignatureVerifier`:
+  - CAM (`crypto: classical`): the attached pseudonym certificate must be signed
+    by the PCA (scms/pca.py: ECDSA-P256 over the sorted JSON of the certificate
+    fields, hex), unexpired and name the same certificate id as the message; the
+    message signature (hex ECDSA over the sorted JSON data) must verify under the
+    certificate's pseudonym public key. The PCA public key comes from the PCA's
+    `/health` (`pca_public_key`, compressed point, hex) in the background;
+    verified certificates are cached.
+  - DENM (`crypto: post_quantum`): real CRYSTALS-Dilithium2 signatures are
+    verified with dilithium-py against the public key the message carries (the
+    published scheme does not certify Dilithium keys, so this proves integrity,
+    not identity); the published SHA-512 stand-in is checked as such.
 
 Neither ever blocks the message path on the network.
 """
@@ -20,37 +28,54 @@ import logging
 import threading
 import time
 from collections import OrderedDict
+from datetime import datetime, timezone
 
 import requests
 from cryptography.exceptions import InvalidSignature
-from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.asymmetric import ec
 
 from ids import config
 from ids.core.evidence import STRONG, WEAK, Evidence
 from ids.core.schema import BSM
 
+try:
+    from dilithium_py.dilithium import Dilithium2
+except ImportError:   # pragma: no cover - the IDS image installs it
+    Dilithium2 = None
+
 logger = logging.getLogger(__name__)
 
 _ECDSA = ec.ECDSA(hashes.SHA256())
+# The certificate fields the published PCA signs (scms/pca.py, PseudonymCA.verify_cert).
+CERT_SIGNED_FIELDS = ("certificate_id", "vehicle_id", "issuer", "not_before", "not_after",
+                      "crypto_algorithm", "pseudonym_public_key")
 
 
-def _canonical_cert(body: dict) -> bytes:
-    return json.dumps(body, sort_keys=True, separators=(",", ":")).encode()
+def _canonical_cert(cert: dict) -> bytes:
+    return json.dumps({k: cert[k] for k in CERT_SIGNED_FIELDS}, sort_keys=True).encode()
 
 
 def _canonical_message(data: dict) -> bytes:
     return json.dumps(data, sort_keys=True).encode()
 
 
+def _point(hex_key: str) -> ec.EllipticCurvePublicKey:
+    return ec.EllipticCurvePublicKey.from_encoded_point(ec.SECP256R1(), bytes.fromhex(hex_key))
+
+
+def _utc_ts(iso: str) -> float:
+    return datetime.fromisoformat(iso).replace(tzinfo=timezone.utc).timestamp()
+
+
 class SignatureVerifier:
-    def __init__(self, pca_url: str = config.PCA_URL, pca_public_pem: str | None = None,
+    def __init__(self, pca_url: str = config.PCA_URL, pca_public_hex: str | None = None,
                  cache_size: int = 10_000):
-        self._url = f"{pca_url}/public_key"
-        self._pca_key = serialization.load_pem_public_key(pca_public_pem.encode()) if pca_public_pem else None
+        self._url = f"{pca_url}/health"
+        self._pca_key = _point(pca_public_hex) if pca_public_hex else None
         self._certs: OrderedDict[str, tuple] = OrderedDict()   # cert_id -> (public key, expires, pca_verified)
         self._cache_size = cache_size
-        self.verified = self.failed = 0
+        self.verified = self.failed = self.pqc_verified = 0
         self._thread: threading.Thread | None = None
 
     # ── PCA key ──────────────────────────────────────────────────────────────
@@ -66,7 +91,7 @@ class SignatureVerifier:
             try:
                 resp = requests.get(self._url, timeout=3)
                 resp.raise_for_status()
-                self._pca_key = serialization.load_pem_public_key(resp.json()["public_key"].encode())
+                self._pca_key = _point(resp.json()["pca_public_key"])
                 self._certs.clear()   # re-verify certificates cached before the key was known
                 logger.info("PCA public key loaded")
             except Exception as exc:
@@ -79,19 +104,18 @@ class SignatureVerifier:
     def check(self, bsm: BSM) -> list[Evidence]:
         raw, crypto = bsm.raw, bsm.crypto
         data = raw.get("data") if isinstance(raw.get("data"), dict) else None
-        if data is None or crypto not in ("classical", "pqc"):
+        if data is None or crypto not in ("classical", "post_quantum"):
             return []   # not a signed V2X message (e.g. dataset replay)
-        if crypto == "pqc":
-            return self._check_pqc_sim(raw, data)
+        if crypto == "post_quantum":
+            return self._check_pqc(raw, data)
 
         cert = raw.get("certificate")
-        if not isinstance(cert, dict) or not isinstance(cert.get("body"), dict):
-            return [Evidence("missing_certificate", WEAK, "signed message without a certificate", "crypto")]
-        body = cert["body"]
-        if body.get("certificate_id") != data.get("certificate_id"):
+        if not isinstance(cert, dict) or not all(k in cert for k in CERT_SIGNED_FIELDS):
+            return [Evidence("missing_certificate", WEAK, "signed message without a PCA certificate", "crypto")]
+        if cert["certificate_id"] != data.get("certificate_id"):
             return [Evidence("certificate_mismatch", STRONG,
                              "message names a different certificate than it carries", "crypto")]
-        entry = self._certificate(body, cert.get("signature", ""))
+        entry = self._certificate(cert)
         if entry is None:
             self.failed += 1
             return [Evidence("invalid_certificate", STRONG, "certificate not signed by the PCA", "crypto")]
@@ -100,24 +124,23 @@ class SignatureVerifier:
         if bsm.recv_time > expires:
             ev.append(Evidence("expired_certificate", STRONG, "pseudonym certificate expired", "crypto"))
         try:
-            key.verify(base64.b64decode(bsm.signature), _canonical_message(data), _ECDSA)
+            key.verify(bytes.fromhex(bsm.signature), _canonical_message(data), _ECDSA)
             self.verified += 1
         except (InvalidSignature, ValueError, TypeError):
             self.failed += 1
             ev.append(Evidence("invalid_signature", STRONG, "message signature does not verify", "crypto"))
         return ev
 
-    def _certificate(self, body: dict, signature: str):
-        cid = body.get("certificate_id", "")
+    def _certificate(self, cert: dict):
+        cid = cert["certificate_id"]
         hit = self._certs.get(cid)
         if hit is not None and (hit[2] or self._pca_key is None):
             self._certs.move_to_end(cid)
             return hit
         try:
             if self._pca_key is not None:
-                self._pca_key.verify(base64.b64decode(signature), _canonical_cert(body), _ECDSA)
-            key = serialization.load_pem_public_key(body["public_key"].encode())
-            entry = (key, float(body.get("expires", float("inf"))), self._pca_key is not None)
+                self._pca_key.verify(bytes.fromhex(cert.get("pca_signature", "")), _canonical_cert(cert), _ECDSA)
+            entry = (_point(cert["pseudonym_public_key"]), _utc_ts(cert["not_after"]), self._pca_key is not None)
         except (InvalidSignature, ValueError, TypeError, KeyError):
             return None
         self._certs[cid] = entry
@@ -125,18 +148,31 @@ class SignatureVerifier:
             self._certs.popitem(last=False)
         return entry
 
-    def _check_pqc_sim(self, raw: dict, data: dict) -> list[Evidence]:
-        # Dilithium is simulated by the vehicles (SHA-512 over the canonical data).
-        expected = hashlib.sha512(_canonical_message(data)).hexdigest()
-        if raw.get("signature") != expected:
+    def _check_pqc(self, raw: dict, data: dict) -> list[Evidence]:
+        body = _canonical_message(data)
+        algorithm = raw.get("pqc_algorithm", "")
+        if algorithm == "CRYSTALS-DILITHIUM2":
+            if Dilithium2 is None:
+                return []   # cannot verify without dilithium-py: no evidence either way
+            try:
+                ok = Dilithium2.verify(base64.b64decode(raw.get("public_key", "")), body,
+                                       base64.b64decode(raw.get("signature", "")))
+            except Exception:
+                ok = False
+        elif algorithm == "SHA512-SIM":
+            ok = raw.get("signature") == hashlib.sha512(body).hexdigest()
+        else:
+            return [Evidence("invalid_signature", STRONG, f"unknown PQC algorithm {algorithm!r}", "crypto")]
+        if not ok:
             self.failed += 1
-            return [Evidence("invalid_signature", STRONG, "PQC (simulated) signature does not verify", "crypto")]
-        self.verified += 1
+            return [Evidence("invalid_signature", STRONG, f"{algorithm} signature does not verify", "crypto")]
+        self.pqc_verified += 1
         return []
 
     def status(self) -> dict:
         return {"pca_key_loaded": self._pca_key is not None, "verified": self.verified,
-                "failed": self.failed, "cached_certificates": len(self._certs)}
+                "pqc_verified": self.pqc_verified, "failed": self.failed,
+                "cached_certificates": len(self._certs), "dilithium2": Dilithium2 is not None}
 
 
 class CRLCache:

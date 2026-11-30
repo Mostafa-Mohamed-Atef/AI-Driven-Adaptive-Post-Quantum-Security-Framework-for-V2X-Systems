@@ -1,37 +1,61 @@
-"""L0 signature verification against the real PCA certificate format."""
+"""L0 verification against the published Paper 1 formats (scms/pca.py certificates,
+hex ECDSA CAMs, real CRYSTALS-Dilithium2 DENMs)."""
 
 import copy
+import time
 
 import pytest
 
 from conftest import T0
 from ids.layers.l0_crypto import CRLCache, SignatureVerifier
 from ids.service import IDSPipeline
-from scms import pca
-from vehicle import Vehicle
+from ids_vehicle import PQC_AVAILABLE, Vehicle
+from scms import pca as pca_module
+
+PCA = pca_module.pca          # the published PseudonymCA instance
 
 
-def certified_vehicle(vid="1", **kw):
-    v = Vehicle(vid, start_time=T0, **kw)
-    v.set_certificate(pca.issue_certificate(v.public_key_pem(), now=T0))
+def certified_vehicle(vid="1", start=T0, **kw):
+    v = Vehicle(vid, start_time=start, **kw)
+    v.set_certificate(PCA.issue(vid))
     return v
 
 
 @pytest.fixture
 def pipe():
-    return IDSPipeline(crl=CRLCache(), verifier=SignatureVerifier(pca_public_pem=pca.PCA_PUBLIC_PEM))
+    return IDSPipeline(crl=CRLCache(), verifier=SignatureVerifier(pca_public_hex=PCA.signing_pub_hex))
 
 
 def send(pipe, msg, t):
     return pipe.process(msg, recv_time=t)
 
 
+def test_certificate_private_key_is_never_broadcast():
+    v = certified_vehicle()
+    msg = v.step(T0 + 1)[0][0]
+    assert "pseudonym_private_key" not in msg["certificate"]
+    assert msg["public_key"] == msg["certificate"]["pseudonym_public_key"]   # signs with the PCA-issued key
+
+
 def test_genuine_messages_verify(pipe):
     v = certified_vehicle()
     for k in range(1, 15):
-        for msg, _ in v.step(T0 + k):           # CAMs (ECDSA) and a DENM (simulated PQC)
+        for msg, _ in v.step(T0 + k):           # CAMs (ECDSA) and a DENM (SHA-512 stand-in)
             assert send(pipe, msg, T0 + k) == []
     assert pipe.verifier.verified >= 14 and pipe.verifier.failed == 0
+
+
+@pytest.mark.skipif(not PQC_AVAILABLE, reason="dilithium-py not installed")
+def test_real_dilithium2_denm_verifies_and_tampering_is_caught(pipe):
+    v = certified_vehicle(pqc="dilithium2")
+    denm = v.make_denm(T0 + 1)
+    assert denm["pqc_algorithm"] == "CRYSTALS-DILITHIUM2" and denm["crypto"] == "post_quantum"
+    assert send(pipe, denm, T0 + 1) == [] and pipe.verifier.pqc_verified == 1
+    forged = copy.deepcopy(denm)
+    forged["data"]["severity"] = 9
+    fired = send(pipe, forged, T0 + 2)
+    assert fired and fired[0]["kinds"] == ["invalid_signature"]
+    assert fired[0]["vehicle_id"].startswith("unauthenticated:")
 
 
 def test_tampered_message_is_rejected_and_not_attributed(pipe):
@@ -49,7 +73,7 @@ def test_tampered_message_is_rejected_and_not_attributed(pipe):
 def test_certificate_not_from_pca(pipe):
     v = certified_vehicle()
     rogue = copy.deepcopy(v.certificate)
-    rogue["body"]["expires"] += 1                                  # PCA signature no longer matches
+    rogue["not_after"] = "2099-01-01T00:00:00"                     # PCA signature no longer matches
     v.certificate = rogue
     fired = send(pipe, v.step(T0 + 1)[0][0], T0 + 1)
     assert fired and "invalid_certificate" in fired[0]["kinds"]
@@ -58,16 +82,15 @@ def test_certificate_not_from_pca(pipe):
 def test_certificate_id_mismatch(pipe):
     v = certified_vehicle()
     msg = v.step(T0 + 1)[0][0]
-    other = certified_vehicle("2").certificate
-    msg["certificate"] = other
+    msg["certificate"] = certified_vehicle("2").certificate
     fired = send(pipe, msg, T0 + 1)
     assert fired and "certificate_mismatch" in fired[0]["kinds"]
 
 
 def test_expired_certificate(pipe):
-    v = Vehicle("1", start_time=T0)
-    v.set_certificate(pca.issue_certificate(v.public_key_pem(), now=T0 - pca.PSEUDONYM_LIFETIME_S - 60))
-    fired = send(pipe, v.step(T0 + 1)[0][0], T0 + 1)
+    later = time.time() + 8 * 24 * 3600                            # published certificates last 7 days
+    v = certified_vehicle("1", start=later - 1)
+    fired = send(pipe, v.step(later)[0][0], later)
     assert fired and "expired_certificate" in fired[0]["kinds"] and fired[0]["severity"] == "critical"
 
 

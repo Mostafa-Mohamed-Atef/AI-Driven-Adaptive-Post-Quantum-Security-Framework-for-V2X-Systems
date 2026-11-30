@@ -11,14 +11,14 @@ detectors:
     time       seconds (float, Unix epoch); send_time from the message,
                recv_time stamped by the IDS on arrival
 
-Wire format sent by vehicles (`vehicles/vehicle.py`):
+Wire format (published Paper 1 format; vehicles/ids_vehicle.py, vehicles/vehicle.py):
 
     {"data": {"message_type": "CAM", "vehicle_id": "7", "certificate_id": "...",
               "timestamp": <send time s>, "position": [lat, lon],
               "speed": m/s, "heading": compass deg, "acceleration": m/s²,
               "pos_confidence": m, "speed_confidence": m/s,
               "heading_confidence": deg, "accel_confidence": m/s²},
-     "signature": "...", "crypto": "classical" | "pqc"}
+     "signature": "...", "crypto": "classical" | "post_quantum"}
 
 `position_xy` ([x, y] metres) may replace `position` (used when replaying VeReMi).
 """

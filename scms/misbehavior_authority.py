@@ -32,7 +32,7 @@ app = Flask(__name__)
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - MA - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
 
-PCA_URL = os.getenv("PCA_URL", "http://pca:5006")
+PCA_URL = os.getenv("PCA_URL", "http://pca:5005")   # published PCA port
 REVOCATION_WINDOW_S = float(os.getenv("REVOCATION_WINDOW_S", "120"))
 SUSTAINED_REPORTS = int(os.getenv("SUSTAINED_REPORTS", "3"))
 MAX_REPORTS_PER_CERT = 50

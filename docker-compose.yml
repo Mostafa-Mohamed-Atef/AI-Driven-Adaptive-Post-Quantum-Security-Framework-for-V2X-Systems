@@ -157,6 +157,69 @@ services:
       - ./infrastructure:/app/infrastructure
     depends_on: [ra, ma]
 
+  # ── IDS (Paper 2) — added on top of the published Paper 1 services ──────────
+  # The IDS listens for CAM/DENM on UDP 5011 and reports to the MA. The testbed
+  # vehicles (vehicles/ids_vehicle.py) drive physically consistent traffic, sign
+  # CAMs with pseudonym keys from the PCA and DENMs with real Dilithium2.
+  #   attacker:  ATTACK=suddenStop ATTACK_START=30 docker compose --profile attack up -d
+  ids-service:
+    build:
+      context: .
+      dockerfile: ids/Dockerfile
+    volumes:
+      - ./ids:/app/ids
+      - ./ids/artifacts:/app/ids/artifacts
+    depends_on: [ma, pca]
+    environment:
+      - MA_URL=http://ma:5004
+      - PCA_URL=http://pca:5005
+      - IDS_HTTP_PORT=5010
+      - IDS_UDP_PORT=5011
+      - IDS_API_TOKEN=${IDS_API_TOKEN:-}
+    ports:
+      - "5010:5010"
+      - "5011:5011/udp"
+
+  ids-vehicle-21:
+    build: .
+    command: python vehicles/ids_vehicle.py --id 21
+    volumes:
+      - ./vehicles:/app/vehicles
+      - ./data/vehicles:/app/data/vehicles
+    depends_on: [pca, ids-service]
+    environment: &ids_vehicle_env
+      - PCA_URL=http://pca:5005
+      - IDS_HOST=ids-service
+      - IDS_PORT=5011
+      - DASHBOARD_HOST=dashboard
+      - DASHBOARD_PORT=5008
+
+  ids-vehicle-22:
+    build: .
+    command: python vehicles/ids_vehicle.py --id 22
+    volumes:
+      - ./vehicles:/app/vehicles
+      - ./data/vehicles:/app/data/vehicles
+    depends_on: [pca, ids-service]
+    environment: *ids_vehicle_env
+
+  ids-attacker:
+    build: .
+    command: python vehicles/ids_vehicle.py --id 29
+    profiles: ["attack"]
+    volumes:
+      - ./vehicles:/app/vehicles
+      - ./data/vehicles:/app/data/vehicles
+    depends_on: [pca, ids-service]
+    environment:
+      - ATTACK=${ATTACK:-constSpeedOffset}
+      - ATTACK_START=${ATTACK_START:-20}
+      - PCA_URL=http://pca:5005
+      - IDS_HOST=ids-service
+      - IDS_PORT=5011
+      - DASHBOARD_HOST=dashboard
+      - DASHBOARD_PORT=5008
+
   # ── Database ──────────────────────────────────────────────────────────────────
   postgres:
     image: postgres:14

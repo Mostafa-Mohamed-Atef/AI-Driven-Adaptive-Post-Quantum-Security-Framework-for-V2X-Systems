@@ -1,26 +1,24 @@
-# End-to-end revocation, live simulator
+# End-to-end revocation, live
 
-Local processes (PCA, MA, IDS, vehicles 1, 2 honest + 9 attacker); attack starts at t+20 s; times are seconds after the attacker's first malicious message; IDS CRL refresh 10 s; MA policy: 2 layers / 2 reporters / 3 reports in 120 s.
+Deployed system (`<attack>_published.json`): the published Paper 1 SCMS (scms/pca.py, real Dilithium2 DENMs) + MA + IDS (model `ids/artifacts`, xgb_sim_robust) + IDS testbed vehicles (vehicles/ids_vehicle.py: honest 1, 2 + attacker 9) as local processes; attack starts at t+20 s; times are seconds after the attacker's first malicious message; IDS CRL refresh 10 s; MA policy: 2 layers / 2 reporters / 3 reports in 120 s. Honest vehicles: 0 alerts, 0 revocations in every run. Processing 2.9–6.5 ms/message on average, p99 33–37 ms (Dilithium2 verification of DENMs).
 
-- Rules only: `<attack>.json` (straight-road simulator, before the ring road).
-- xgb_sim (clean-sensor model): `<attack>_ml.json`.
-- Live model xgb_sim_robust (+ adaptation): `<attack>_ml_robust.json`. Honest vehicles: 0 alerts, 0 revocations in every run.
+Rules only (`<attack>.json`): measured before the ring road and the published-code merge. Older ML runs: `<attack>_ml.json` (clean-sensor model), `<attack>_ml_robust.json` (before the merge).
 
-Docker, full stack, live model: `suddenStop_docker_ml_robust.json` — alert 0.0 s, revoked 11.0 s, revoked certificate flagged 13.2 s; honest vehicles 1 and 2: 0 alerts over ~13 min.
+Docker, published stack (`suddenStop_docker_published.json`): 7 published demo vehicles + IDS + testbed vehicles 21, 22 + attacker 29 — alert 0.0 s, revoked 10.1 s, revoked certificate flagged 20.1 s; over 7.5 min the IDS verified 1,072 CAM certificates/signatures and 106 Dilithium2 DENMs (0 failures); honest testbed vehicles: 0 alerts.
 
-| Attack | Rules only: revoked | xgb_sim: revoked | **Live (xgb_sim_robust)**: first alert | revoked | revoked cert flagged | Result |
-|---|---|---|---|---|---|---|
-| sybil | 1.3 | 0.3 | 0.0 | 0.1 | 9.1 | PASS |
-| dos | 20.3 | 11.3 | 0.0 | 10.4 | 19.0 | PASS |
-| constPosOffset | — | 11.0 | 0.0 | 10.4 | 19.1 | PASS |
-| constSpeedOffset | 21.0 | 11.2 | 0.0 | 11.3 | 19.0 | PASS |
-| suddenStop | — | 11.0 | 0.0 | 11.3 | 19.1 | PASS |
-| feignedBraking | 21.1 | 11.4 | 0.0 | 10.0 | 20.4 | PASS |
-| randomPosOffset | 21.2 | 10.2 | 0.0 | 11.5 | 19.1 | PASS |
-| randomSpeedOffset | 24.1 | 10.3 | 0.0 | 11.4 | 20.4 | PASS |
-| timeDelay | 21.3 | 11.1 | 0.0 | 11.4 | 19.4 | PASS |
-| zeroSpeed | 22.5 | 11.0 | 0.0 | 11.3 | 19.0 | PASS |
-| reversedHeading | 23.3 | 12.5 | 1.0 | 11.1 | 20.0 | PASS |
-| accelMultiplication | 29.1 | 11.2 | 0.0 | 11.2 | 18.5 | PASS |
-| replay | 41.1 | 31.3 | 20.0 | 30.4 | 39.0 | PASS |
-| tamper | n/a | n/a | 0.0 | — | — | PASS (forged: alerted, correctly not revoked) |
+| Attack | Rules only: revoked (s) | **Deployed, published SCMS**: first alert (s) | revoked (s) | revoked cert flagged (s) | Result |
+|---|---|---|---|---|---|
+| sybil | 1.3 | 0.0 | 0.1 | 10.4 | PASS |
+| suddenStop | — | 0.0 | 10.0 | 19.3 | PASS |
+| timeDelay | 21.3 | 0.0 | 10.1 | 20.1 | PASS |
+| dos | 20.3 | 0.0 | 10.2 | 19.3 | PASS |
+| randomSpeedOffset | 24.1 | 0.0 | 10.2 | 20.5 | PASS |
+| feignedBraking | 21.1 | 0.0 | 10.3 | 20.2 | PASS |
+| zeroSpeed | 22.5 | 0.0 | 10.3 | 20.2 | PASS |
+| randomPosOffset | 21.2 | 0.0 | 11.0 | 19.4 | PASS |
+| constSpeedOffset | 21.0 | 0.0 | 11.1 | 20.3 | PASS |
+| constPosOffset | — | 0.0 | 11.5 | 19.3 | PASS |
+| accelMultiplication | 29.1 | 0.0 | 11.5 | 20.1 | PASS |
+| reversedHeading | 23.3 | 1.0 | 12.5 | 19.3 | PASS |
+| replay | 41.1 | 20.0 | 31.3 | 39.2 | PASS |
+| tamper | n/a | 0.0 | — | — | PASS (forged: alerted, correctly not revoked) |

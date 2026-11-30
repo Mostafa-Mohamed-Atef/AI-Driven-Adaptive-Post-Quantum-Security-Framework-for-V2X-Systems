@@ -57,7 +57,7 @@ class LocalStack:
     def __init__(self, workdir: Path, crl_refresh_s: float, artifacts: str | None = None):
         self.workdir, self.procs = workdir, []
         self.env = dict(os.environ, PYTHONUNBUFFERED="1",
-                        PCA_URL="http://127.0.0.1:5006", MA_URL="http://127.0.0.1:5004",
+                        PCA_URL="http://127.0.0.1:5005", MA_URL="http://127.0.0.1:5004",
                         IDS_HOST="127.0.0.1", IDS_PORT="5011", DASHBOARD_HOST="127.0.0.1",
                         IDS_HTTP_PORT="5010", IDS_UDP_PORT="5011", CRL_REFRESH_S=str(crl_refresh_s),
                         ARTIFACT_DIR=artifacts or str(workdir / "no_model"))   # default: rules only
@@ -69,7 +69,10 @@ class LocalStack:
 
     def stop(self) -> None:
         for p in self.procs:
-            p.terminate()
+            if sys.platform == "win32":   # the published PCA runs Flask's debug reloader: kill the whole tree
+                subprocess.run(["taskkill", "/T", "/F", "/PID", str(p.pid)], capture_output=True)
+            else:
+                p.terminate()
         for p in self.procs:
             try:
                 p.wait(timeout=5)
@@ -192,13 +195,13 @@ def main() -> int:
         stack.start("ma", ["scms/misbehavior_authority.py"])
         stack.start("pca", ["scms/pca.py"])
         wait_http(f"{args.ma_url}/health")
-        wait_http("http://127.0.0.1:5006/health")
+        wait_http("http://127.0.0.1:5005/health")
         stack.start("ids", ["-m", "ids.service"])
         wait_http(f"{args.ids_url}/health")
         for vid in benign:
-            stack.start(f"vehicle_{vid}", ["vehicles/vehicle.py", "--id", vid, "--duration", str(args.duration + 10),
+            stack.start(f"vehicle_{vid}", ["vehicles/ids_vehicle.py", "--id", vid, "--duration", str(args.duration + 10),
                                            "--groundtruth-dir", str(gt_dir)])
-        stack.start(f"vehicle_{args.attacker}", ["vehicles/vehicle.py", "--id", args.attacker, "--attack", args.attack,
+        stack.start(f"vehicle_{args.attacker}", ["vehicles/ids_vehicle.py", "--id", args.attacker, "--attack", args.attack,
                                                  "--attack-start", str(args.attack_start),
                                                  "--duration", str(args.duration + 10), "--groundtruth-dir", str(gt_dir)])
     else:

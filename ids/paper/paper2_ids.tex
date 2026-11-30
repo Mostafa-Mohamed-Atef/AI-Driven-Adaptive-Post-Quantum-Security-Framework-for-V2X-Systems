@@ -187,9 +187,9 @@ physics rules, and learns only from traffic that no layer accuses.
 \section{System and Threat Model}
 \label{sec:threat}
 
-Vehicles broadcast CAMs at 1\,Hz, each signed with ECDSA under a PCA-issued
-pseudonym certificate that is attached to the message; DENMs use the
-post-quantum scheme of Paper~1~\cite{pqascms2026}. An IDS instance runs at a
+Vehicles broadcast CAMs at 1\,Hz, each signed with ECDSA-P256 under a
+PCA-issued pseudonym certificate that is attached to the message; DENMs are
+signed with CRYSTALS-Dilithium2, as in Paper~1~\cite{pqascms2026}. An IDS instance runs at a
 road-side unit (RSU), hears the messages in its range, and reports to the MA.
 
 \textbf{Adversary.} The main adversary is an \emph{insider}: a vehicle with
@@ -257,8 +257,12 @@ reasons about, which keeps every alert explainable.
 
 \subsection{L0: cryptographic checks}
 The IDS verifies the PCA signature on the attached pseudonym certificate, the
-message signature under that certificate, and the certificate's absence from
-the CRL, which it pulls from the MA in the background. A message that fails a
+message signature under that certificate's pseudonym key, and the
+certificate's absence from the CRL, which it pulls from the MA in the
+background. DENMs are verified with CRYSTALS-Dilithium2 (29\,ms per
+verification with the pure-Python reference implementation; one DENM per
+vehicle every 10\,s). It uses the message formats of the published Paper~1
+implementation unchanged. A message that fails a
 signature check is alerted under an \texttt{unauthenticated} identity, carries
 no certificate (so the MA cannot revoke anyone on its basis), and is kept out
 of the behavioural state of the vehicle it claims to be.
@@ -636,11 +640,14 @@ feature importance.
 \label{sec:e2e}
 
 \subsection{Prototype}
-The prototype runs the SCMS services of Paper~1 (root and intermediate CAs,
-registration authority, PCA, linkage authorities), the MA, the IDS and a
-dashboard, plus simulated vehicles, each as a container. Vehicles obtain a
-PCA-signed pseudonym certificate, broadcast signed 1\,Hz CAMs and DENMs
-with a simulated post-quantum signature, and drive on a 2.5\,km two-way ring highway (three
+The prototype runs the published Paper~1 implementation unchanged (root and
+intermediate CAs, registration authority, PCA, linkage authorities, dashboard
+and seven demonstration vehicles) and adds the MA policy, the IDS and IDS
+testbed vehicles, each as a container. The demonstration vehicles of Paper~1
+exercise the cryptography but do not move consistently (their acceleration is
+random), so the IDS is fed by testbed vehicles. These obtain a pseudonym key
+and certificate from the published PCA, broadcast 1\,Hz CAMs signed with
+ECDSA-P256 and DENMs signed with CRYSTALS-Dilithium2, and drive on a 2.5\,km two-way ring highway (three
 lanes each way, four on-ramps, one speed per lane so that independent
 vehicles never collide). GPS, speed and heading noise and the claimed
 confidence values are matched to benign VeReMi traffic. Any vehicle can run
@@ -692,12 +699,13 @@ simulated vehicles whose sensor quality is drawn at random per vehicle
 alerted, none revoked --- at a cost of about one point of attacker
 revocations on nominal traffic. This robust model is the one deployed.
 
-% source: results/e2e/*_ml_robust.json, *_ml.json, <attack>.json
+% source: results/e2e/*_published.json (deployed system on the published Paper 1 code), <attack>.json (rules only)
 \begin{table}[t]
-\caption{Live end-to-end runs (processes; honest vehicles 1, 2 + attacker 9;
-attack from $t{=}20$\,s). Seconds from the first malicious message to the
-first alert, to revocation by the MA, and to the IDS flagging the revoked
-certificate. Honest vehicles: no alert in any run.}
+\caption{Live end-to-end runs on the published Paper~1 SCMS (processes;
+honest testbed vehicles 1, 2 + attacker 9; attack from $t{=}20$\,s). Seconds
+from the first malicious message to the first alert, to revocation by the MA,
+and to the IDS flagging the revoked certificate. Honest vehicles: no alert in
+any run.}
 \label{tab:e2e}
 \centering\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -706,19 +714,19 @@ certificate. Honest vehicles: no alert in any run.}
  & \multicolumn{3}{c|}{Rules + ML (deployed)} & Rules only \\
 Attack & alert & revoked & CRL hit & revoked \\
 \midrule
-sybil               & 0.0 & 0.1  & 9.1  & 1.3 \\
-feignedBraking      & 0.0 & 10.0 & 20.4 & 21.1 \\
-constPosOffset      & 0.0 & 10.4 & 19.1 & never \\
-dos                 & 0.0 & 10.4 & 19.0 & 20.3 \\
-reversedHeading     & 1.0 & 11.1 & 20.0 & 23.3 \\
-accelMultiplication & 0.0 & 11.2 & 18.5 & 29.1 \\
-constSpeedOffset    & 0.0 & 11.3 & 19.0 & 21.0 \\
-suddenStop          & 0.0 & 11.3 & 19.1 & never \\
-zeroSpeed           & 0.0 & 11.3 & 19.0 & 22.5 \\
-timeDelay           & 0.0 & 11.4 & 19.4 & 21.3 \\
-randomSpeedOffset   & 0.0 & 11.4 & 20.4 & 24.1 \\
-randomPosOffset     & 0.0 & 11.5 & 19.1 & 21.2 \\
-replay$^\dagger$    & 20.0 & 30.4 & 39.0 & 41.1 \\
+sybil               & 0.0 & 0.1  & 10.4 & 1.3 \\
+suddenStop          & 0.0 & 10.0 & 19.3 & never \\
+timeDelay           & 0.0 & 10.1 & 20.1 & 21.3 \\
+dos                 & 0.0 & 10.2 & 19.3 & 20.3 \\
+randomSpeedOffset   & 0.0 & 10.2 & 20.5 & 24.1 \\
+feignedBraking      & 0.0 & 10.3 & 20.2 & 21.1 \\
+zeroSpeed           & 0.0 & 10.3 & 20.2 & 22.5 \\
+randomPosOffset     & 0.0 & 11.0 & 19.4 & 21.2 \\
+constSpeedOffset    & 0.0 & 11.1 & 20.3 & 21.0 \\
+constPosOffset      & 0.0 & 11.5 & 19.3 & never \\
+accelMultiplication & 0.0 & 11.5 & 20.1 & 29.1 \\
+reversedHeading     & 1.0 & 12.5 & 19.3 & 23.3 \\
+replay$^\dagger$    & 20.0 & 31.3 & 39.2 & 41.1 \\
 tamper (forgery)    & 0.0 & not revoked & --- & not revoked \\
 \bottomrule
 \multicolumn{5}{@{}l}{\scriptsize $^\dagger$ the attacker replays only after recording 20\,s of messages.}\\
@@ -730,18 +738,23 @@ tamper (forgery)    & 0.0 & not revoked & --- & not revoked \\
 Table~\ref{tab:e2e} measures the whole chain: attack, IDS alert, report, MA
 decision, CRL, and the IDS flagging every later message of the revoked
 certificate. With the deployed model all 14 attacks are handled correctly:
-every insider is revoked about 11\,s after its attack starts (two reports from
+every insider is revoked 10--12.5\,s after its attack starts (two reports from
 independent layers), Sybil ghosts --- which share the attacker's certificate
 --- within 0.1\,s, and the forger is alerted but correctly not revoked. With
 rules only, two self-consistent attacks are never revoked, and revocation
 takes about twice as long. The remaining 8--10\,s to the CRL hit is the IDS's
-10\,s CRL refresh period. Processing takes 2.2--2.4\,ms per message on
-average (p99 8--10\,ms), including signature verification, well within the
-100\,ms budget of V2X safety applications.
+10\,s CRL refresh period. Processing takes 2.9--6.5\,ms per message on
+average, including ECDSA verification of every CAM and Dilithium2
+verification of every DENM; the 99th percentile (33--37\,ms) is the Dilithium2
+verification itself, still within the 100\,ms budget of V2X safety
+applications.
 
-In the full Docker deployment, a \texttt{suddenStop} attacker --- invisible to
-the physics rules --- was revoked 11.0\,s after its attack started, and the
-two honest vehicles received no alert during 13 minutes of driving.
+In the full Docker deployment --- the published Paper~1 services and its
+seven demonstration vehicles, plus the IDS, two honest testbed vehicles and an
+attacker --- a \texttt{suddenStop} attacker, invisible to the physics rules,
+was revoked 10.1\,s after its attack started. Over 7.5 minutes the IDS
+verified 1{,}072 CAM certificates and signatures and 106 Dilithium2 DENMs
+without a failure, and the honest testbed vehicles received no alert.
 
 Running the system end to end exposed two problems that offline evaluation
 could not. First, the non-robust model raised scattered false flags on honest
@@ -848,8 +861,10 @@ remain to be evaluated.
 best live model is trained on the same simulator, which makes its task easier
 than VeReMi's; we therefore keep VeReMi as the source of our detection
 claims, and use the simulator for integration, timing, transfer and
-adaptation. The post-quantum DENM signature is simulated in the prototype
-(Paper~1 evaluates its cost).
+adaptation. In the published Paper~1 scheme the Dilithium2 public key travels
+with each DENM and is not bound to the pseudonym certificate, so DENM
+verification proves integrity, not identity; certifying Dilithium keys is a
+natural extension.
 
 \textbf{Pseudonym changes.} Per-vehicle windows and evidence restart when a
 certificate changes; an attacker who changes pseudonyms often shortens the
@@ -884,8 +899,8 @@ for this feature representation. In a containerised prototype every simulated
 attack is revoked end to end in about 11\,s, and safe adaptation reduces false
 revocations under sensor drift by 79--85\,\% without being steerable by
 attackers. Future work: multi-RSU evidence and its effect on collusion,
-physical-layer features for delay attacks, real liboqs Dilithium in the
-prototype, and an adaptive cryptographic policy in which the IDS risk level
+physical-layer features for delay attacks, Dilithium keys bound to pseudonym
+certificates, and an adaptive cryptographic policy in which the IDS risk level
 decides which messages require post-quantum signatures.
 
 \section*{Acknowledgment}

@@ -44,7 +44,7 @@ from ids.experiments.sim_dataset import plan_traffic  # noqa: E402
 from ids.layers.l0_crypto import CRLCache  # noqa: E402
 from ids.layers.l2_ml import load_detector  # noqa: E402
 from ids.service import IDSPipeline  # noqa: E402
-import vehicle as sim  # noqa: E402
+import ids_vehicle as sim  # noqa: E402
 
 RESULTS = ROOT / "ids" / "experiments" / "results" / "adaptation"
 MIXED_ATTACKS = [a for a in sim.ATTACKS if a not in ("none", "tamper")]

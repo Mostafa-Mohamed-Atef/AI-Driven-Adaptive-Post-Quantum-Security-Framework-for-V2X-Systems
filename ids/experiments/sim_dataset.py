@@ -1,6 +1,6 @@
 """
 Generate a VeReMi-NextGen-format dataset from the project's own simulator
-(vehicles/vehicle.py, ring highway), so the unchanged training / evaluation
+(vehicles/ids_vehicle.py, ring highway), so the unchanged training / evaluation
 scripts can build a road map of the simulated road, test whether the VeReMi
 model transfers to it, and train a simulator model for the live demo.
 
@@ -35,7 +35,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "vehicles"))
 
 from ids.core.schema import parse_message  # noqa: E402
-import vehicle as sim  # noqa: E402
+import ids_vehicle as sim  # noqa: E402
 
 ATTACKS = [a for a in sim.ATTACKS if a not in ("none", "tamper", "replay")]
 MIN_GAP_M = 80.0   # free lane length needed around the ramp to enter
