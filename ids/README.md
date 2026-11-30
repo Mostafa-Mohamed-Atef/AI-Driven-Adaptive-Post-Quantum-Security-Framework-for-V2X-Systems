@@ -1,5 +1,7 @@
 # IDS — layered, evidence-based misbehaviour detection for V2X
 
+> **New here? Start with [GUIDE.md](GUIDE.md)** — the work process, the dataset in detail, every result and where to find it.
+
 Detects vehicles whose messages are correctly signed but lie about position, speed, heading or timing. It is the behavioural layer on top of the post-quantum-aware SCMS (Paper 1).
 
 It runs on the **published Paper 1 code** unchanged (`scms/pca.py` certificates, real CRYSTALS-Dilithium2 DENMs; synced from the upstream repo). Its traffic comes from the IDS testbed vehicles in `vehicles/ids_vehicle.py` (realistic motion, 14 attacks); the published demo vehicles in `vehicles/vehicle.py` are left as they are.
