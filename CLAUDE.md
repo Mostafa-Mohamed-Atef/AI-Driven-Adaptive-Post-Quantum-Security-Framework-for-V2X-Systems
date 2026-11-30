@@ -86,5 +86,5 @@ SCMS services are small Flask apps with in-memory state, run from the root `Dock
 
 The simulated road is a 2.5 km two-way ring highway (3 lanes each way, on-ramps at 0/90/180/270°, one speed per lane so independent containers never collide; constants at the top of `vehicles/vehicle.py`); sensor noise and claimed confidences mimic benign VeReMi. Vehicles send 1 Hz CAMs (ECDSA, with the PCA certificate attached) and a DENM every 10 s (simulated PQC) to broadcast :5020, the IDS :5011 and the dashboard :5008. `Vehicle.step(now)` has no I/O, so tests drive it in simulated time. Attackers log ground truth to `data/vehicles/groundtruth_<id>.jsonl`.
 
-### Notebook folder (`ids/notebooks/`) — leave untouched unless asked
-The user's old ST-GAT work: `main.ipynb`, `cross_scenario_eval.ipynb`, the Paper 2 draft `paper_stgat_ids.tex` + `refs_stgat.bib` (its baseline/ablation numbers are placeholders — see `ids/docs/audit.md` §N), slides tooling. Often has uncommitted edits.
+### Notebook folder (`ids/notebooks/`) — history, leave untouched unless asked
+The team's old ST-GAT work, kept as history: `main.ipynb`, `cross_scenario_eval.ipynb`, the old Paper 2 draft `paper_stgat_ids.tex` + `refs_stgat.bib` (wrong VeReMi citations), `README_AI_IDS.md`. Its results are invalid (`ids/docs/audit.md` §N). The architecture is re-implemented in `ids/experiments/stgat.py` and retrained fairly in `ids/experiments/stgat_vs_baselines.ipynb` (same data, splits and metrics as `mamba_vs_baselines.ipynb`; neighbour graph cached in `dataset/cache/stgat_neighbors_v4.npz`).

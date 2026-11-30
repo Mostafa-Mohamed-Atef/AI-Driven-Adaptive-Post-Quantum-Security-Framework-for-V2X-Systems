@@ -22,9 +22,9 @@ Detects vehicles whose messages are correctly signed but lie about position, spe
 | `core/` | message model and units (`schema.py`), bounded per-vehicle state, evidence, features, road map |
 | `layers/` | the five detection layers, L0–L4 |
 | `adaptation/` | safe self-adjustment of the ML layer: drift monitor, bounded threshold, fallback, shadow model + promotion gate, rollback |
-| `experiments/` | `train.py`, `evaluate.py`, `figures.py`; `results/` holds the JSON results, figure and trained model; `veremi_eda_and_model_selection.ipynb` holds the data analysis, preprocessing and model comparison; `mamba.py` + `mamba_vs_baselines.ipynb` hold the Mamba experiment (3 splits); `e2e_revocation.py` runs attack → alert → revocation → CRL end to end (`results/e2e/`); `sim_dataset.py` turns simulator traffic into a VeReMi-format CSV, `deploy.py` puts a model live (`results/sim/`, `models/xgb_sim`) |
+| `experiments/` | `train.py`, `evaluate.py`, `figures.py`; `results/` holds the JSON results, figure and trained model; `veremi_eda_and_model_selection.ipynb` holds the data analysis, preprocessing and model comparison; `mamba.py` + `mamba_vs_baselines.ipynb` and `stgat.py` + `stgat_vs_baselines.ipynb` hold the Mamba and fair ST-GAT comparisons (3 splits); `e2e_revocation.py` runs attack → alert → revocation → CRL end to end (`results/e2e/`); `sim_dataset.py` turns simulator traffic into a VeReMi-format CSV, `deploy.py` puts a model live (`results/sim/`, `models/xgb_sim`) |
 | `artifacts/` | the live model (`xgb_sim_robust`, trained on simulator traffic with randomised sensor noise) and its `adaptation_ref.json`; deploy with `experiments/deploy.py` |
-| `tests/` | 102 pytest tests, including the training/serving feature contract |
+| `tests/` | 108 pytest tests, including the training/serving feature contract |
 | `docs/` | progress report, audit of the old IDS, implementation plan, Paper 2 outline |
 | `notebooks/` | old ST-GAT research notebook and paper draft (kept as is) |
 

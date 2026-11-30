@@ -71,8 +71,8 @@ labels, vehicle-disjoint splits, thresholds chosen at a 1\,\% vehicle false-alar
 target), the model detects $91.3\pm2.4$\,\% of attacker vehicles at a
 $1.1\pm0.9$\,\% false-alarm rate (vehicle AUC $0.991$); the full pipeline revokes
 $76.5$\,\% of non-Sybil attackers with a median of $5.5$\,s per scenario and no
-honest vehicle. Gradient-boosted trees match or beat GRU and Mamba sequence
-models at a fraction of the cost. In a containerised prototype, all 14
+honest vehicle. Gradient-boosted trees match or beat GRU, Mamba and
+spatio-temporal graph-attention models at a fraction of the cost. In a containerised prototype, all 14
 simulated attacks are detected and revoked end to end in about 11\,s without a
 single false alert. Finally, the ML layer adapts safely at run time: a drift
 monitor, a bounded and freezable threshold, a fallback that strips the model's
@@ -132,8 +132,9 @@ This paper addresses all three. Our contributions are:
       (Sec.~\ref{sec:method}) and a quantification of its traps, including a
       previously unreported labelling error in one scenario.
 \item A \textbf{model study} (Sec.~\ref{sec:results}) showing that, on
-      engineered window features, gradient-boosted trees match or beat GRU and
-      Mamba~\cite{gu2023mamba} sequence models, and that the road-map prior,
+      engineered window features, gradient-boosted trees match or beat GRU,
+      Mamba~\cite{gu2023mamba} and spatio-temporal graph-attention models,
+      and that the road-map prior,
       not the model family, is what detects self-consistent lies.
 \item A \textbf{safe adaptation mechanism} for the ML layer
       (Sec.~\ref{sec:adapt}) --- drift monitoring, a bounded, rate-limited and
@@ -575,7 +576,7 @@ that training vehicles never covered look off-road. The map is part of the
 deployment, like the road geometry an RSU is configured with; it must
 describe the whole road.
 
-% source: results/mamba_comparison.json (3 splits)
+% source: results/mamba_comparison.json and results/stgat_comparison.json (same 3 splits)
 \begin{table}[t]
 \caption{Model families on identical splits and features (3 splits). Vehicle
 AUC and attackers detected exclude Sybil ghosts; detection at 1\,\% vehicle
@@ -587,10 +588,12 @@ FAR on the test vehicles. Latency per message on one CPU core.}
 \toprule
 Model & Veh.\ AUC & Attackers & Sybil & Train & ms/msg \\
 \midrule
+ST-GAT         & $0.965\pm0.016$ & $78.5\pm14.5$\,\% & $81.3\pm21.8$\,\% & 307\,s & 3.9 \\
 XGBoost        & $0.964\pm0.014$ & $85.6\pm6.2$\,\%  & $92.9\pm5.2$\,\%  & 11\,s  & 0.55 \\
 LightGBM       & $0.962\pm0.014$ & $87.0\pm5.2$\,\%  & $93.8\pm2.5$\,\%  & 9\,s   & 1.66 \\
 GRU            & $0.961\pm0.014$ & $79.5\pm15.6$\,\% & $67.4\pm47.8$\,\% & 51\,s  & 2.0 \\
 Mamba + window & $0.958\pm0.014$ & $73.5\pm15.4$\,\% & $82.2\pm8.1$\,\%  & 501\,s & 3.0 \\
+ST-GAT w/o graph & $0.956\pm0.021$ & $76.5\pm12.1$\,\% & $96.2\pm2.2$\,\% & 221\,s & 2.6 \\
 Mamba          & $0.949\pm0.013$ & $60.9\pm18.2$\,\% & $53.1\pm46.8$\,\% & 473\,s & 2.4 \\
 \bottomrule
 \end{tabular}
@@ -602,13 +605,27 @@ on the 85 window features with sequence models on the per-message feature
 sequences: a GRU~\cite{cho2014gru} and Mamba~\cite{gu2023mamba}, a selective
 state-space model, implemented in TensorFlow since the reference
 implementation requires a GPU. A Mamba variant that also receives the window
-features is included. The trees are best or tied on every metric, train
-40--55$\times$ faster than Mamba, and are the most stable across splits.
-Mamba is worse than XGBoost on all three splits ($\Delta$AUC $-0.015$). Giving
-it the engineered features closes most of the gap, which shows that the
-detection power comes from the features rather than the sequence model. With
-windows of at most 20 messages and one-message Sybil ghosts, there is little
-long-range structure for a sequence model to exploit. A single-split screen
+features is included. We also retrain ST-GAT, a four-stream spatio-temporal
+graph attention model from an earlier version of this project: a temporal
+Transformer over the message sequence, attention across the latest message's
+features, two graph-attention layers in which the vehicle attends over its
+neighbours (the vehicles heard in the previous 1.5\,s within 300\,m, up to
+eight), and an MLP over the window features.
+
+The trees are best or tied on every metric that matters for revocation,
+train 30--55$\times$ faster than the neural models, and are the most stable
+across splits. ST-GAT is the strongest neural model: its vehicle AUC ties
+XGBoost ($\Delta=+0.001\pm0.002$) and beats Mamba with window features on all
+three splits. At the 1\,\% false-alarm operating point, however, it detects
+7 points fewer attackers, with more than twice the spread across splits, at
+7$\times$ the latency. Its graph stream adds little: removing it costs 0.009
+AUC but \emph{improves} Sybil detection, because the engineered features
+already carry the neighbour signal (neighbour count, distance, overlap) and
+the road map. Mamba is worse than XGBoost on all three splits
+($\Delta$AUC $-0.015$). Giving it the engineered features closes most of the
+gap, which shows that the detection power comes from the features rather
+than the sequence model. With windows of at most 20 messages and one-message
+Sybil ghosts, there is little long-range structure to exploit. A single-split screen
 of further models ranked logistic regression (vehicle AUC 0.943), an MLP
 (0.933) and a random forest (0.966) below the boosted trees (0.971). We deploy
 XGBoost for its accuracy, its 0.55\,ms latency and its explainable gain-based
