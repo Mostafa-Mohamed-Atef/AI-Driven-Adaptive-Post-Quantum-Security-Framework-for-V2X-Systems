@@ -1,5 +1,7 @@
 # Paper 2 — the IDS: a guide to the work, the data and the results
 
+> **Written in November 2026.** The explanations still apply, but the numbers are older: the VeReMi results used a road map that included the test vehicles, and the revocation times were measured too short. The corrected results are in the [README](../README.md#current-results).
+
 **Graduation project, E-JUST 2026.** *AI-Driven Adaptive Post-Quantum Security Framework for V2X Systems.*
 
 Paper 1 (published) built a post-quantum-aware SCMS: vehicles sign their messages, and safety warnings (DENMs) use CRYSTALS-Dilithium2. A valid signature proves **who** sent a message, not **whether it is true**. A vehicle with valid credentials can still broadcast a false position, speed or heading.

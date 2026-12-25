@@ -1,0 +1,751 @@
+{
+  "check_against_published_counts": {
+    "timeDelayAttack": {
+      "ours": [
+        2357,
+        334270,
+        8396,
+        61778
+      ],
+      "published": [
+        2357,
+        334278,
+        8388,
+        61778
+      ],
+      "f1": 0.063,
+      "published_f1": 0.063
+    },
+    "constantPositionOffset": {
+      "ours": [
+        64654,
+        318678,
+        7738,
+        15731
+      ],
+      "published": [
+        64648,
+        318680,
+        7736,
+        15737
+      ],
+      "f1": 0.846,
+      "published_f1": 0.846
+    },
+    "randomPositionOffset": {
+      "ours": [
+        76171,
+        321061,
+        8531,
+        1038
+      ],
+      "published": [
+        76171,
+        321065,
+        8527,
+        1038
+      ],
+      "f1": 0.941,
+      "published_f1": 0.941
+    },
+    "positionMirroring": {
+      "ours": [
+        9136,
+        321182,
+        7976,
+        68507
+      ],
+      "published": [
+        9133,
+        321186,
+        7972,
+        68510
+      ],
+      "f1": 0.193,
+      "published_f1": 0.193
+    },
+    "constantSpeedOffset": {
+      "ours": [
+        40817,
+        319532,
+        8007,
+        38445
+      ],
+      "published": [
+        40817,
+        319536,
+        8003,
+        38445
+      ],
+      "f1": 0.637,
+      "published_f1": 0.637
+    },
+    "randomSpeedOffset": {
+      "ours": [
+        59624,
+        318904,
+        7190,
+        21083
+      ],
+      "published": [
+        59622,
+        318908,
+        7186,
+        21085
+      ],
+      "f1": 0.808,
+      "published_f1": 0.808
+    },
+    "zeroSpeedReport": {
+      "ours": [
+        72577,
+        319490,
+        9343,
+        5391
+      ],
+      "published": [
+        72573,
+        319494,
+        9339,
+        5395
+      ],
+      "f1": 0.908,
+      "published_f1": 0.908
+    },
+    "suddenStop": {
+      "ours": [
+        796,
+        354314,
+        9921,
+        41770
+      ],
+      "published": [
+        796,
+        354318,
+        9917,
+        41770
+      ],
+      "f1": 0.03,
+      "published_f1": 0.03
+    },
+    "suddenConstantSpeed": {
+      "ours": [
+        3350,
+        386602,
+        13927,
+        2922
+      ],
+      "published": [
+        3348,
+        386606,
+        13923,
+        2924
+      ],
+      "f1": 0.285,
+      "published_f1": 0.284
+    },
+    "reversedHeading": {
+      "ours": [
+        37642,
+        317614,
+        8386,
+        43159
+      ],
+      "published": [
+        37642,
+        317618,
+        8382,
+        43159
+      ],
+      "f1": 0.594,
+      "published_f1": 0.594
+    },
+    "feignedBraking": {
+      "ours": [
+        563,
+        366033,
+        10088,
+        30117
+      ],
+      "published": [
+        563,
+        366037,
+        10084,
+        30117
+      ],
+      "f1": 0.027,
+      "published_f1": 0.027
+    },
+    "accelerationMultiplication": {
+      "ours": [
+        1082,
+        365401,
+        9569,
+        30749
+      ],
+      "published": [
+        1082,
+        365405,
+        9565,
+        30749
+      ],
+      "f1": 0.051,
+      "published_f1": 0.051
+    },
+    "dosAttack": {
+      "ours": [
+        57845,
+        315388,
+        8763,
+        203227
+      ],
+      "published": [
+        57845,
+        315392,
+        8759,
+        203227
+      ],
+      "f1": 0.353,
+      "published_f1": 0.353
+    },
+    "trafficCongestionSybil": {
+      "ours": [
+        56163,
+        396124,
+        10677,
+        309192
+      ],
+      "published": [
+        56132,
+        396128,
+        10673,
+        309223
+      ],
+      "f1": 0.26,
+      "published_f1": 0.26
+    },
+    "dataReplay": {
+      "ours": [
+        13248,
+        323104,
+        9036,
+        61413
+      ],
+      "published": [
+        13246,
+        323114,
+        9026,
+        61415
+      ],
+      "f1": 0.273,
+      "published_f1": 0.273
+    }
+  },
+  "comparison": {
+    "messages": 1857297,
+    "message_level": {
+      "CaTch": {
+        "precision": 0.7826181719111838,
+        "recall": 0.3576355170438983,
+        "f1": 0.49092944363266594,
+        "false_positive_rate": 0.02740630369028507,
+        "mean_f1_over_attacks": 0.42726666666666674,
+        "f1_per_attack": {
+          "accelerationMultiplication": 0.053,
+          "constantPositionOffset": 0.833,
+          "constantSpeedOffset": 0.648,
+          "dataReplay": 0.272,
+          "dosAttack": 0.373,
+          "feignedBraking": 0.026,
+          "positionMirroring": 0.239,
+          "randomPositionOffset": 0.941,
+          "randomSpeedOffset": 0.794,
+          "reversedHeading": 0.621,
+          "suddenConstantSpeed": 0.319,
+          "suddenStop": 0.031,
+          "timeDelayAttack": 0.054,
+          "trafficCongestionSybil": 0.291,
+          "zeroSpeedReport": 0.914
+        }
+      },
+      "CaTch, merged stream": {
+        "precision": 0.7827319559793937,
+        "recall": 0.36092477776947784,
+        "f1": 0.49404222251003754,
+        "false_positive_rate": 0.02763987038422408,
+        "mean_f1_over_attacks": 0.43100000000000005,
+        "f1_per_attack": {
+          "accelerationMultiplication": 0.053,
+          "constantPositionOffset": 0.833,
+          "constantSpeedOffset": 0.65,
+          "dataReplay": 0.307,
+          "dosAttack": 0.374,
+          "feignedBraking": 0.026,
+          "positionMirroring": 0.24,
+          "randomPositionOffset": 0.942,
+          "randomSpeedOffset": 0.804,
+          "reversedHeading": 0.622,
+          "suddenConstantSpeed": 0.319,
+          "suddenStop": 0.034,
+          "timeDelayAttack": 0.054,
+          "trafficCongestionSybil": 0.291,
+          "zeroSpeedReport": 0.916
+        }
+      },
+      "ours, vehicle threshold": {
+        "precision": 0.9990398699066972,
+        "recall": 0.8627648713926446,
+        "f1": 0.9259150390546712,
+        "false_positive_rate": 0.00022875796788732742,
+        "mean_f1_over_attacks": 0.8533333333333333,
+        "f1_per_attack": {
+          "accelerationMultiplication": 0.969,
+          "constantPositionOffset": 0.626,
+          "constantSpeedOffset": 0.984,
+          "dataReplay": 0.915,
+          "dosAttack": 0.993,
+          "feignedBraking": 0.988,
+          "positionMirroring": 0.551,
+          "randomPositionOffset": 0.995,
+          "randomSpeedOffset": 0.993,
+          "reversedHeading": 0.991,
+          "suddenConstantSpeed": 0.833,
+          "suddenStop": 0.97,
+          "timeDelayAttack": 0.0,
+          "trafficCongestionSybil": 0.994,
+          "zeroSpeedReport": 0.998
+        }
+      },
+      "ours, F1 threshold from Validation": {
+        "precision": 0.9952392828442376,
+        "recall": 0.894280520903364,
+        "f1": 0.9420627426293149,
+        "false_positive_rate": 0.001180198765256542,
+        "mean_f1_over_attacks": 0.8825333333333333,
+        "f1_per_attack": {
+          "accelerationMultiplication": 0.981,
+          "constantPositionOffset": 0.809,
+          "constantSpeedOffset": 0.991,
+          "dataReplay": 0.95,
+          "dosAttack": 0.995,
+          "feignedBraking": 0.987,
+          "positionMirroring": 0.697,
+          "randomPositionOffset": 0.995,
+          "randomSpeedOffset": 0.993,
+          "reversedHeading": 0.992,
+          "suddenConstantSpeed": 0.863,
+          "suddenStop": 0.989,
+          "timeDelayAttack": 0.001,
+          "trafficCongestionSybil": 0.997,
+          "zeroSpeedReport": 0.998
+        }
+      }
+    },
+    "vehicle_level": {
+      "share": {
+        "threshold": 0.8095238095238096,
+        "validation_false_alarms": 0.006666666666666667,
+        "all": {
+          "traces": 14266,
+          "attackers": 2709,
+          "unique_vehicles": 1019,
+          "unique_attackers": 977,
+          "detection_rate": 0.28940568475452194,
+          "detection_rate_ci95": [
+            0.2729593596114332,
+            0.30663251273231107
+          ],
+          "false_alarm_rate": 0.0028554123042312017,
+          "false_alarm_rate_ci95": [
+            8.638562543192812e-05,
+            0.0064980635960839575
+          ],
+          "auc": 0.7905358303506209,
+          "sybil_detection_rate": 0.17418961567578728
+        },
+        "corrected": {
+          "traces": 14266,
+          "attackers": 2795,
+          "unique_vehicles": 1019,
+          "unique_attackers": 984,
+          "detection_rate": 0.2808586762075134,
+          "detection_rate_ci95": [
+            0.2647365214776449,
+            0.29737581679639635
+          ],
+          "false_alarm_rate": 0.0027896434486967135,
+          "false_alarm_rate_ci95": [
+            0.0,
+            0.006452273940210627
+          ],
+          "auc": 0.7875606979036659,
+          "sybil_detection_rate": 0.17418961567578728
+        },
+        "unseen": {
+          "traces": 7686,
+          "attackers": 1481,
+          "unique_vehicles": 549,
+          "unique_attackers": 527,
+          "detection_rate": 0.27481431465226197,
+          "detection_rate_ci95": [
+            0.2525184687709872,
+            0.29684351914036267
+          ],
+          "false_alarm_rate": 0.0032232070910556,
+          "false_alarm_rate_ci95": [
+            0.0,
+            0.008090647621052828
+          ],
+          "auc": 0.7939091506109348,
+          "sybil_detection_rate": 0.17418961567578728
+        },
+        "detection_at_test_far": {
+          "0.01": 0.37209302325581395,
+          "0.05": 0.46917681801402733,
+          "0.1": 0.5861941675895165
+        },
+        "per_attack": {
+          "accelerationMultiplication": 0.005,
+          "constantPositionOffset": 0.557,
+          "constantSpeedOffset": 0.478,
+          "dataReplay": 0.0,
+          "dosAttack": 0.059,
+          "feignedBraking": 0.0,
+          "positionMirroring": 0.0,
+          "randomPositionOffset": 0.995,
+          "randomSpeedOffset": 0.438,
+          "reversedHeading": 0.468,
+          "suddenConstantSpeed": 0.013,
+          "suddenStop": 0.0,
+          "timeDelayAttack": 0.005,
+          "trafficCongestionSybil": 0.174,
+          "zeroSpeedReport": 0.852
+        }
+      },
+      "lowest": {
+        "threshold": 1.0,
+        "validation_false_alarms": 0.12611111111111112,
+        "all": {
+          "traces": 14266,
+          "attackers": 2709,
+          "unique_vehicles": 1019,
+          "unique_attackers": 977,
+          "detection_rate": 0.6552233296419343,
+          "detection_rate_ci95": [
+            0.6363959618062462,
+            0.6739804372424423
+          ],
+          "false_alarm_rate": 0.11179371809293069,
+          "false_alarm_rate_ci95": [
+            0.09292832945597877,
+            0.13173695937430122
+          ],
+          "auc": 0.7987840326501483,
+          "sybil_detection_rate": 0.05469418253679543
+        },
+        "corrected": {
+          "traces": 14266,
+          "attackers": 2795,
+          "unique_vehicles": 1019,
+          "unique_attackers": 984,
+          "detection_rate": 0.6465116279069767,
+          "detection_rate_ci95": [
+            0.6278894494295262,
+            0.6653432092840965
+          ],
+          "false_alarm_rate": 0.10984221079243309,
+          "false_alarm_rate_ci95": [
+            0.09095635085380878,
+            0.13006613224906433
+          ],
+          "auc": 0.798435098605194,
+          "sybil_detection_rate": 0.05469418253679543
+        },
+        "unseen": {
+          "traces": 7686,
+          "attackers": 1481,
+          "unique_vehicles": 549,
+          "unique_attackers": 527,
+          "detection_rate": 0.6509115462525321,
+          "detection_rate_ci95": [
+            0.6260985675721022,
+            0.675920254729678
+          ],
+          "false_alarm_rate": 0.10024174053182917,
+          "false_alarm_rate_ci95": [
+            0.07625417679104222,
+            0.12569145297124323
+          ],
+          "auc": 0.8039097980816368,
+          "sybil_detection_rate": 0.05469418253679543
+        },
+        "detection_at_test_far": {
+          "0.01": 0.00036913990402362494,
+          "0.05": 0.00036913990402362494,
+          "0.1": 0.00036913990402362494
+        },
+        "per_attack": {
+          "accelerationMultiplication": 0.118,
+          "constantPositionOffset": 1.0,
+          "constantSpeedOffset": 0.365,
+          "dataReplay": 0.995,
+          "dosAttack": 0.872,
+          "feignedBraking": 0.099,
+          "positionMirroring": 0.576,
+          "randomPositionOffset": 1.0,
+          "randomSpeedOffset": 1.0,
+          "reversedHeading": 0.562,
+          "suddenConstantSpeed": 0.481,
+          "suddenStop": 0.892,
+          "timeDelayAttack": 0.123,
+          "trafficCongestionSybil": 0.055,
+          "zeroSpeedReport": 0.995
+        }
+      },
+      "share_merged": {
+        "threshold": 0.8095238095238096,
+        "validation_false_alarms": 0.006666666666666667,
+        "all": {
+          "traces": 14266,
+          "attackers": 2709,
+          "unique_vehicles": 1019,
+          "unique_attackers": 977,
+          "detection_rate": 0.29309708379475824,
+          "detection_rate_ci95": [
+            0.2767342032823443,
+            0.3101244309576416
+          ],
+          "false_alarm_rate": 0.0028554123042312017,
+          "false_alarm_rate_ci95": [
+            8.638562543192812e-05,
+            0.0064980635960839575
+          ],
+          "auc": 0.7929744470671041,
+          "sybil_detection_rate": 0.17444524191090444
+        },
+        "corrected": {
+          "traces": 14266,
+          "attackers": 2795,
+          "unique_vehicles": 1019,
+          "unique_attackers": 984,
+          "detection_rate": 0.2844364937388193,
+          "detection_rate_ci95": [
+            0.26837663876665074,
+            0.30105186797243383
+          ],
+          "false_alarm_rate": 0.0027896434486967135,
+          "false_alarm_rate_ci95": [
+            0.0,
+            0.006452273940210627
+          ],
+          "auc": 0.789847057735545,
+          "sybil_detection_rate": 0.17444524191090444
+        },
+        "unseen": {
+          "traces": 7686,
+          "attackers": 1481,
+          "unique_vehicles": 549,
+          "unique_attackers": 527,
+          "detection_rate": 0.27886563133018233,
+          "detection_rate_ci95": [
+            0.2564801729569013,
+            0.3011331557343824
+          ],
+          "false_alarm_rate": 0.0032232070910556,
+          "false_alarm_rate_ci95": [
+            0.0,
+            0.008090647621052828
+          ],
+          "auc": 0.796625371819572,
+          "sybil_detection_rate": 0.17444524191090444
+        },
+        "detection_at_test_far": {
+          "0.01": 0.37467700258397935,
+          "0.05": 0.4739756367663344,
+          "0.1": 0.5873015873015873
+        },
+        "per_attack": {
+          "accelerationMultiplication": 0.005,
+          "constantPositionOffset": 0.557,
+          "constantSpeedOffset": 0.488,
+          "dataReplay": 0.01,
+          "dosAttack": 0.059,
+          "feignedBraking": 0.0,
+          "positionMirroring": 0.005,
+          "randomPositionOffset": 0.995,
+          "randomSpeedOffset": 0.453,
+          "reversedHeading": 0.468,
+          "suddenConstantSpeed": 0.013,
+          "suddenStop": 0.0,
+          "timeDelayAttack": 0.005,
+          "trafficCongestionSybil": 0.174,
+          "zeroSpeedReport": 0.862
+        }
+      },
+      "lowest_merged": {
+        "threshold": 1.0,
+        "validation_false_alarms": 0.12777777777777777,
+        "all": {
+          "traces": 14266,
+          "attackers": 2709,
+          "unique_vehicles": 1019,
+          "unique_attackers": 977,
+          "detection_rate": 0.6607604282022886,
+          "detection_rate_ci95": [
+            0.6418120870179713,
+            0.6794454032237403
+          ],
+          "false_alarm_rate": 0.11482218568832742,
+          "false_alarm_rate_ci95": [
+            0.0958879700992759,
+            0.1353633914080485
+          ],
+          "auc": 0.7995838464224684,
+          "sybil_detection_rate": 0.054713846093342906
+        },
+        "corrected": {
+          "traces": 14266,
+          "attackers": 2795,
+          "unique_vehicles": 1019,
+          "unique_attackers": 984,
+          "detection_rate": 0.6518783542039356,
+          "detection_rate_ci95": [
+            0.6330288843859173,
+            0.6707589041239808
+          ],
+          "false_alarm_rate": 0.11289338331444512,
+          "false_alarm_rate_ci95": [
+            0.09403889035544483,
+            0.13365604485776802
+          ],
+          "auc": 0.7990774589230148,
+          "sybil_detection_rate": 0.054713846093342906
+        },
+        "unseen": {
+          "traces": 7686,
+          "attackers": 1481,
+          "unique_vehicles": 549,
+          "unique_attackers": 527,
+          "detection_rate": 0.6556380823767725,
+          "detection_rate_ci95": [
+            0.6307133805134957,
+            0.6814105466130114
+          ],
+          "false_alarm_rate": 0.10233682514101532,
+          "false_alarm_rate_ci95": [
+            0.07791102099098175,
+            0.12820913461538455
+          ],
+          "auc": 0.8053561061656078,
+          "sybil_detection_rate": 0.054713846093342906
+        },
+        "detection_at_test_far": {
+          "0.01": 0.00036913990402362494,
+          "0.05": 0.00036913990402362494,
+          "0.1": 0.00036913990402362494
+        },
+        "per_attack": {
+          "accelerationMultiplication": 0.118,
+          "constantPositionOffset": 1.0,
+          "constantSpeedOffset": 0.365,
+          "dataReplay": 0.995,
+          "dosAttack": 0.872,
+          "feignedBraking": 0.103,
+          "positionMirroring": 0.576,
+          "randomPositionOffset": 1.0,
+          "randomSpeedOffset": 1.0,
+          "reversedHeading": 0.567,
+          "suddenConstantSpeed": 0.506,
+          "suddenStop": 0.948,
+          "timeDelayAttack": 0.123,
+          "trafficCongestionSybil": 0.055,
+          "zeroSpeedReport": 0.995
+        }
+      },
+      "ours": {
+        "threshold": 0.9747115969657898,
+        "validation_false_alarms": 0.0325,
+        "all": {
+          "traces": 14266,
+          "attackers": 2709,
+          "unique_vehicles": 1019,
+          "unique_attackers": 977,
+          "detection_rate": 0.9036544850498339,
+          "detection_rate_ci95": [
+            0.893003396310372,
+            0.9143607942642832
+          ],
+          "false_alarm_rate": 0.01496928268581812,
+          "false_alarm_rate_ci95": [
+            0.008393148002206847,
+            0.022589066156620062
+          ],
+          "auc": 0.9630403182735305,
+          "sybil_detection_rate": 0.989371847686091
+        },
+        "corrected": {
+          "traces": 14266,
+          "attackers": 2795,
+          "unique_vehicles": 1019,
+          "unique_attackers": 984,
+          "detection_rate": 0.8794275491949911,
+          "detection_rate_ci95": [
+            0.8680376367571482,
+            0.8909999634683179
+          ],
+          "false_alarm_rate": 0.014209746316798885,
+          "false_alarm_rate_ci95": [
+            0.007547406242247416,
+            0.02189341574201959
+          ],
+          "auc": 0.9586720748238267,
+          "sybil_detection_rate": 0.989371847686091
+        },
+        "unseen": {
+          "traces": 7686,
+          "attackers": 1481,
+          "unique_vehicles": 549,
+          "unique_attackers": 527,
+          "detection_rate": 0.8926401080351114,
+          "detection_rate_ci95": [
+            0.8772535032761013,
+            0.9084746903300864
+          ],
+          "false_alarm_rate": 0.018372280419016923,
+          "false_alarm_rate_ci95": [
+            0.008542155080670846,
+            0.02993339898701042
+          ],
+          "auc": 0.959731130989852,
+          "sybil_detection_rate": 0.989371847686091
+        },
+        "detection_at_test_far": {
+          "0.01": 0.8959025470653378,
+          "0.05": 0.9213732004429679,
+          "0.1": 0.9265411590992987
+        },
+        "per_attack": {
+          "accelerationMultiplication": 1.0,
+          "constantPositionOffset": 0.911,
+          "constantSpeedOffset": 0.99,
+          "dataReplay": 0.99,
+          "dosAttack": 1.0,
+          "feignedBraking": 0.995,
+          "positionMirroring": 0.946,
+          "randomPositionOffset": 1.0,
+          "randomSpeedOffset": 1.0,
+          "reversedHeading": 1.0,
+          "suddenConstantSpeed": 0.696,
+          "suddenStop": 0.99,
+          "timeDelayAttack": 0.01,
+          "trafficCongestionSybil": 0.989,
+          "zeroSpeedReport": 1.0
+        }
+      }
+    },
+    "honest traces with a flagged message": {
+      "CaTch": 0.4204378298866488,
+      "CaTch, merged stream": 0.42571601626719735
+    }
+  }
+}

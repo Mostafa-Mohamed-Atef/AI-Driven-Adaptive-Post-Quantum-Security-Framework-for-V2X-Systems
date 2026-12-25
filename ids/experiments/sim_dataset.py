@@ -18,6 +18,14 @@ and `replay` (the replayed copies are exact duplicates, which dedupe_veremi
 removes, so it cannot be evaluated offline; the live e2e test covers both).
 
     python -m ids.experiments.sim_dataset --out dataset/sim/sim_ring.csv
+
+Road map from separate traffic (another hour, other vehicles, benign only), for
+train.py --map-source separate --map-csv ...:
+
+    python -m ids.experiments.sim_dataset --attacks "" --seed 108 --id-prefix map_ --out dataset/sim/sim_ring_map.csv
+
+Use a seed no other dataset uses (sim_ring: 7, sim_ring_robust: 8, drift runs: 11-13): the
+same seed gives the same vehicles under other names.
 """
 
 from __future__ import annotations
@@ -37,12 +45,13 @@ sys.path.insert(0, str(ROOT / "vehicles"))
 from ids.core.schema import parse_message  # noqa: E402
 import ids_vehicle as sim  # noqa: E402
 
-ATTACKS = [a for a in sim.ATTACKS if a not in ("none", "tamper", "replay")]
+ATTACKS = [a for a in sim.FIRST_ATTACKS if a not in ("none", "tamper", "replay")]
 MIN_GAP_M = 80.0   # free lane length needed around the ramp to enter
 
 
 def plan_traffic(duration_s: float, mean_arrival_s: float, attacker_share: float, seed: int,
-                 noise_range: tuple = (1.0, 1.0)) -> list[dict]:
+                 noise_range: tuple = (1.0, 1.0), id_prefix: str = "sim_",
+                 life_range: tuple = (20, 90), min_gap: float = MIN_GAP_M) -> list[dict]:
     rng = random.Random(seed)
     plan, t, n = [], 0.0, 0
     while True:
@@ -58,9 +67,9 @@ def plan_traffic(duration_s: float, mean_arrival_s: float, attacker_share: float
                     continue
                 theta = math.radians(v["ramp"]) + d * spd * (t - v["t0"]) / r
                 arc = abs((theta - math.radians(ramp) + math.pi) % (2 * math.pi) - math.pi) * r
-                clash |= arc < MIN_GAP_M
+                clash |= arc < min_gap
             if not clash:
-                plan.append({"id": f"sim_{n}", "t0": round(t, 3), "life": rng.uniform(20, 90),
+                plan.append({"id": f"{id_prefix}{n}", "t0": round(t, 3), "life": rng.uniform(*life_range),
                              "direction": d, "lane": lane, "ramp": ramp,
                              "attacker": rng.random() < attacker_share,
                              "attack_start": rng.uniform(0, 10), "seed": rng.randrange(2**31),
@@ -106,10 +115,12 @@ def main() -> None:
     ap.add_argument("--attacks", default=",".join(ATTACKS))
     ap.add_argument("--noise-range", default="1,1",
                     help="per-vehicle sensor-noise multiplier range, e.g. 1,4 (domain randomisation)")
+    ap.add_argument("--id-prefix", default="sim_",
+                    help="vehicle name prefix; use another one for traffic that must count as other vehicles")
     args = ap.parse_args()
 
     plan = plan_traffic(args.duration, args.mean_arrival, args.attacker_share, args.seed,
-                        tuple(float(x) for x in args.noise_range.split(",")))
+                        tuple(float(x) for x in args.noise_range.split(",")), args.id_prefix)
     print(f"{len(plan)} vehicles, {sum(p['attacker'] for p in plan)} attackers per attack scenario")
     epoch = 1_700_000_000.0
     frames = []

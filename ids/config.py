@@ -54,8 +54,19 @@ MAX_SPEED_INCONSISTENCY = _f("MAX_SPEED_INCONSISTENCY", 5.0)
 MAX_HEADING_INCONSISTENCY_DEG = _f("MAX_HEADING_INCONSISTENCY_DEG", 45.0)
 MIN_DISPLACEMENT_FOR_HEADING_M = 2.0
 MAX_ACCEL_INCONSISTENCY = _f("MAX_ACCEL_INCONSISTENCY", 3.0)
-MIN_BEACON_INTERVAL_S = _f("MIN_BEACON_INTERVAL_S", 0.5)  # CAMs are 1 Hz in VeReMi and the simulator
-MIN_NEIGHBOR_DIST_M = _f("MIN_NEIGHBOR_DIST_M", 2.5)
+MIN_BEACON_INTERVAL_S = _f("MIN_BEACON_INTERVAL_S", 0.5)  # for 1 Hz traffic (VeReMi); faster traffic: core/beacons.py
+# ── Message rate (core/beacons.py) ───────────────────────────────────────────
+# Highest legal CAM rate for the live service. IDSPipeline itself defaults to 1 Hz, the rate of VeReMi.
+MAX_BEACON_HZ = _f("MAX_BEACON_HZ", 10.0)
+ANALYSE_MIN_S = _f("ANALYSE_MIN_S", 0.5)       # a vehicle's next full analysis comes a random time in
+ANALYSE_MAX_S = _f("ANALYSE_MAX_S", 0.8)       # this range after the last one (below 1 s: 1 Hz cars are never skipped)
+MIN_SEND_GAP_FRACTION = _f("MIN_SEND_GAP_FRACTION", 0.6)   # of the legal period; leaves room for timer jitter
+RATE_WINDOW_S = _f("RATE_WINDOW_S", 2.0)
+MAX_RATE_FACTOR = _f("MAX_RATE_FACTOR", 1.5)   # x the legal rate, received within RATE_WINDOW_S
+MAX_HEADING_JUMP_DEG = _f("MAX_HEADING_JUMP_DEG", 90.0)
+# Distance at the same instant (MessageFeatures.closest_now). Tuned on the urban Train and
+# Validation traffic (experiments/tune_overlap.py); 1.0 m misses the simulator's ghosts, 1.1 m apart.
+MIN_NEIGHBOR_DIST_M = _f("MIN_NEIGHBOR_DIST_M", 1.5)
 MAX_LATENCY_S = _f("MAX_LATENCY_S", 1.0)
 MAX_FUTURE_S = _f("MAX_FUTURE_S", 0.5)
 REPLAY_CACHE_SIZE = _i("REPLAY_CACHE_SIZE", 50_000)

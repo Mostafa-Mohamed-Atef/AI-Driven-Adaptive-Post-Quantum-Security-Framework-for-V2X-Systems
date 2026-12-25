@@ -1,0 +1,518 @@
+[
+  {
+    "seed": 11,
+    "adaptive": false,
+    "phase_1": {
+      "benign_vehicles": 213,
+      "benign_alerted": 0,
+      "benign_revoked": 0,
+      "attackers": 14,
+      "attackers_revoked": 14,
+      "by_policy": {
+        "current: 2 reports from 2 layers, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 14
+        },
+        "2 layers with physics in 2 reports, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 13
+        },
+        "2 layers with physics in 2 reports, or 4 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 11
+        },
+        "2 reports each from 2 layers, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 13
+        },
+        "3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 13
+        },
+        "4 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 10
+        },
+        "2 layers only": {
+          "benign_revoked": 0,
+          "attackers_revoked": 14
+        },
+        "2 layers with physics in 2 reports only": {
+          "benign_revoked": 0,
+          "attackers_revoked": 9
+        }
+      }
+    },
+    "phase_2": {
+      "benign_vehicles": 418,
+      "benign_alerted": 3,
+      "benign_revoked": 0,
+      "attackers": 33,
+      "attackers_revoked": 30,
+      "by_policy": {
+        "current: 2 reports from 2 layers, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 30
+        },
+        "2 layers with physics in 2 reports, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 29
+        },
+        "2 layers with physics in 2 reports, or 4 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 25
+        },
+        "2 reports each from 2 layers, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 29
+        },
+        "3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 29
+        },
+        "4 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 21
+        },
+        "2 layers only": {
+          "benign_revoked": 0,
+          "attackers_revoked": 29
+        },
+        "2 layers with physics in 2 reports only": {
+          "benign_revoked": 0,
+          "attackers_revoked": 25
+        }
+      }
+    }
+  },
+  {
+    "seed": 11,
+    "adaptive": true,
+    "phase_1": {
+      "benign_vehicles": 213,
+      "benign_alerted": 0,
+      "benign_revoked": 0,
+      "attackers": 14,
+      "attackers_revoked": 14,
+      "by_policy": {
+        "current: 2 reports from 2 layers, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 14
+        },
+        "2 layers with physics in 2 reports, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 13
+        },
+        "2 layers with physics in 2 reports, or 4 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 11
+        },
+        "2 reports each from 2 layers, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 13
+        },
+        "3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 13
+        },
+        "4 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 10
+        },
+        "2 layers only": {
+          "benign_revoked": 0,
+          "attackers_revoked": 14
+        },
+        "2 layers with physics in 2 reports only": {
+          "benign_revoked": 0,
+          "attackers_revoked": 9
+        }
+      }
+    },
+    "phase_2": {
+      "benign_vehicles": 418,
+      "benign_alerted": 3,
+      "benign_revoked": 0,
+      "attackers": 33,
+      "attackers_revoked": 30,
+      "by_policy": {
+        "current: 2 reports from 2 layers, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 30
+        },
+        "2 layers with physics in 2 reports, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 29
+        },
+        "2 layers with physics in 2 reports, or 4 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 25
+        },
+        "2 reports each from 2 layers, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 29
+        },
+        "3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 29
+        },
+        "4 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 21
+        },
+        "2 layers only": {
+          "benign_revoked": 0,
+          "attackers_revoked": 29
+        },
+        "2 layers with physics in 2 reports only": {
+          "benign_revoked": 0,
+          "attackers_revoked": 25
+        }
+      }
+    }
+  },
+  {
+    "seed": 12,
+    "adaptive": false,
+    "phase_1": {
+      "benign_vehicles": 203,
+      "benign_alerted": 0,
+      "benign_revoked": 0,
+      "attackers": 13,
+      "attackers_revoked": 13,
+      "by_policy": {
+        "current: 2 reports from 2 layers, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 13
+        },
+        "2 layers with physics in 2 reports, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 13
+        },
+        "2 layers with physics in 2 reports, or 4 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 11
+        },
+        "2 reports each from 2 layers, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 13
+        },
+        "3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 12
+        },
+        "4 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 9
+        },
+        "2 layers only": {
+          "benign_revoked": 0,
+          "attackers_revoked": 11
+        },
+        "2 layers with physics in 2 reports only": {
+          "benign_revoked": 0,
+          "attackers_revoked": 8
+        }
+      }
+    },
+    "phase_2": {
+      "benign_vehicles": 424,
+      "benign_alerted": 4,
+      "benign_revoked": 0,
+      "attackers": 27,
+      "attackers_revoked": 24,
+      "by_policy": {
+        "current: 2 reports from 2 layers, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 24
+        },
+        "2 layers with physics in 2 reports, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 22
+        },
+        "2 layers with physics in 2 reports, or 4 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 22
+        },
+        "2 reports each from 2 layers, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 22
+        },
+        "3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 20
+        },
+        "4 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 15
+        },
+        "2 layers only": {
+          "benign_revoked": 0,
+          "attackers_revoked": 24
+        },
+        "2 layers with physics in 2 reports only": {
+          "benign_revoked": 0,
+          "attackers_revoked": 22
+        }
+      }
+    }
+  },
+  {
+    "seed": 12,
+    "adaptive": true,
+    "phase_1": {
+      "benign_vehicles": 203,
+      "benign_alerted": 0,
+      "benign_revoked": 0,
+      "attackers": 13,
+      "attackers_revoked": 13,
+      "by_policy": {
+        "current: 2 reports from 2 layers, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 13
+        },
+        "2 layers with physics in 2 reports, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 13
+        },
+        "2 layers with physics in 2 reports, or 4 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 11
+        },
+        "2 reports each from 2 layers, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 13
+        },
+        "3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 12
+        },
+        "4 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 9
+        },
+        "2 layers only": {
+          "benign_revoked": 0,
+          "attackers_revoked": 11
+        },
+        "2 layers with physics in 2 reports only": {
+          "benign_revoked": 0,
+          "attackers_revoked": 8
+        }
+      }
+    },
+    "phase_2": {
+      "benign_vehicles": 424,
+      "benign_alerted": 4,
+      "benign_revoked": 0,
+      "attackers": 27,
+      "attackers_revoked": 24,
+      "by_policy": {
+        "current: 2 reports from 2 layers, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 24
+        },
+        "2 layers with physics in 2 reports, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 22
+        },
+        "2 layers with physics in 2 reports, or 4 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 22
+        },
+        "2 reports each from 2 layers, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 22
+        },
+        "3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 20
+        },
+        "4 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 15
+        },
+        "2 layers only": {
+          "benign_revoked": 0,
+          "attackers_revoked": 24
+        },
+        "2 layers with physics in 2 reports only": {
+          "benign_revoked": 0,
+          "attackers_revoked": 22
+        }
+      }
+    }
+  },
+  {
+    "seed": 13,
+    "adaptive": false,
+    "phase_1": {
+      "benign_vehicles": 188,
+      "benign_alerted": 0,
+      "benign_revoked": 0,
+      "attackers": 13,
+      "attackers_revoked": 13,
+      "by_policy": {
+        "current: 2 reports from 2 layers, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 13
+        },
+        "2 layers with physics in 2 reports, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 12
+        },
+        "2 layers with physics in 2 reports, or 4 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 12
+        },
+        "2 reports each from 2 layers, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 12
+        },
+        "3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 9
+        },
+        "4 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 8
+        },
+        "2 layers only": {
+          "benign_revoked": 0,
+          "attackers_revoked": 12
+        },
+        "2 layers with physics in 2 reports only": {
+          "benign_revoked": 0,
+          "attackers_revoked": 11
+        }
+      }
+    },
+    "phase_2": {
+      "benign_vehicles": 429,
+      "benign_alerted": 5,
+      "benign_revoked": 1,
+      "attackers": 33,
+      "attackers_revoked": 32,
+      "by_policy": {
+        "current: 2 reports from 2 layers, or 3 reports": {
+          "benign_revoked": 1,
+          "attackers_revoked": 32
+        },
+        "2 layers with physics in 2 reports, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 32
+        },
+        "2 layers with physics in 2 reports, or 4 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 29
+        },
+        "2 reports each from 2 layers, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 32
+        },
+        "3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 31
+        },
+        "4 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 27
+        },
+        "2 layers only": {
+          "benign_revoked": 1,
+          "attackers_revoked": 30
+        },
+        "2 layers with physics in 2 reports only": {
+          "benign_revoked": 0,
+          "attackers_revoked": 24
+        }
+      }
+    }
+  },
+  {
+    "seed": 13,
+    "adaptive": true,
+    "phase_1": {
+      "benign_vehicles": 188,
+      "benign_alerted": 0,
+      "benign_revoked": 0,
+      "attackers": 13,
+      "attackers_revoked": 13,
+      "by_policy": {
+        "current: 2 reports from 2 layers, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 13
+        },
+        "2 layers with physics in 2 reports, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 12
+        },
+        "2 layers with physics in 2 reports, or 4 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 12
+        },
+        "2 reports each from 2 layers, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 12
+        },
+        "3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 9
+        },
+        "4 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 8
+        },
+        "2 layers only": {
+          "benign_revoked": 0,
+          "attackers_revoked": 12
+        },
+        "2 layers with physics in 2 reports only": {
+          "benign_revoked": 0,
+          "attackers_revoked": 11
+        }
+      }
+    },
+    "phase_2": {
+      "benign_vehicles": 429,
+      "benign_alerted": 5,
+      "benign_revoked": 1,
+      "attackers": 33,
+      "attackers_revoked": 32,
+      "by_policy": {
+        "current: 2 reports from 2 layers, or 3 reports": {
+          "benign_revoked": 1,
+          "attackers_revoked": 32
+        },
+        "2 layers with physics in 2 reports, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 32
+        },
+        "2 layers with physics in 2 reports, or 4 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 29
+        },
+        "2 reports each from 2 layers, or 3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 32
+        },
+        "3 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 31
+        },
+        "4 reports": {
+          "benign_revoked": 0,
+          "attackers_revoked": 27
+        },
+        "2 layers only": {
+          "benign_revoked": 1,
+          "attackers_revoked": 30
+        },
+        "2 layers with physics in 2 reports only": {
+          "benign_revoked": 0,
+          "attackers_revoked": 24
+        }
+      }
+    }
+  }
+]

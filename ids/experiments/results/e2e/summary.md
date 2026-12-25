@@ -22,3 +22,11 @@ Docker, published stack (`suddenStop_docker_published.json`): 7 published demo v
 | reversedHeading | 23.3 | 1.0 | 12.5 | 19.3 | PASS |
 | replay | 41.1 | 20.0 | 31.3 | 39.2 | PASS |
 | tamper | n/a | 0.0 | — | — | PASS (forged: alerted, correctly not revoked) |
+
+**Correction (2026-12-24):** the replay times above are 20 s too high (the clock started at the replayed message's original timestamp). Corrected runs: `replay_published_fixed1-3.json` (alert 0.0 s, revoked 10.1-10.4 s) and `replay_rules_fixed.json` (revoked 22.3 s).
+
+**Rerun (2026-12-25)** with the corrected `position_overlap` check (`<attack>_overlapfix.json`, one run each): all 14 PASS, no honest vehicle alerted; 12 insider attacks revoked after 10.1-12.5 s, sybil after 0.3 s, forger not revoked. Average 3.2-6.6 ms/message, p99 31-57 ms (other jobs ran on the machine). (Superseded by the second rerun below.)
+
+**Rerun (2026-12-25, second)** with the 10 Hz sampling and the model `xgb_live` (`<attack>_ratefix.json`, one run each): all 14 PASS, no honest vehicle alerted; 12 insider attacks revoked after 10.0-11.4 s, sybil after 0.2 s, forger not revoked. Average 1.9-3.1 ms/message, p99 22-29 ms. (Table VI now uses `table/`, below.)
+
+**Table VI, final (2026-12-25)**: `table/summary.json` (e2e_table.py): 15 insider attacks + forgery, with and without ML, 10 honest vehicles, 6 runs each. Replaces all values above for the paper, except the latency, which is from the `_ratefix` runs.

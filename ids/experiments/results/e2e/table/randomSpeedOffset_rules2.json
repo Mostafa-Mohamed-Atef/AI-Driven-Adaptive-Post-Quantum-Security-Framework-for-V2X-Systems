@@ -1,0 +1,83 @@
+{
+  "attack": "randomSpeedOffset",
+  "attacker": "18",
+  "attack_started": true,
+  "seconds_after_attack_start": {
+    "first_alert": 0.0,
+    "revoked": 21.5,
+    "ids_crl_updated": 28.7,
+    "rejected_after_revocation": 29.2
+  },
+  "attacker_certificate": "psnym_18_47185d1b",
+  "revocation_reason": "sustained misbehaviour: 3 reports within 120s",
+  "revocation_evidence": [
+    {
+      "reporter": "ids-1",
+      "layers": [
+        "plausibility"
+      ],
+      "kinds": [
+        "accel_mismatch",
+        "speed_mismatch"
+      ]
+    },
+    {
+      "reporter": "ids-1",
+      "layers": [
+        "plausibility"
+      ],
+      "kinds": [
+        "accel_mismatch",
+        "speed_mismatch"
+      ]
+    },
+    {
+      "reporter": "ids-1",
+      "layers": [
+        "plausibility"
+      ],
+      "kinds": [
+        "accel_mismatch",
+        "speed_mismatch"
+      ]
+    }
+  ],
+  "attacker_alert_kinds": [
+    "accel_mismatch",
+    "revoked_certificate",
+    "speed_mismatch"
+  ],
+  "attacker_identities_alerted": [
+    "18"
+  ],
+  "benign_vehicles_alerted": [],
+  "benign_vehicles_revoked": [],
+  "ids_stats": {
+    "messages_processed": 650,
+    "alerts_generated": 5,
+    "evidence_counts": {
+      "accel_mismatch": 29,
+      "invalid_signature": 1,
+      "revoked_certificate": 7,
+      "speed_mismatch": 27
+    },
+    "avg_latency_ms": 3.426,
+    "p99_latency_ms": 36.736,
+    "messages_forged": 1
+  },
+  "success": true,
+  "mode": "local",
+  "ml": null,
+  "benign_vehicles": [
+    "2",
+    "3",
+    "4",
+    "6",
+    "12",
+    "13",
+    "14",
+    "21",
+    "22",
+    "24"
+  ]
+}

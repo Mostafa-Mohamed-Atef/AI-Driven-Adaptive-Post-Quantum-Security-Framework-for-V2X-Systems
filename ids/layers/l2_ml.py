@@ -85,6 +85,8 @@ class XGBDetector:
         self.threshold = manifest.threshold
         self._booster = xgb.Booster()
         self._booster.load_model(os.path.join(artifact_dir, manifest.file))
+        # one row at a time: starting a thread team costs more than the prediction (experiments/load_test.py)
+        self._booster.set_param({"nthread": 1})
         self.road_map = (RoadMap.load(os.path.join(artifact_dir, manifest.road_map))
                          if manifest.road_map else None)
 

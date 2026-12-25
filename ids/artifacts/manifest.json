@@ -90,21 +90,72 @@
     "history_len"
   ],
   "window_size": 20,
-  "threshold": 0.9293238520622253,
-  "trained_on": "sim_ring_robust.csv (deduplicated, vehicle-ID split, seed 0)",
-  "map_source": "reference",
+  "threshold": 0.7580873966217041,
+  "trained_on": "simulated ring traffic, 8-325 cars at once, 1-10 Hz, 1-4x sensor noise (live_model.py)",
+  "map_source": "separate",
   "max_vehicle_far_target": 0.01,
-  "created": "2026-11-27T17:21:12.622360+00:00",
+  "created": "2026-12-25T12:37:23.449356+00:00",
   "ids_version": "2.0.0",
   "metrics": {
-    "accuracy": 0.986955150941909,
-    "precision": 0.9980612447802744,
-    "recall": 0.9546383909466978,
-    "f1": 0.9758670133910127,
-    "roc_auc": 0.9885523985459235,
-    "mcc": 0.9673840435237211,
-    "specificity": 0.999292080376105,
-    "n": 76122,
-    "positives": 21031
+    "8 cars": {
+      "honest": {
+        "cars": 170,
+        "flagged": 1,
+        "share": 0.0059
+      },
+      "attackers": {
+        "cars": 101,
+        "flagged": 100,
+        "share": 0.9901
+      }
+    },
+    "30 cars": {
+      "honest": {
+        "cars": 161,
+        "flagged": 1,
+        "share": 0.0062
+      },
+      "attackers": {
+        "cars": 90,
+        "flagged": 89,
+        "share": 0.9889
+      }
+    },
+    "100 cars": {
+      "honest": {
+        "cars": 251,
+        "flagged": 3,
+        "share": 0.012
+      },
+      "attackers": {
+        "cars": 127,
+        "flagged": 124,
+        "share": 0.9764
+      }
+    },
+    "200 cars": {
+      "honest": {
+        "cars": 488,
+        "flagged": 2,
+        "share": 0.0041
+      },
+      "attackers": {
+        "cars": 178,
+        "flagged": 174,
+        "share": 0.9775
+      }
+    },
+    "325 cars": {
+      "honest": {
+        "cars": 783,
+        "flagged": 4,
+        "share": 0.0051
+      },
+      "attackers": {
+        "cars": 328,
+        "flagged": 313,
+        "share": 0.9543
+      }
+    }
   }
 }

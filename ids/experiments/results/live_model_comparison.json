@@ -1,0 +1,474 @@
+{
+ "before": {
+  "all": {
+   "honest": {
+    "cars": 2570,
+    "alerted": 1772,
+    "revoked": 1431
+   },
+   "attackers": {
+    "cars": 291,
+    "alerted": 288,
+    "revoked": 284
+   }
+  },
+  "density": {
+   "100 cars": {
+    "honest": {
+     "cars": 333,
+     "alerted": 204,
+     "revoked": 182
+    },
+    "attackers": {
+     "cars": 30,
+     "alerted": 30,
+     "revoked": 30
+    }
+   },
+   "200 cars": {
+    "honest": {
+     "cars": 727,
+     "alerted": 509,
+     "revoked": 389
+    },
+    "attackers": {
+     "cars": 71,
+     "alerted": 70,
+     "revoked": 70
+    }
+   },
+   "30 cars": {
+    "honest": {
+     "cars": 112,
+     "alerted": 63,
+     "revoked": 57
+    },
+    "attackers": {
+     "cars": 10,
+     "alerted": 10,
+     "revoked": 10
+    }
+   },
+   "325 cars": {
+    "honest": {
+     "cars": 1207,
+     "alerted": 891,
+     "revoked": 702
+    },
+    "attackers": {
+     "cars": 160,
+     "alerted": 158,
+     "revoked": 154
+    }
+   },
+   "8 cars": {
+    "honest": {
+     "cars": 191,
+     "alerted": 105,
+     "revoked": 101
+    },
+    "attackers": {
+     "cars": 20,
+     "alerted": 20,
+     "revoked": 20
+    }
+   }
+  },
+  "hz": {
+   "1": {
+    "honest": {
+     "cars": 644,
+     "alerted": 238,
+     "revoked": 77
+    },
+    "attackers": {
+     "cars": 61,
+     "alerted": 60,
+     "revoked": 60
+    }
+   },
+   "10": {
+    "honest": {
+     "cars": 645,
+     "alerted": 645,
+     "revoked": 622
+    },
+    "attackers": {
+     "cars": 73,
+     "alerted": 73,
+     "revoked": 70
+    }
+   },
+   "2": {
+    "honest": {
+     "cars": 626,
+     "alerted": 235,
+     "revoked": 116
+    },
+    "attackers": {
+     "cars": 68,
+     "alerted": 66,
+     "revoked": 66
+    }
+   },
+   "5": {
+    "honest": {
+     "cars": 655,
+     "alerted": 654,
+     "revoked": 616
+    },
+    "attackers": {
+     "cars": 89,
+     "alerted": 89,
+     "revoked": 88
+    }
+   }
+  },
+  "noise": {
+   "1-4x": {
+    "honest": {
+     "cars": 1258,
+     "alerted": 904,
+     "revoked": 745
+    },
+    "attackers": {
+     "cars": 138,
+     "alerted": 135,
+     "revoked": 133
+    }
+   },
+   "nominal": {
+    "honest": {
+     "cars": 1312,
+     "alerted": 868,
+     "revoked": 686
+    },
+    "attackers": {
+     "cars": 153,
+     "alerted": 153,
+     "revoked": 151
+    }
+   }
+  },
+  "attack": {
+   "accelMultiplication": {
+    "cars": 17,
+    "alerted": 16,
+    "revoked": 16
+   },
+   "constPosOffset": {
+    "cars": 23,
+    "alerted": 23,
+    "revoked": 23
+   },
+   "constSpeedOffset": {
+    "cars": 20,
+    "alerted": 20,
+    "revoked": 20
+   },
+   "dos": {
+    "cars": 24,
+    "alerted": 24,
+    "revoked": 24
+   },
+   "feignedBraking": {
+    "cars": 21,
+    "alerted": 21,
+    "revoked": 20
+   },
+   "none": {
+    "cars": 2570,
+    "alerted": 1772,
+    "revoked": 1431
+   },
+   "randomPosOffset": {
+    "cars": 25,
+    "alerted": 24,
+    "revoked": 24
+   },
+   "randomSpeedOffset": {
+    "cars": 14,
+    "alerted": 14,
+    "revoked": 14
+   },
+   "replay": {
+    "cars": 28,
+    "alerted": 28,
+    "revoked": 28
+   },
+   "reversedHeading": {
+    "cars": 30,
+    "alerted": 30,
+    "revoked": 30
+   },
+   "suddenStop": {
+    "cars": 20,
+    "alerted": 20,
+    "revoked": 20
+   },
+   "sybil": {
+    "cars": 18,
+    "alerted": 18,
+    "revoked": 17
+   },
+   "timeDelay": {
+    "cars": 24,
+    "alerted": 24,
+    "revoked": 22
+   },
+   "zeroSpeed": {
+    "cars": 27,
+    "alerted": 26,
+    "revoked": 26
+   }
+  },
+  "final_ml_threshold": {
+   "325 cars/2001": 0.9293238520622253,
+   "325 cars/2002": 0.9293238520622253,
+   "200 cars/2001": 0.9293238520622253,
+   "200 cars/2002": 0.9293238520622253,
+   "100 cars/2001": 0.9293238520622253,
+   "100 cars/2002": 0.9293238520622253,
+   "30 cars/2001": 0.9293238520622253,
+   "30 cars/2002": 0.9293238520622253,
+   "8 cars/2001": 0.9293238520622253,
+   "8 cars/2002": 0.9293238520622253
+  }
+ },
+ "after": {
+  "all": {
+   "honest": {
+    "cars": 2570,
+    "alerted": 33,
+    "revoked": 6
+   },
+   "attackers": {
+    "cars": 291,
+    "alerted": 287,
+    "revoked": 284
+   }
+  },
+  "density": {
+   "100 cars": {
+    "honest": {
+     "cars": 333,
+     "alerted": 7,
+     "revoked": 0
+    },
+    "attackers": {
+     "cars": 30,
+     "alerted": 30,
+     "revoked": 30
+    }
+   },
+   "200 cars": {
+    "honest": {
+     "cars": 727,
+     "alerted": 12,
+     "revoked": 3
+    },
+    "attackers": {
+     "cars": 71,
+     "alerted": 70,
+     "revoked": 70
+    }
+   },
+   "30 cars": {
+    "honest": {
+     "cars": 112,
+     "alerted": 0,
+     "revoked": 0
+    },
+    "attackers": {
+     "cars": 10,
+     "alerted": 10,
+     "revoked": 10
+    }
+   },
+   "325 cars": {
+    "honest": {
+     "cars": 1207,
+     "alerted": 14,
+     "revoked": 3
+    },
+    "attackers": {
+     "cars": 160,
+     "alerted": 157,
+     "revoked": 154
+    }
+   },
+   "8 cars": {
+    "honest": {
+     "cars": 191,
+     "alerted": 0,
+     "revoked": 0
+    },
+    "attackers": {
+     "cars": 20,
+     "alerted": 20,
+     "revoked": 20
+    }
+   }
+  },
+  "hz": {
+   "1": {
+    "honest": {
+     "cars": 644,
+     "alerted": 11,
+     "revoked": 3
+    },
+    "attackers": {
+     "cars": 61,
+     "alerted": 60,
+     "revoked": 60
+    }
+   },
+   "10": {
+    "honest": {
+     "cars": 645,
+     "alerted": 7,
+     "revoked": 2
+    },
+    "attackers": {
+     "cars": 73,
+     "alerted": 72,
+     "revoked": 70
+    }
+   },
+   "2": {
+    "honest": {
+     "cars": 626,
+     "alerted": 3,
+     "revoked": 0
+    },
+    "attackers": {
+     "cars": 68,
+     "alerted": 67,
+     "revoked": 66
+    }
+   },
+   "5": {
+    "honest": {
+     "cars": 655,
+     "alerted": 12,
+     "revoked": 1
+    },
+    "attackers": {
+     "cars": 89,
+     "alerted": 88,
+     "revoked": 88
+    }
+   }
+  },
+  "noise": {
+   "1-4x": {
+    "honest": {
+     "cars": 1258,
+     "alerted": 21,
+     "revoked": 4
+    },
+    "attackers": {
+     "cars": 138,
+     "alerted": 135,
+     "revoked": 133
+    }
+   },
+   "nominal": {
+    "honest": {
+     "cars": 1312,
+     "alerted": 12,
+     "revoked": 2
+    },
+    "attackers": {
+     "cars": 153,
+     "alerted": 152,
+     "revoked": 151
+    }
+   }
+  },
+  "attack": {
+   "accelMultiplication": {
+    "cars": 17,
+    "alerted": 17,
+    "revoked": 16
+   },
+   "constPosOffset": {
+    "cars": 23,
+    "alerted": 23,
+    "revoked": 23
+   },
+   "constSpeedOffset": {
+    "cars": 20,
+    "alerted": 20,
+    "revoked": 20
+   },
+   "dos": {
+    "cars": 24,
+    "alerted": 24,
+    "revoked": 24
+   },
+   "feignedBraking": {
+    "cars": 21,
+    "alerted": 21,
+    "revoked": 20
+   },
+   "none": {
+    "cars": 2570,
+    "alerted": 33,
+    "revoked": 6
+   },
+   "randomPosOffset": {
+    "cars": 25,
+    "alerted": 24,
+    "revoked": 24
+   },
+   "randomSpeedOffset": {
+    "cars": 14,
+    "alerted": 14,
+    "revoked": 14
+   },
+   "replay": {
+    "cars": 28,
+    "alerted": 28,
+    "revoked": 28
+   },
+   "reversedHeading": {
+    "cars": 30,
+    "alerted": 30,
+    "revoked": 30
+   },
+   "suddenStop": {
+    "cars": 20,
+    "alerted": 20,
+    "revoked": 20
+   },
+   "sybil": {
+    "cars": 18,
+    "alerted": 18,
+    "revoked": 17
+   },
+   "timeDelay": {
+    "cars": 24,
+    "alerted": 22,
+    "revoked": 22
+   },
+   "zeroSpeed": {
+    "cars": 27,
+    "alerted": 26,
+    "revoked": 26
+   }
+  },
+  "final_ml_threshold": {
+   "325 cars/2001": 0.7580873966217041,
+   "325 cars/2002": 0.7580873966217041,
+   "200 cars/2001": 0.6552556100452562,
+   "200 cars/2002": 0.6552556100452562,
+   "100 cars/2001": 0.6552556100452562,
+   "100 cars/2002": 0.6552556100452562,
+   "30 cars/2001": 0.6552556100452562,
+   "30 cars/2002": 0.6552556100452562,
+   "8 cars/2001": 0.6552556100452562,
+   "8 cars/2002": 0.6552556100452562
+  }
+ }
+}

@@ -68,6 +68,11 @@ def idx(name: str) -> int:
 class MessageFeatures:
     vector: np.ndarray            # shape (len(MESSAGE_FEATURES),)
     window: np.ndarray            # shape (len(WINDOW_FEATURES),), over the history so far
+    # Metres to the closest neighbour at the moment this message was sent, for the
+    # position_overlap check only. Not a model input: `min_neighbor_dist` compares with
+    # where the neighbour was at its last message, up to NEIGHBOR_RECENCY_S earlier, so
+    # a car driving over the spot its leader has just left looks 0 m away.
+    closest_now: float = math.inf
 
     def __getitem__(self, name: str) -> float:
         return float(self.vector[_IDX[name]])
@@ -104,8 +109,8 @@ class FeatureExtractor:
         self.road_map = road_map
         self._range = neighbor_range
         self._recency = neighbor_recency
-        # grid cell -> {sender_id: (recv_time, x, y)}
-        self._grid: dict[tuple[int, int], dict[str, tuple[float, float, float]]] = {}
+        # grid cell -> {sender_id: its latest message}
+        self._grid: dict[tuple[int, int], dict[str, BSM]] = {}
         self._senders: VehicleTable[_SenderState] = VehicleTable(
             lambda: _SenderState(history=deque(maxlen=window_size)),
             ttl=ttl, max_size=max_vehicles, on_evict=self._forget,
@@ -113,22 +118,37 @@ class FeatureExtractor:
 
     # ── public ───────────────────────────────────────────────────────────────
 
-    def process(self, bsm: BSM) -> MessageFeatures | None:
+    def process(self, bsm: BSM, as_neighbour: bool = True) -> MessageFeatures | None:
         """Update state with `bsm` and return its features.
 
         Messages without kinematics (e.g. DENMs) update neighbour positions
-        but produce no features.
+        but produce no features. With `as_neighbour=False` (revoked senders) the
+        sender itself is still judged, but other vehicles do not see it.
         """
         st = self._senders.touch(bsm.sender_id, bsm.recv_time)
-        count, min_dist = self._neighbours(bsm)
-        self._register(bsm, st)
+        count, min_dist, closest_now = self._neighbours(bsm)
+        if as_neighbour:
+            self._register(bsm, st)
+        else:
+            self._hide(bsm.sender_id, st)
         if not bsm.has_kinematics:
             return None
 
         vec = self._message_vector(bsm, st.last, count, min_dist, self.road_map)
         st.last = bsm
         st.history.append(vec)
-        return MessageFeatures(vec, window_vector(st.history))
+        return MessageFeatures(vec, window_vector(st.history), closest_now)
+
+    def hide(self, sender_id: str) -> None:
+        """Stop using the sender's reported position when judging other vehicles."""
+        st = self._senders.get(sender_id)
+        if st is not None:
+            self._hide(sender_id, st)
+
+    def last_message(self, sender_id: str) -> BSM | None:
+        """The sender's last processed message with kinematics."""
+        st = self._senders.get(sender_id)
+        return st.last if st is not None else None
 
     def tracked_vehicles(self) -> int:
         return len(self._senders)
@@ -141,25 +161,33 @@ class FeatureExtractor:
     def _cell(self, x: float, y: float) -> tuple[int, int]:
         return int(math.floor(x / self._range)), int(math.floor(y / self._range))
 
-    def _neighbours(self, bsm: BSM) -> tuple[int, float]:
+    def _neighbours(self, bsm: BSM) -> tuple[int, float, float]:
         cx, cy = self._cell(bsm.x, bsm.y)
-        count, best = 0, self._range
+        count, best, best_now = 0, self._range, math.inf
         for gx in (cx - 1, cx, cx + 1):
             for gy in (cy - 1, cy, cy + 1):
-                for sid, (t, x, y) in self._grid.get((gx, gy), {}).items():
-                    if sid == bsm.sender_id or bsm.recv_time - t > self._recency:
+                for sid, other in self._grid.get((gx, gy), {}).items():
+                    if sid == bsm.sender_id or bsm.recv_time - other.recv_time > self._recency:
                         continue
-                    d = math.hypot(x - bsm.x, y - bsm.y)
+                    d = math.hypot(other.x - bsm.x, other.y - bsm.y)
                     if d <= self._range:
                         count += 1
                         best = min(best, d)
-        return count, best
+                        best_now = min(best_now, self._distance_now(bsm, other))
+        return count, best, best_now
+
+    def _distance_now(self, bsm: BSM, other: BSM) -> float:
+        """Distance to `other`, moved along its claimed velocity to `bsm`'s send time."""
+        dt = max(-self._recency, min(self._recency, bsm.send_time - other.send_time))
+        step = other.speed * dt if other.has_kinematics else 0.0
+        h = math.radians(other.heading) if step else 0.0
+        return math.hypot(other.x + step * math.sin(h) - bsm.x, other.y + step * math.cos(h) - bsm.y)
 
     def _register(self, bsm: BSM, st: _SenderState) -> None:
         cell = self._cell(bsm.x, bsm.y)
         if st.cell is not None and st.cell != cell:
             self._drop_from_cell(bsm.sender_id, st.cell)
-        self._grid.setdefault(cell, {})[bsm.sender_id] = (bsm.recv_time, bsm.x, bsm.y)
+        self._grid.setdefault(cell, {})[bsm.sender_id] = bsm
         st.cell = cell
 
     def _drop_from_cell(self, sender_id: str, cell: tuple[int, int]) -> None:
@@ -169,9 +197,13 @@ class FeatureExtractor:
             if not bucket:
                 del self._grid[cell]
 
-    def _forget(self, sender_id: str, st: _SenderState) -> None:
+    def _hide(self, sender_id: str, st: _SenderState) -> None:
         if st.cell is not None:
             self._drop_from_cell(sender_id, st.cell)
+            st.cell = None
+
+    def _forget(self, sender_id: str, st: _SenderState) -> None:
+        self._hide(sender_id, st)
 
     @staticmethod
     def _message_vector(bsm: BSM, prev: BSM | None, n_count: int, n_min: float,
@@ -252,13 +284,16 @@ def dedupe_veremi(df, scenario_col: str = "attack_type"):
 
     The CSV merges logs of several receivers, so ~50 % of rows are the same
     message heard twice (identical content, rcvTime ~300 ns apart). A single
-    IDS hears each broadcast once, so keep the first reception only. The key
-    includes the send time (ms), so messages that legitimately repeat content
-    at different times (e.g. suddenStop) are kept.
+    IDS hears each broadcast once, so keep the first reception only. A broadcast
+    is identified by its sender and send time (ms), not by its content: in
+    suddenStop and suddenConstantSpeed the dataset altered each receiver's copy
+    separately, so two copies of one broadcast can claim different speeds or
+    positions. Messages that repeat content at different times are kept.
     """
     send_ms = ((df["rcvTime"] - df["inter_msg_gap"] * 1e9) / 1e6).round().astype("int64")
-    key = [c for c in (scenario_col, "sender_id", "pos_x", "pos_y", "spd", "hed", "acl") if c in df.columns]
-    return df.assign(_send_ms=send_ms).drop_duplicates(subset=key + ["_send_ms"]).drop(columns="_send_ms")
+    key = [c for c in (scenario_col, "sender_id") if c in df.columns] + ["_send_ms"]
+    first = df.assign(_send_ms=send_ms).sort_values("rcvTime", kind="stable").drop_duplicates(subset=key).index
+    return df.loc[df.index.isin(first)]
 
 
 def build_veremi_road_map(df, senders=None, scenario_col: str = "attack_type",

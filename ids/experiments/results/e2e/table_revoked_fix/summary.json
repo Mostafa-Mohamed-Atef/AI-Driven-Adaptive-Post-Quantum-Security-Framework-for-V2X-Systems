@@ -1,0 +1,155 @@
+{
+ "timeDelay/ml": {
+  "runs": 6,
+  "attack_started": 6,
+  "first_alert_runs": 6,
+  "revoked_runs": 6,
+  "rejected_after_revocation_runs": 6,
+  "first_alert_s": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.1,
+   0.1
+  ],
+  "revoked_s": [
+   10.0,
+   10.3,
+   10.4,
+   10.7,
+   11.3,
+   11.3
+  ],
+  "rejected_after_revocation_s": [
+   18.1,
+   18.3,
+   19.0,
+   19.1,
+   19.3,
+   19.4
+  ],
+  "lanes_not_revoked": [],
+  "honest_vehicles": 60,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "avg_latency_ms": [
+   3.432,
+   3.561,
+   3.567,
+   3.503,
+   2.94,
+   2.923
+  ],
+  "p99_latency_ms": [
+   28.506,
+   32.289,
+   29.476,
+   28.702,
+   23.629,
+   22.417
+  ]
+ },
+ "replay/ml": {
+  "runs": 6,
+  "attack_started": 6,
+  "first_alert_runs": 6,
+  "revoked_runs": 6,
+  "rejected_after_revocation_runs": 6,
+  "first_alert_s": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.1,
+   0.1
+  ],
+  "revoked_s": [
+   10.2,
+   10.4,
+   11.0,
+   11.2,
+   11.4,
+   11.5
+  ],
+  "rejected_after_revocation_s": [
+   19.0,
+   19.1,
+   19.2,
+   19.2,
+   19.3,
+   19.6
+  ],
+  "lanes_not_revoked": [],
+  "honest_vehicles": 60,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "avg_latency_ms": [
+   3.55,
+   3.4,
+   3.55,
+   3.409,
+   2.973,
+   2.676
+  ],
+  "p99_latency_ms": [
+   30.446,
+   29.063,
+   32.514,
+   28.218,
+   25.364,
+   17.944
+  ]
+ },
+ "sybil/ml": {
+  "runs": 6,
+  "attack_started": 6,
+  "first_alert_runs": 6,
+  "revoked_runs": 6,
+  "rejected_after_revocation_runs": 6,
+  "first_alert_s": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.1,
+   0.2
+  ],
+  "revoked_s": [
+   0.2,
+   0.3,
+   0.3,
+   0.4,
+   0.4,
+   0.8
+  ],
+  "rejected_after_revocation_s": [
+   8.0,
+   8.2,
+   9.1,
+   9.2,
+   9.2,
+   9.4
+  ],
+  "lanes_not_revoked": [],
+  "honest_vehicles": 60,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "avg_latency_ms": [
+   3.181,
+   3.244,
+   3.24,
+   3.261,
+   2.777,
+   2.838
+  ],
+  "p99_latency_ms": [
+   25.898,
+   31.978,
+   26.933,
+   28.009,
+   22.667,
+   21.087
+  ]
+ }
+}

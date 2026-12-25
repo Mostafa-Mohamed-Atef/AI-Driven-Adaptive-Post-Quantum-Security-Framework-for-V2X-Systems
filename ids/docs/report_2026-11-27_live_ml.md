@@ -72,7 +72,7 @@ Times are seconds after the attacker's first malicious message. Full table: `ids
 **Notes:**
 - **Revocation speed.** Every revocation with ML uses the MA's "two independent layers" rule (ML + physics), which is why it is about twice as fast as rules only.
 - **The remaining delay** before the revoked certificate is flagged is mostly the IDS's 10 s CRL refresh. Shortening `CRL_REFRESH_S` would shorten it.
-- **Replay is slow by design:** the attacker starts replaying only 20 s after the attack begins, once it has recorded enough messages.
+- **Correction (2026-12-24): replay is not slow.** The 20 s in the replay row was a measurement error: the clock started at the replayed message's original timestamp. Measured from the first replayed transmission, the alert comes at 0.0 s and revocation at 10.1–10.4 s (`results/e2e/replay_published_fixed*.json`).
 - **The rules-only column was measured before the ring road was added** (straight-road simulator).
 
 **Docker, full stack with ML** (`suddenStop`, the attack physics cannot stop):

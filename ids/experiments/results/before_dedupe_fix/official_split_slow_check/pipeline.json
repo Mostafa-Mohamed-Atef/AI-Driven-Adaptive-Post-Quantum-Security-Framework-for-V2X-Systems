@@ -1,0 +1,193 @@
+{
+  "none": {
+    "all_test_vehicles": {
+      "attackers": 1262,
+      "unique_attackers": 451,
+      "detected": 1035,
+      "detected_pct": 82.0,
+      "detected_ci95": [
+        80.1,
+        83.9
+      ],
+      "revoked": 845,
+      "revoked_pct": 67.0,
+      "revoked_ci95": [
+        63.9,
+        69.9
+      ],
+      "median_of_scenario_median_time_to_revoke_s": 12.0,
+      "honest_traces": 6354,
+      "unique_honest": 476,
+      "honest_alerted": 529,
+      "unique_honest_alerted": 69,
+      "honest_revoked": 28,
+      "honest_revoked_vehicles": {
+        "veh_3019": 1,
+        "veh_3026": 1,
+        "veh_3167": 1,
+        "veh_3818": 1,
+        "veh_3905": 1,
+        "veh_3982": 1,
+        "veh_4065": 1,
+        "veh_4079": 1,
+        "veh_4093": 1,
+        "veh_4155": 1,
+        "veh_4390": 15,
+        "veh_4391": 1,
+        "veh_4798": 2
+      }
+    },
+    "unseen_test_vehicles": {
+      "attackers": 548,
+      "unique_attackers": 197,
+      "detected": 461,
+      "detected_pct": 84.1,
+      "detected_ci95": [
+        81.3,
+        86.9
+      ],
+      "revoked": 393,
+      "revoked_pct": 71.7,
+      "revoked_ci95": [
+        67.5,
+        75.9
+      ],
+      "median_of_scenario_median_time_to_revoke_s": 12.0,
+      "honest_traces": 2796,
+      "unique_honest": 209,
+      "honest_alerted": 411,
+      "unique_honest_alerted": 40,
+      "honest_revoked": 19,
+      "honest_revoked_vehicles": {
+        "veh_3026": 1,
+        "veh_3905": 1,
+        "veh_4390": 15,
+        "veh_4798": 2
+      }
+    }
+  },
+  "others": {
+    "all_test_vehicles": {
+      "attackers": 1262,
+      "unique_attackers": 451,
+      "detected": 1102,
+      "detected_pct": 87.3,
+      "detected_ci95": [
+        85.5,
+        89.0
+      ],
+      "revoked": 865,
+      "revoked_pct": 68.5,
+      "revoked_ci95": [
+        65.2,
+        71.6
+      ],
+      "median_of_scenario_median_time_to_revoke_s": 16.0,
+      "honest_traces": 6354,
+      "unique_honest": 476,
+      "honest_alerted": 420,
+      "unique_honest_alerted": 56,
+      "honest_revoked": 11,
+      "honest_revoked_vehicles": {
+        "veh_3019": 1,
+        "veh_3167": 1,
+        "veh_3818": 1,
+        "veh_3905": 1,
+        "veh_3982": 1,
+        "veh_4065": 1,
+        "veh_4079": 1,
+        "veh_4093": 1,
+        "veh_4155": 1,
+        "veh_4391": 1,
+        "veh_4798": 1
+      }
+    },
+    "unseen_test_vehicles": {
+      "attackers": 548,
+      "unique_attackers": 197,
+      "detected": 492,
+      "detected_pct": 89.8,
+      "detected_ci95": [
+        87.3,
+        92.1
+      ],
+      "revoked": 408,
+      "revoked_pct": 74.5,
+      "revoked_ci95": [
+        70.1,
+        78.6
+      ],
+      "median_of_scenario_median_time_to_revoke_s": 13.0,
+      "honest_traces": 2796,
+      "unique_honest": 209,
+      "honest_alerted": 325,
+      "unique_honest_alerted": 32,
+      "honest_revoked": 2,
+      "honest_revoked_vehicles": {
+        "veh_3905": 1,
+        "veh_4798": 1
+      }
+    }
+  },
+  "rules": {
+    "all_test_vehicles": {
+      "attackers": 1262,
+      "unique_attackers": 451,
+      "detected": 849,
+      "detected_pct": 67.3,
+      "detected_ci95": [
+        64.8,
+        69.8
+      ],
+      "revoked": 513,
+      "revoked_pct": 40.6,
+      "revoked_ci95": [
+        37.5,
+        43.7
+      ],
+      "median_of_scenario_median_time_to_revoke_s": 28.0,
+      "honest_traces": 6354,
+      "unique_honest": 476,
+      "honest_alerted": 344,
+      "unique_honest_alerted": 49,
+      "honest_revoked": 10,
+      "honest_revoked_vehicles": {
+        "veh_3019": 1,
+        "veh_3167": 1,
+        "veh_3818": 1,
+        "veh_3905": 1,
+        "veh_3982": 1,
+        "veh_4065": 1,
+        "veh_4079": 1,
+        "veh_4093": 1,
+        "veh_4155": 1,
+        "veh_4391": 1
+      }
+    },
+    "unseen_test_vehicles": {
+      "attackers": 548,
+      "unique_attackers": 197,
+      "detected": 372,
+      "detected_pct": 67.9,
+      "detected_ci95": [
+        64.1,
+        71.8
+      ],
+      "revoked": 224,
+      "revoked_pct": 40.9,
+      "revoked_ci95": [
+        36.4,
+        45.5
+      ],
+      "median_of_scenario_median_time_to_revoke_s": 28.5,
+      "honest_traces": 2796,
+      "unique_honest": 209,
+      "honest_alerted": 263,
+      "unique_honest_alerted": 27,
+      "honest_revoked": 1,
+      "honest_revoked_vehicles": {
+        "veh_3905": 1
+      }
+    }
+  }
+}

@@ -37,6 +37,7 @@ from ids.adaptation.shadow import ShadowEvaluator, same_road_map
 from ids.layers.l0_crypto import CRLCache, SignatureVerifier
 from ids.layers.l2_ml import load_detector
 from ids.core.evidence import Evidence
+from ids.core.beacons import BeaconMonitor
 from ids.core.features import FeatureExtractor
 from ids.layers.l3_fusion import EvidenceFusion
 from ids.layers.l1_plausibility import PlausibilityChecker
@@ -53,7 +54,11 @@ class IDSPipeline:
     """All detection state. Not thread-safe: call from one thread (or under a lock)."""
 
     def __init__(self, crl: CRLCache | None = None, detector=None, reporter: MAReporter | None = None,
-                 verifier: SignatureVerifier | None = None, adaptation: AdaptationManager | None = None):
+                 verifier: SignatureVerifier | None = None, adaptation: AdaptationManager | None = None,
+                 max_beacon_hz: float = 1.0, seed: int | None = None):
+        """`max_beacon_hz`: highest legal message rate; 1 = VeReMi traffic, every message is
+        analysed. `seed` fixes which messages are analysed (experiments only)."""
+        self.beacons = BeaconMonitor(max_beacon_hz, seed)
         self.extractor = FeatureExtractor(road_map=getattr(detector, "road_map", None))
         self.plausibility = PlausibilityChecker()
         self.fusion = EvidenceFusion()
@@ -65,6 +70,7 @@ class IDSPipeline:
         self.alerts: deque[dict] = deque(maxlen=config.MAX_ALERTS)
         self.evidence_counts: Counter = Counter()
         self.alert_kinds: Counter = Counter()
+        self.skipped = 0                 # messages checked quickly only (core/beacons.py)
         self.processed = self.rejected = self.forged = self.ml_errors = self.alert_total = 0
         self._latencies: deque[float] = deque(maxlen=2_000)
 
@@ -80,6 +86,7 @@ class IDSPipeline:
     def process_bsm(self, bsm: BSM) -> list[dict]:
         t0 = time.perf_counter()
         score = feats = None
+        analysed = True
         crypto_ev = self.verifier.check(bsm) if self.verifier is not None else []
         if any(ev.kind in FORGERY_KINDS for ev in crypto_ev):
             # Not authenticated: it may name someone else's identity, so it must
@@ -89,15 +96,32 @@ class IDSPipeline:
             bsm = replace(bsm, sender_id=f"unauthenticated:{bsm.sender_id}", certificate_id="")
             evidence = crypto_ev
         else:
-            feats = self.extractor.process(bsm)
-            evidence = crypto_ev + self.crl.check(bsm) + self.plausibility.check(bsm, feats)
+            revoked = self.crl.check(bsm)
+            evidence = crypto_ev + revoked
+            if revoked:
+                # A proven liar's claimed position must not count against the vehicles
+                # beside it (also when this message is not analysed in full).
+                self.extractor.hide(bsm.sender_id)
+            if self.beacons.active and bsm.has_kinematics:
+                quick = (self.plausibility.check(bsm, None)
+                         + self.beacons.check(bsm, self.extractor.last_message(bsm.sender_id)))
+                evidence += quick
+                analysed = bool(quick) or self.beacons.due(bsm)   # anything suspicious is always looked at
+                if analysed:
+                    self.beacons.analysed(bsm)
+                    feats = self.extractor.process(bsm, as_neighbour=not revoked)
+                    evidence += self.plausibility.physics(feats)
+            else:
+                feats = self.extractor.process(bsm, as_neighbour=not revoked)
+                evidence += self.plausibility.check(bsm, feats)
             if self.detector is not None and feats is not None:
                 score, ml_ev = self._ml_evidence(feats.window)
                 evidence += ml_ev
         for ev in evidence:
             self.evidence_counts[ev.kind] += 1
 
-        alert = self.fusion.add(bsm, evidence)
+        self.skipped += not analysed
+        alert = self.fusion.add(bsm, evidence, count=analysed or bool(evidence))
         if score is not None and self.adaptation is not None:
             self.adaptation.observe(bsm.sender_id, bsm.recv_time, feats.window, score, evidence, alert)
         self.processed += 1
@@ -159,6 +183,7 @@ class IDSPipeline:
             "messages_processed": self.processed,
             "messages_rejected": self.rejected,
             "messages_forged": self.forged,
+            "messages_quick_check_only": self.skipped,
             "alerts_generated": self.alert_total,
             "attacks_detected": dict(self.alert_kinds),
             "evidence_counts": dict(self.evidence_counts),
@@ -182,7 +207,8 @@ class IDSService:
         self.verifier = SignatureVerifier()
         detector = load_detector(config.ARTIFACT_DIR)
         self.pipeline = IDSPipeline(crl=self.crl, detector=detector, reporter=self.reporter,
-                                    verifier=self.verifier, adaptation=build_adaptation(detector))
+                                    verifier=self.verifier, adaptation=build_adaptation(detector),
+                                    max_beacon_hz=config.MAX_BEACON_HZ)
         self.lock = threading.Lock()
         self.ingest: queue.Queue = queue.Queue(maxsize=config.INGEST_QUEUE_SIZE)
         self.received = self.queue_drops = self.invalid_json = 0

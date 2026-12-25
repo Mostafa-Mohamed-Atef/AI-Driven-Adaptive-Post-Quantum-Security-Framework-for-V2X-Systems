@@ -77,3 +77,23 @@ def test_reversed_heading_attackers_are_caught(veremi):
             total += 1
             hits += "heading_mismatch" in kinds
     assert total > 20 and hits / total > 0.7
+
+
+def test_two_vehicles_in_the_same_place_overlap():
+    msgs = [cam(vid="1", t=T0, x=0.0, speed=25.0), cam(vid="2", t=T0 + 0.02, x=1.0, speed=25.0)]
+    assert "position_overlap" in run(msgs)[-1]
+
+
+def test_driving_over_the_spot_the_leader_left_is_not_an_overlap():
+    # 20 m behind at 25 m/s: 0.8 s later the follower is exactly where the leader last reported.
+    msgs = []
+    for k in range(5):
+        msgs += [cam(vid="lead", t=T0 + k, x=25.0 * k, speed=25.0),
+                 cam(vid="follow", t=T0 + k + 0.8, x=25.0 * k, speed=25.0)]
+    assert all(not kinds for kinds in run(msgs))
+
+
+def test_overlap_after_a_vehicle_sent_only_a_position():
+    denm = cam(vid="1", t=T0, x=0.0)
+    denm["data"].update(message_type="DENM", speed=None, heading=None)
+    assert "position_overlap" in run([denm, cam(vid="2", t=T0 + 0.02, x=0.5, speed=25.0)])[-1]

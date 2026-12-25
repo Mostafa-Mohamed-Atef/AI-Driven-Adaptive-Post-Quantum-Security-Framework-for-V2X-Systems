@@ -14,3 +14,5 @@
 /ids/experiments/results/models/*_deployed/
 /ids/experiments/results/models/*_candidate/
 /ids/experiments/results/models/*_simmap/
+# project report: contains student ID numbers
+/PQA SCMS V2X doc.pdf

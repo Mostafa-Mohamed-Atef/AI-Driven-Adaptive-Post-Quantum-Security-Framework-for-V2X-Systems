@@ -31,6 +31,12 @@ class PlausibilityChecker:
             self._check_physics(feats, ev)
         return ev
 
+    def physics(self, feats: MessageFeatures) -> list[Evidence]:
+        """The checks that need the sender's previous message."""
+        ev: list[Evidence] = []
+        self._check_physics(feats, ev)
+        return ev
+
     # ── checks ───────────────────────────────────────────────────────────────
 
     @staticmethod
@@ -64,9 +70,9 @@ class PlausibilityChecker:
 
     @staticmethod
     def _check_physics(f: MessageFeatures, ev: list[Evidence]) -> None:
-        if f["min_neighbor_dist"] < config.MIN_NEIGHBOR_DIST_M:
+        if f.closest_now < config.MIN_NEIGHBOR_DIST_M:
             ev.append(Evidence("position_overlap", WEAK,
-                               f"{f['min_neighbor_dist']:.1f} m from another vehicle"))
+                               f"{f.closest_now:.1f} m from another vehicle"))
         if not f["has_prev"]:
             return
         if f["beacon_interval"] < config.MIN_BEACON_INTERVAL_S:

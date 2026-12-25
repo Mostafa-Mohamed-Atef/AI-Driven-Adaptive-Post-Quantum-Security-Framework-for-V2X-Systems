@@ -1,0 +1,836 @@
+{
+  "data": "highway, official partitions, road map from other vehicles",
+  "runs": [
+    {
+      "variant": "clean",
+      "seed": 0,
+      "trees": 62,
+      "reported": {
+        "message_f1": 0.9112191880135331,
+        "message_auc": 0.9670777085442804,
+        "vehicle_auc": 0.960148750963193,
+        "vehicle_detection_at_1pct_far": 0.8573692551505546
+      },
+      "actual": {
+        "message_f1": 0.9112191880135331,
+        "message_auc": 0.9670777085442804,
+        "vehicle_auc": 0.960148750963193,
+        "vehicle_detection_at_1pct_far": 0.8573692551505546
+      }
+    },
+    {
+      "variant": "duplicates",
+      "seed": 0,
+      "trees": 104,
+      "reported": {
+        "message_f1": 0.878882659203956,
+        "message_auc": 0.952078850415767,
+        "vehicle_auc": 0.9558983631119077,
+        "vehicle_detection_at_1pct_far": 0.7856012658227848
+      },
+      "actual": {
+        "message_f1": 0.9002518323623379,
+        "message_auc": 0.9634254980842505,
+        "vehicle_auc": 0.9584470876118693,
+        "vehicle_detection_at_1pct_far": 0.7329635499207607
+      }
+    },
+    {
+      "variant": "scenario labels",
+      "seed": 0,
+      "trees": 21,
+      "reported": {
+        "message_f1": 0.4607550579023736,
+        "message_auc": 0.6185547330594323,
+        "vehicle_auc": 0.5841701176268828,
+        "vehicle_detection_at_1pct_far": 0.1092436974789916
+      },
+      "actual": {
+        "message_f1": 0.7523201277317633,
+        "message_auc": 0.9329123757056865,
+        "vehicle_auc": 0.93192167037205,
+        "vehicle_detection_at_1pct_far": 0.5412044374009509
+      }
+    },
+    {
+      "variant": "units",
+      "seed": 0,
+      "trees": 43,
+      "reported": {
+        "message_f1": 0.4454573187144472,
+        "message_auc": 0.6994876849042245,
+        "vehicle_auc": 0.8033341978928116,
+        "vehicle_detection_at_1pct_far": 0.27496038034865294
+      },
+      "actual": {
+        "message_f1": 0.4454573187144472,
+        "message_auc": 0.6994876849042245,
+        "vehicle_auc": 0.8033341978928116,
+        "vehicle_detection_at_1pct_far": 0.27496038034865294
+      }
+    },
+    {
+      "variant": "row split",
+      "seed": 0,
+      "trees": 717,
+      "reported": {
+        "message_f1": 0.9779004086732436,
+        "message_auc": 0.9986442357051298,
+        "vehicle_auc": 0.9982775516775234,
+        "vehicle_detection_at_1pct_far": 0.9831670822942643
+      },
+      "actual": {
+        "message_f1": 0.921824278392643,
+        "message_auc": 0.9685641428862128,
+        "vehicle_auc": 0.960253967492204,
+        "vehicle_detection_at_1pct_far": 0.8922345483359746
+      }
+    },
+    {
+      "variant": "file split",
+      "seed": 0,
+      "trees": 68,
+      "reported": {
+        "message_f1": 0.9350570593748277,
+        "message_auc": 0.9662301130703786,
+        "vehicle_auc": 0.972147839198966,
+        "vehicle_detection_at_1pct_far": 0.9186746987951807
+      },
+      "actual": {
+        "message_f1": 0.9182012716576802,
+        "message_auc": 0.9652301030497124,
+        "vehicle_auc": 0.958141548517694,
+        "vehicle_detection_at_1pct_far": 0.7971473851030111
+      }
+    },
+    {
+      "variant": "all",
+      "seed": 0,
+      "trees": 35,
+      "reported": {
+        "message_f1": 0.26392945219420527,
+        "message_auc": 0.5412749233904887,
+        "vehicle_auc": 0.5369559401939956,
+        "vehicle_detection_at_1pct_far": 0.11378833294904311
+      },
+      "actual": {
+        "message_f1": 0.4163674402763587,
+        "message_auc": 0.6517292897159401,
+        "vehicle_auc": 0.7827577946507674,
+        "vehicle_detection_at_1pct_far": 0.2805071315372425
+      }
+    },
+    {
+      "variant": "clean",
+      "seed": 1,
+      "trees": 84,
+      "reported": {
+        "message_f1": 0.907465556874352,
+        "message_auc": 0.9666249242153295,
+        "vehicle_auc": 0.9599942626323195,
+        "vehicle_detection_at_1pct_far": 0.8676703645007924
+      },
+      "actual": {
+        "message_f1": 0.907465556874352,
+        "message_auc": 0.9666249242153295,
+        "vehicle_auc": 0.9599942626323195,
+        "vehicle_detection_at_1pct_far": 0.8676703645007924
+      }
+    },
+    {
+      "variant": "duplicates",
+      "seed": 1,
+      "trees": 91,
+      "reported": {
+        "message_f1": 0.8721484257583413,
+        "message_auc": 0.9520755644440408,
+        "vehicle_auc": 0.9557383445640278,
+        "vehicle_detection_at_1pct_far": 0.7753164556962026
+      },
+      "actual": {
+        "message_f1": 0.909841444246059,
+        "message_auc": 0.963736782696824,
+        "vehicle_auc": 0.9589352896103497,
+        "vehicle_detection_at_1pct_far": 0.7448494453248812
+      }
+    },
+    {
+      "variant": "scenario labels",
+      "seed": 1,
+      "trees": 19,
+      "reported": {
+        "message_f1": 0.46267673717513785,
+        "message_auc": 0.6173484735883304,
+        "vehicle_auc": 0.5841149485004086,
+        "vehicle_detection_at_1pct_far": 0.09978991596638656
+      },
+      "actual": {
+        "message_f1": 0.7499347428869747,
+        "message_auc": 0.932130761461799,
+        "vehicle_auc": 0.931830204113326,
+        "vehicle_detection_at_1pct_far": 0.5142630744849446
+      }
+    },
+    {
+      "variant": "units",
+      "seed": 1,
+      "trees": 32,
+      "reported": {
+        "message_f1": 0.44312238122712266,
+        "message_auc": 0.6955859670260331,
+        "vehicle_auc": 0.7977264467306441,
+        "vehicle_detection_at_1pct_far": 0.07606973058637084
+      },
+      "actual": {
+        "message_f1": 0.44312238122712266,
+        "message_auc": 0.6955859670260331,
+        "vehicle_auc": 0.7977264467306441,
+        "vehicle_detection_at_1pct_far": 0.07606973058637084
+      }
+    },
+    {
+      "variant": "row split",
+      "seed": 1,
+      "trees": 590,
+      "reported": {
+        "message_f1": 0.9781156780444022,
+        "message_auc": 0.9984408539534597,
+        "vehicle_auc": 0.9984491836680865,
+        "vehicle_detection_at_1pct_far": 0.9867758186397985
+      },
+      "actual": {
+        "message_f1": 0.9223839276837541,
+        "message_auc": 0.9677798773787871,
+        "vehicle_auc": 0.9629239464462023,
+        "vehicle_detection_at_1pct_far": 0.8835182250396196
+      }
+    },
+    {
+      "variant": "file split",
+      "seed": 1,
+      "trees": 64,
+      "reported": {
+        "message_f1": 0.9501367785271255,
+        "message_auc": 0.9704076976188654,
+        "vehicle_auc": 0.9635601565131766,
+        "vehicle_detection_at_1pct_far": 0.9161073825503355
+      },
+      "actual": {
+        "message_f1": 0.9163208746114624,
+        "message_auc": 0.9657255989716375,
+        "vehicle_auc": 0.9587776333250473,
+        "vehicle_detection_at_1pct_far": 0.8343898573692552
+      }
+    },
+    {
+      "variant": "all",
+      "seed": 1,
+      "trees": 34,
+      "reported": {
+        "message_f1": 0.23755180231130962,
+        "message_auc": 0.548251340247013,
+        "vehicle_auc": 0.5266405455746269,
+        "vehicle_detection_at_1pct_far": 0.09431792040487692
+      },
+      "actual": {
+        "message_f1": 0.4177830745820786,
+        "message_auc": 0.6554089142479209,
+        "vehicle_auc": 0.7753842796125551,
+        "vehicle_detection_at_1pct_far": 0.23137876386687797
+      }
+    },
+    {
+      "variant": "clean",
+      "seed": 2,
+      "trees": 61,
+      "reported": {
+        "message_f1": 0.9115666843180271,
+        "message_auc": 0.9665315235626221,
+        "vehicle_auc": 0.9599990482656057,
+        "vehicle_detection_at_1pct_far": 0.8629160063391442
+      },
+      "actual": {
+        "message_f1": 0.9115666843180271,
+        "message_auc": 0.9665315235626221,
+        "vehicle_auc": 0.9599990482656057,
+        "vehicle_detection_at_1pct_far": 0.8629160063391442
+      }
+    },
+    {
+      "variant": "duplicates",
+      "seed": 2,
+      "trees": 119,
+      "reported": {
+        "message_f1": 0.8743459185960867,
+        "message_auc": 0.9525091569283103,
+        "vehicle_auc": 0.9577639895390819,
+        "vehicle_detection_at_1pct_far": 0.8140822784810127
+      },
+      "actual": {
+        "message_f1": 0.9062238158143046,
+        "message_auc": 0.9644335928496665,
+        "vehicle_auc": 0.9584525472780128,
+        "vehicle_detection_at_1pct_far": 0.8240887480190174
+      }
+    },
+    {
+      "variant": "scenario labels",
+      "seed": 2,
+      "trees": 18,
+      "reported": {
+        "message_f1": 0.4605738068094131,
+        "message_auc": 0.6196767144794275,
+        "vehicle_auc": 0.5861133318873768,
+        "vehicle_detection_at_1pct_far": 0.1445078031212485
+      },
+      "actual": {
+        "message_f1": 0.7549305265259519,
+        "message_auc": 0.9417429227917029,
+        "vehicle_auc": 0.9448227266624212,
+        "vehicle_detection_at_1pct_far": 0.7393026941362916
+      }
+    },
+    {
+      "variant": "units",
+      "seed": 2,
+      "trees": 36,
+      "reported": {
+        "message_f1": 0.44972733154635364,
+        "message_auc": 0.7008454134508845,
+        "vehicle_auc": 0.8046648061562387,
+        "vehicle_detection_at_1pct_far": 0.26782884310618066
+      },
+      "actual": {
+        "message_f1": 0.44972733154635364,
+        "message_auc": 0.7008454134508845,
+        "vehicle_auc": 0.8046648061562387,
+        "vehicle_detection_at_1pct_far": 0.26782884310618066
+      }
+    },
+    {
+      "variant": "row split",
+      "seed": 2,
+      "trees": 735,
+      "reported": {
+        "message_f1": 0.9770565485523153,
+        "message_auc": 0.998377605147566,
+        "vehicle_auc": 0.9981791092612332,
+        "vehicle_detection_at_1pct_far": 0.9873257287705957
+      },
+      "actual": {
+        "message_f1": 0.9201513963034323,
+        "message_auc": 0.9687574228566714,
+        "vehicle_auc": 0.9616246807106356,
+        "vehicle_detection_at_1pct_far": 0.873217115689382
+      }
+    },
+    {
+      "variant": "file split",
+      "seed": 2,
+      "trees": 100,
+      "reported": {
+        "message_f1": 0.947300250951186,
+        "message_auc": 0.9669625892741225,
+        "vehicle_auc": 0.9609297961762706,
+        "vehicle_detection_at_1pct_far": 0.9223880597014925
+      },
+      "actual": {
+        "message_f1": 0.9226787447428016,
+        "message_auc": 0.9670527101073767,
+        "vehicle_auc": 0.9612865184261711,
+        "vehicle_detection_at_1pct_far": 0.8454833597464342
+      }
+    },
+    {
+      "variant": "all",
+      "seed": 2,
+      "trees": 38,
+      "reported": {
+        "message_f1": 0.2448521476365206,
+        "message_auc": 0.5395453293885331,
+        "vehicle_auc": 0.5216024927029818,
+        "vehicle_detection_at_1pct_far": 0.10285977859778597
+      },
+      "actual": {
+        "message_f1": 0.4177193734608214,
+        "message_auc": 0.6532113456558015,
+        "vehicle_auc": 0.7772877484013289,
+        "vehicle_detection_at_1pct_far": 0.32805071315372425
+      }
+    },
+    {
+      "variant": "scenario labels, unweighted",
+      "seed": 0,
+      "trees": 35,
+      "reported": {
+        "message_f1": 0.9702033026828384,
+        "always_attack_f1": 0.9702033026828384,
+        "message_auc": 0.6191125124795943,
+        "vehicle_auc": 0.5827349322081774,
+        "vehicle_detection_at_1pct_far": 0.0007503001200480192
+      },
+      "actual": {
+        "message_f1": 0.33679684335747345,
+        "always_attack_f1": 0.3367968433574735,
+        "message_auc": 0.9344667282532781,
+        "vehicle_auc": 0.9281326620685043,
+        "vehicle_detection_at_1pct_far": 0.003961965134706815
+      }
+    },
+    {
+      "variant": "all, unweighted",
+      "seed": 0,
+      "trees": 59,
+      "reported": {
+        "message_f1": 0.9698250906946975,
+        "always_attack_f1": 0.9698250906946975,
+        "message_auc": 0.5339816809275014,
+        "vehicle_auc": 0.5229294405853747,
+        "vehicle_detection_at_1pct_far": 0.10352778418261471
+      },
+      "actual": {
+        "message_f1": 0.33679684335747345,
+        "always_attack_f1": 0.3367968433574735,
+        "message_auc": 0.6575542360642074,
+        "vehicle_auc": 0.7699345891554045,
+        "vehicle_detection_at_1pct_far": 0.205229793977813
+      }
+    },
+    {
+      "variant": "scenario labels, unweighted",
+      "seed": 1,
+      "trees": 39,
+      "reported": {
+        "message_f1": 0.9702033026828384,
+        "always_attack_f1": 0.9702033026828384,
+        "message_auc": 0.6198293044846783,
+        "vehicle_auc": 0.5854292347190978,
+        "vehicle_detection_at_1pct_far": 0.1167466986794718
+      },
+      "actual": {
+        "message_f1": 0.33679684335747345,
+        "always_attack_f1": 0.3367968433574735,
+        "message_auc": 0.9384167811431854,
+        "vehicle_auc": 0.9407770466468484,
+        "vehicle_detection_at_1pct_far": 0.6030110935023771
+      }
+    },
+    {
+      "variant": "all, unweighted",
+      "seed": 1,
+      "trees": 49,
+      "reported": {
+        "message_f1": 0.9704487044897027,
+        "always_attack_f1": 0.9704487044897027,
+        "message_auc": 0.5439442628725701,
+        "vehicle_auc": 0.5161485117656226,
+        "vehicle_detection_at_1pct_far": 0.07821486082355647
+      },
+      "actual": {
+        "message_f1": 0.33679684335747345,
+        "always_attack_f1": 0.3367968433574735,
+        "message_auc": 0.660562863891629,
+        "vehicle_auc": 0.7715841497668655,
+        "vehicle_detection_at_1pct_far": 0.1537242472266244
+      }
+    },
+    {
+      "variant": "scenario labels, unweighted",
+      "seed": 2,
+      "trees": 39,
+      "reported": {
+        "message_f1": 0.9702033026828384,
+        "always_attack_f1": 0.9702033026828384,
+        "message_auc": 0.6197490879807793,
+        "vehicle_auc": 0.5835960434594006,
+        "vehicle_detection_at_1pct_far": 0.13160264105642258
+      },
+      "actual": {
+        "message_f1": 0.33679684335747345,
+        "always_attack_f1": 0.3367968433574735,
+        "message_auc": 0.9412224433938738,
+        "vehicle_auc": 0.9352786236141211,
+        "vehicle_detection_at_1pct_far": 0.6553090332805072
+      }
+    },
+    {
+      "variant": "all, unweighted",
+      "seed": 2,
+      "trees": 51,
+      "reported": {
+        "message_f1": 0.9704923442976795,
+        "always_attack_f1": 0.9704923442976795,
+        "message_auc": 0.5353405252907527,
+        "vehicle_auc": 0.5182554304944176,
+        "vehicle_detection_at_1pct_far": 0.0959409594095941
+      },
+      "actual": {
+        "message_f1": 0.33679684335747345,
+        "always_attack_f1": 0.3367968433574735,
+        "message_auc": 0.6648149197929415,
+        "vehicle_auc": 0.7718229596081767,
+        "vehicle_detection_at_1pct_far": 0.1735340729001585
+      }
+    }
+  ],
+  "summary": {
+    "clean": {
+      "reported": {
+        "message_f1": {
+          "mean": 0.9101,
+          "std": 0.0023
+        },
+        "message_auc": {
+          "mean": 0.9667,
+          "std": 0.0003
+        },
+        "vehicle_auc": {
+          "mean": 0.96,
+          "std": 0.0001
+        },
+        "vehicle_detection_at_1pct_far": {
+          "mean": 0.8627,
+          "std": 0.0052
+        }
+      },
+      "actual": {
+        "message_f1": {
+          "mean": 0.9101,
+          "std": 0.0023
+        },
+        "message_auc": {
+          "mean": 0.9667,
+          "std": 0.0003
+        },
+        "vehicle_auc": {
+          "mean": 0.96,
+          "std": 0.0001
+        },
+        "vehicle_detection_at_1pct_far": {
+          "mean": 0.8627,
+          "std": 0.0052
+        }
+      }
+    },
+    "duplicates": {
+      "reported": {
+        "message_f1": {
+          "mean": 0.8751,
+          "std": 0.0034
+        },
+        "message_auc": {
+          "mean": 0.9522,
+          "std": 0.0002
+        },
+        "vehicle_auc": {
+          "mean": 0.9565,
+          "std": 0.0011
+        },
+        "vehicle_detection_at_1pct_far": {
+          "mean": 0.7917,
+          "std": 0.0201
+        }
+      },
+      "actual": {
+        "message_f1": {
+          "mean": 0.9054,
+          "std": 0.0048
+        },
+        "message_auc": {
+          "mean": 0.9639,
+          "std": 0.0005
+        },
+        "vehicle_auc": {
+          "mean": 0.9586,
+          "std": 0.0003
+        },
+        "vehicle_detection_at_1pct_far": {
+          "mean": 0.7673,
+          "std": 0.0495
+        }
+      }
+    },
+    "scenario labels": {
+      "reported": {
+        "message_f1": {
+          "mean": 0.4613,
+          "std": 0.0012
+        },
+        "message_auc": {
+          "mean": 0.6185,
+          "std": 0.0012
+        },
+        "vehicle_auc": {
+          "mean": 0.5848,
+          "std": 0.0011
+        },
+        "vehicle_detection_at_1pct_far": {
+          "mean": 0.1178,
+          "std": 0.0236
+        }
+      },
+      "actual": {
+        "message_f1": {
+          "mean": 0.7524,
+          "std": 0.0025
+        },
+        "message_auc": {
+          "mean": 0.9356,
+          "std": 0.0053
+        },
+        "vehicle_auc": {
+          "mean": 0.9362,
+          "std": 0.0075
+        },
+        "vehicle_detection_at_1pct_far": {
+          "mean": 0.5983,
+          "std": 0.1229
+        }
+      }
+    },
+    "units": {
+      "reported": {
+        "message_f1": {
+          "mean": 0.4461,
+          "std": 0.0033
+        },
+        "message_auc": {
+          "mean": 0.6986,
+          "std": 0.0027
+        },
+        "vehicle_auc": {
+          "mean": 0.8019,
+          "std": 0.0037
+        },
+        "vehicle_detection_at_1pct_far": {
+          "mean": 0.2063,
+          "std": 0.1128
+        }
+      },
+      "actual": {
+        "message_f1": {
+          "mean": 0.4461,
+          "std": 0.0033
+        },
+        "message_auc": {
+          "mean": 0.6986,
+          "std": 0.0027
+        },
+        "vehicle_auc": {
+          "mean": 0.8019,
+          "std": 0.0037
+        },
+        "vehicle_detection_at_1pct_far": {
+          "mean": 0.2063,
+          "std": 0.1128
+        }
+      }
+    },
+    "row split": {
+      "reported": {
+        "message_f1": {
+          "mean": 0.9777,
+          "std": 0.0006
+        },
+        "message_auc": {
+          "mean": 0.9985,
+          "std": 0.0001
+        },
+        "vehicle_auc": {
+          "mean": 0.9983,
+          "std": 0.0001
+        },
+        "vehicle_detection_at_1pct_far": {
+          "mean": 0.9858,
+          "std": 0.0023
+        }
+      },
+      "actual": {
+        "message_f1": {
+          "mean": 0.9215,
+          "std": 0.0012
+        },
+        "message_auc": {
+          "mean": 0.9684,
+          "std": 0.0005
+        },
+        "vehicle_auc": {
+          "mean": 0.9616,
+          "std": 0.0013
+        },
+        "vehicle_detection_at_1pct_far": {
+          "mean": 0.883,
+          "std": 0.0095
+        }
+      }
+    },
+    "file split": {
+      "reported": {
+        "message_f1": {
+          "mean": 0.9442,
+          "std": 0.008
+        },
+        "message_auc": {
+          "mean": 0.9679,
+          "std": 0.0022
+        },
+        "vehicle_auc": {
+          "mean": 0.9655,
+          "std": 0.0059
+        },
+        "vehicle_detection_at_1pct_far": {
+          "mean": 0.9191,
+          "std": 0.0032
+        }
+      },
+      "actual": {
+        "message_f1": {
+          "mean": 0.9191,
+          "std": 0.0033
+        },
+        "message_auc": {
+          "mean": 0.966,
+          "std": 0.0009
+        },
+        "vehicle_auc": {
+          "mean": 0.9594,
+          "std": 0.0017
+        },
+        "vehicle_detection_at_1pct_far": {
+          "mean": 0.8257,
+          "std": 0.0253
+        }
+      }
+    },
+    "all": {
+      "reported": {
+        "message_f1": {
+          "mean": 0.2488,
+          "std": 0.0136
+        },
+        "message_auc": {
+          "mean": 0.543,
+          "std": 0.0046
+        },
+        "vehicle_auc": {
+          "mean": 0.5284,
+          "std": 0.0078
+        },
+        "vehicle_detection_at_1pct_far": {
+          "mean": 0.1037,
+          "std": 0.0098
+        }
+      },
+      "actual": {
+        "message_f1": {
+          "mean": 0.4173,
+          "std": 0.0008
+        },
+        "message_auc": {
+          "mean": 0.6534,
+          "std": 0.0019
+        },
+        "vehicle_auc": {
+          "mean": 0.7785,
+          "std": 0.0038
+        },
+        "vehicle_detection_at_1pct_far": {
+          "mean": 0.28,
+          "std": 0.0483
+        }
+      }
+    },
+    "scenario labels, unweighted": {
+      "reported": {
+        "message_f1": {
+          "mean": 0.9702,
+          "std": 0.0
+        },
+        "always_attack_f1": {
+          "mean": 0.9702,
+          "std": 0.0
+        },
+        "message_auc": {
+          "mean": 0.6196,
+          "std": 0.0004
+        },
+        "vehicle_auc": {
+          "mean": 0.5839,
+          "std": 0.0014
+        },
+        "vehicle_detection_at_1pct_far": {
+          "mean": 0.083,
+          "std": 0.0716
+        }
+      },
+      "actual": {
+        "message_f1": {
+          "mean": 0.3368,
+          "std": 0.0
+        },
+        "always_attack_f1": {
+          "mean": 0.3368,
+          "std": 0.0
+        },
+        "message_auc": {
+          "mean": 0.938,
+          "std": 0.0034
+        },
+        "vehicle_auc": {
+          "mean": 0.9347,
+          "std": 0.0063
+        },
+        "vehicle_detection_at_1pct_far": {
+          "mean": 0.4208,
+          "std": 0.3619
+        }
+      }
+    },
+    "all, unweighted": {
+      "reported": {
+        "message_f1": {
+          "mean": 0.9703,
+          "std": 0.0004
+        },
+        "always_attack_f1": {
+          "mean": 0.9703,
+          "std": 0.0004
+        },
+        "message_auc": {
+          "mean": 0.5378,
+          "std": 0.0054
+        },
+        "vehicle_auc": {
+          "mean": 0.5191,
+          "std": 0.0035
+        },
+        "vehicle_detection_at_1pct_far": {
+          "mean": 0.0926,
+          "std": 0.013
+        }
+      },
+      "actual": {
+        "message_f1": {
+          "mean": 0.3368,
+          "std": 0.0
+        },
+        "always_attack_f1": {
+          "mean": 0.3368,
+          "std": 0.0
+        },
+        "message_auc": {
+          "mean": 0.661,
+          "std": 0.0036
+        },
+        "vehicle_auc": {
+          "mean": 0.7711,
+          "std": 0.001
+        },
+        "vehicle_detection_at_1pct_far": {
+          "mean": 0.1775,
+          "std": 0.026
+        }
+      }
+    }
+  }
+}

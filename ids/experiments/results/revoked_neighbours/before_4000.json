@@ -1,0 +1,62 @@
+[
+ {
+  "attack": "timeDelay",
+  "detector": "rules + ML",
+  "attackers": 97,
+  "alerted": 97,
+  "revoked": 97,
+  "revoked_after_s_median_min_max": [
+   10.0,
+   10.0,
+   10.0
+  ],
+  "alerted_after_s_median_min_max": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "honest": 272,
+  "honest_alerted": 14,
+  "honest_revoked": 11,
+  "attackers_by_kind": {
+   "heading_mismatch": 99,
+   "ml_anomaly": 99,
+   "position_jump": 99,
+   "speed_mismatch": 99,
+   "revoked_certificate": 98,
+   "position_overlap": 7
+  }
+ },
+ {
+  "attack": "replay",
+  "detector": "rules + ML",
+  "attackers": 100,
+  "alerted": 100,
+  "revoked": 100,
+  "revoked_after_s_median_min_max": [
+   10.0,
+   10.0,
+   10.0
+  ],
+  "alerted_after_s_median_min_max": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "honest": 308,
+  "honest_alerted": 13,
+  "honest_revoked": 7,
+  "attackers_by_kind": {
+   "accel_mismatch": 102,
+   "beacon_rate": 102,
+   "heading_mismatch": 102,
+   "ml_anomaly": 102,
+   "position_jump": 102,
+   "replay": 102,
+   "speed_mismatch": 102,
+   "stale_message": 102,
+   "revoked_certificate": 102,
+   "position_overlap": 31
+  }
+ }
+]

@@ -35,6 +35,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "vehicles"))
 
+from ids import config  # noqa: E402
 from ids.adaptation.manager import AdaptationManager  # noqa: E402
 from ids.adaptation.reference import Reference  # noqa: E402
 from ids.adaptation.shadow import ShadowEvaluator, same_road_map  # noqa: E402
@@ -47,7 +48,7 @@ from ids.service import IDSPipeline  # noqa: E402
 import ids_vehicle as sim  # noqa: E402
 
 RESULTS = ROOT / "ids" / "experiments" / "results" / "adaptation"
-MIXED_ATTACKS = [a for a in sim.ATTACKS if a not in ("none", "tamper")]
+MIXED_ATTACKS = [a for a in sim.FIRST_ATTACKS if a not in ("none", "tamper")]
 ML_ONLY_ATTACKS = ["constPosOffset", "suddenStop"]
 NOMINAL = (sim.GPS_SIGMA_M, sim.SPEED_SIGMA_MPS, sim.HEADING_SIGMA_DEG)
 
@@ -58,13 +59,19 @@ def set_noise(gps, speed, heading):
 
 def run(plan, attacks: dict, detector, reference, adaptive: bool, duration: float,
         degrade_at: float | None, degraded: tuple, epoch: float = 1.8e9,
-        candidate=None, candidate_ref=None, promote_at: float | None = None) -> dict:
-    """Stream the plan through one IDSPipeline; `attacks` maps vehicle id -> attack name."""
+        candidate=None, candidate_ref=None, promote_at: float | None = None, policies: dict | None = None,
+        noise_schedule=None, crafter=None) -> dict:
+    """Stream the plan through one IDSPipeline; `attacks` maps vehicle id -> attack name.
+    `policies` (name -> function(alerts) -> {vehicle: time}) also counts revocations under other MA rules.
+    `noise_schedule` (t -> noise tuple) replaces the abrupt change at `degrade_at`;
+    `crafter(vehicle, bsm, pipe)` may rewrite a vehicle's message (near-threshold attackers);
+    either one also returns the outcome of every vehicle."""
     set_noise(*NOMINAL)
     shadow = ShadowEvaluator(candidate, candidate_ref) if candidate is not None else None
     adaptation = AdaptationManager(detector, reference, shadow) if adaptive else None
     promotion = None
-    pipe = IDSPipeline(crl=CRLCache(), detector=detector, adaptation=adaptation)
+    pipe = IDSPipeline(crl=CRLCache(), detector=detector, adaptation=adaptation,
+                       max_beacon_hz=config.MAX_BEACON_HZ, seed=0)      # as in the live service
     vehicles, heap = {}, []
     for p in plan:
         heapq.heappush(heap, (p["t0"] + 1.0, p["id"], 1))
@@ -76,7 +83,9 @@ def run(plan, attacks: dict, detector, reference, adaptive: bool, duration: floa
             break
         if promote_at is not None and promotion is None and t >= promote_at:
             promotion = dict(pipe.promote_candidate(epoch + t), at_s=round(t, 1))
-        if degrade_at is not None and not degraded_now and t >= degrade_at:
+        if noise_schedule is not None:
+            set_noise(*noise_schedule(t))
+        elif degrade_at is not None and not degraded_now and t >= degrade_at:
             set_noise(*degraded)
             degraded_now = True
         p = next(q for q in plan if q["id"] == vid) if vid not in vehicles else None
@@ -92,6 +101,8 @@ def run(plan, attacks: dict, detector, reference, adaptive: bool, duration: floa
             send = msg["data"]["timestamp"]
             recv = (now if send < now - 1.0 else send) + 0.0015
             bsm = parse_message(msg, recv_time=recv)
+            if crafter is not None:
+                bsm = crafter(v, bsm, pipe)
             first_seen.setdefault(bsm.sender_id, t)
             last_seen[bsm.sender_id] = t
             for a in pipe.process_bsm(bsm):
@@ -107,6 +118,7 @@ def run(plan, attacks: dict, detector, reference, adaptive: bool, duration: floa
     set_noise(*NOMINAL)
 
     revoked = revoked_vehicles(alerts)
+    revoked_by = {name: fn(alerts) for name, fn in (policies or {}).items()}
     is_attacker = lambda s: s.split("-ghost")[0] in attacks  # noqa: E731
 
     def phase(lo, hi):
@@ -124,6 +136,8 @@ def run(plan, attacks: dict, detector, reference, adaptive: bool, duration: floa
             "attackers": len(att), "attackers_detected": len(att & alerted),
             "attackers_revoked": len(att & set(revoked)),
             "attacker_revoked_rate": len(att & set(revoked)) / max(len(att), 1),
+            **({"by_policy": {name: {"benign_revoked": len(ben & set(rv)), "attackers_revoked": len(att & set(rv))}
+                              for name, rv in revoked_by.items()}} if policies else {}),
         }
 
     split = degrade_at if degrade_at is not None else duration / 2
@@ -131,6 +145,11 @@ def run(plan, attacks: dict, detector, reference, adaptive: bool, duration: floa
            "threshold_trace": threshold_trace, "drift_trace": drift_trace,
            "threshold_changes": list(adaptation.changes) if adaptation else [],
            "final_threshold": pipe.ml_threshold, "messages": pipe.processed, "promotion": promotion}
+    if noise_schedule is not None or crafter is not None:
+        alerted = {a["vehicle_id"] for a in alerts}
+        out["vehicles"] = [{"id": s, "first": round(first_seen[s], 1), "last": round(last_seen[s], 1),
+                            "attack": attacks.get(s.split("-ghost")[0]), "alerted": s in alerted, "revoked": s in revoked}
+                           for s in first_seen]
     if promote_at is not None:
         out["phase_after_promotion"] = phase(promote_at, duration)
     if adaptation is not None and degrade_at is not None:

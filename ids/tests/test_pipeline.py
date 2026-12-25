@@ -34,13 +34,19 @@ def test_benign_traffic_raises_no_alerts():
     assert pipe.processed > 400 and pipe.rejected == 0
 
 
-@pytest.mark.parametrize("attack", [a for a in ATTACKS if a != "none"])
+def test_position_mirroring_is_invisible_to_the_rules_alone():
+    """The mirrored track is as smooth as the true one: only the road map can expose it."""
+    assert simulate("positionMirroring")[1] == {}
+
+
+@pytest.mark.parametrize("attack", [a for a in ATTACKS if a not in ("none", "positionMirroring")])
 def test_every_simulated_attack_is_detected_quickly_without_false_alarms(attack):
     _, alerts = simulate(attack)
     attacker = {v: k for v, k in alerts.items() if v.startswith("9")}
     benign = {v: k for v, k in alerts.items() if not v.startswith("9")}
     assert attacker, f"{attack} not detected"
-    assert min(attacker.values()) <= 20 + 5
+    # with suddenConstantSpeed the lie grows while the car brakes
+    assert min(attacker.values()) <= 20 + (30 if attack == "suddenConstantSpeed" else 5)
     assert benign == {}
 
 
@@ -61,6 +67,30 @@ def test_revoked_certificate_is_critical():
     pipe = IDSPipeline(crl=crl)
     fired = pipe.process(cam(certificate_id="pc-bad"), recv_time=T0)
     assert fired and fired[0]["severity"] == "critical" and "revoked_certificate" in fired[0]["kinds"]
+
+
+@pytest.mark.parametrize("max_hz", [1.0, 10.0])
+def test_a_revoked_vehicle_raises_no_evidence_against_the_car_beside_it(max_hz):
+    def overlaps(revoke_at):
+        """Car 1 is honest; car 9 claims the same place from t = 0."""
+        crl = CRLCache()
+        pipe = IDSPipeline(crl=crl, max_beacon_hz=max_hz, seed=0)
+        seen, liar_flagged = [], 0
+        for k in range(12):
+            if k == revoke_at:
+                crl.set_revoked({"pc-bad"})
+            t = T0 + k
+            before = pipe.evidence_counts["revoked_certificate"]
+            pipe.process(cam("9", t, x=20.0 * k, certificate_id="pc-bad"), recv_time=t + 0.002)
+            liar_flagged += pipe.evidence_counts["revoked_certificate"] - before
+            before = pipe.evidence_counts["position_overlap"]
+            pipe.process(cam("1", t + 0.1, x=20.0 * k + 2.0, certificate_id="pc-good"), recv_time=t + 0.102)
+            seen.append(pipe.evidence_counts["position_overlap"] - before)
+        return seen, liar_flagged
+    assert sum(overlaps(None)[0]) >= 5
+    seen, liar_flagged = overlaps(6)
+    assert sum(seen[:6]) >= 3 and sum(seen[6:]) == 0
+    assert liar_flagged == 6                     # the revoked car itself is still reported
 
 
 def test_malformed_messages_are_counted_not_raised():

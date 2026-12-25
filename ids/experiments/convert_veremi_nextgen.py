@@ -14,6 +14,10 @@ the nested zips, no extraction needed.
 
     python -m ids.experiments.convert_veremi_nextgen          # build the CSV
     python -m ids.experiments.convert_veremi_nextgen --info   # stats only
+    python -m ids.experiments.convert_veremi_nextgen --baseline Validation    # benign traffic of another partition only
+
+The Validation partition is the same road later in time, with other vehicles: the
+source of the separate-traffic road map (train.py --map-source separate).
 """
 
 import json, glob, os, csv, math, zipfile, io, argparse, sys
@@ -107,6 +111,22 @@ def iter_attack_msgs(zip_name):
             yield msg, attack_type
 
 
+def convert_baseline(partition, out_path):
+    """Benign baseline of one partition (Validation or Test), read from its zip."""
+    z = zipfile.ZipFile(os.path.join(HW2_DIR, 'InTAS_highway_2', partition, 'InTAS_highway_2.zip'))
+    n = 0
+    with open(out_path, 'w', newline='', encoding='utf-8') as fh:
+        writer = csv.DictWriter(fh, fieldnames=FIELDNAMES)
+        writer.writeheader()
+        for name in sorted(z.namelist()):
+            if name.endswith('.json'):
+                for msg in json.loads(z.read(name)):
+                    msg['attacker'] = 0
+                    writer.writerow(extract_features(msg))
+                    n += 1
+    print(f'{partition}: {n:,} benign receptions -> {out_path}')
+
+
 def convert(out_path, info_only=False):
     stats = {}
     writer = None
@@ -156,10 +176,17 @@ def convert(out_path, info_only=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--info',    action='store_true', help='Print stats only, no CSV')
-    parser.add_argument('--out',     default=os.path.join(BASE, 'veremi_ng_train.csv'))
+    parser.add_argument('--baseline', choices=['Validation', 'Test'],
+                        help='write only the benign traffic of this partition')
+    parser.add_argument('--out',     default=None)
     args = parser.parse_args()
+    if args.out is None:
+        name = f'veremi_ng_{args.baseline.lower()}_normal.csv' if args.baseline else 'veremi_ng_train.csv'
+        args.out = os.path.join(BASE, name)
 
-    if args.info:
+    if args.baseline:
+        convert_baseline(args.baseline, args.out)
+    elif args.info:
         print('=== Dataset stats (no CSV written) ===')
         convert(None, info_only=True)
     else:

@@ -1,0 +1,108 @@
+{
+  "attack": "replay",
+  "attacker": "15",
+  "attack_started": true,
+  "seconds_after_attack_start": {
+    "first_alert": 0.0,
+    "revoked": 20.5,
+    "ids_crl_updated": 28.8,
+    "rejected_after_revocation": 29.4
+  },
+  "attacker_certificate": "psnym_15_86f7605c",
+  "revocation_reason": "sustained misbehaviour: 3 reports within 120s",
+  "revocation_evidence": [
+    {
+      "reporter": "ids-1",
+      "layers": [
+        "plausibility"
+      ],
+      "kinds": [
+        "accel_mismatch",
+        "beacon_rate",
+        "heading_mismatch",
+        "position_jump",
+        "replay",
+        "speed_mismatch",
+        "stale_message"
+      ]
+    },
+    {
+      "reporter": "ids-1",
+      "layers": [
+        "plausibility"
+      ],
+      "kinds": [
+        "accel_mismatch",
+        "beacon_rate",
+        "heading_mismatch",
+        "position_jump",
+        "replay",
+        "speed_mismatch",
+        "stale_message"
+      ]
+    },
+    {
+      "reporter": "ids-1",
+      "layers": [
+        "plausibility"
+      ],
+      "kinds": [
+        "accel_mismatch",
+        "beacon_rate",
+        "heading_mismatch",
+        "position_jump",
+        "replay",
+        "speed_mismatch",
+        "stale_message"
+      ]
+    }
+  ],
+  "attacker_alert_kinds": [
+    "accel_mismatch",
+    "beacon_rate",
+    "heading_mismatch",
+    "position_jump",
+    "replay",
+    "revoked_certificate",
+    "speed_mismatch",
+    "stale_message"
+  ],
+  "attacker_identities_alerted": [
+    "15"
+  ],
+  "benign_vehicles_alerted": [],
+  "benign_vehicles_revoked": [],
+  "ids_stats": {
+    "messages_processed": 686,
+    "alerts_generated": 5,
+    "evidence_counts": {
+      "accel_mismatch": 25,
+      "beacon_rate": 34,
+      "heading_mismatch": 49,
+      "invalid_signature": 1,
+      "position_jump": 67,
+      "replay": 35,
+      "revoked_certificate": 13,
+      "speed_mismatch": 35,
+      "stale_message": 40
+    },
+    "avg_latency_ms": 4.371,
+    "p99_latency_ms": 49.792,
+    "messages_forged": 1
+  },
+  "success": true,
+  "mode": "local",
+  "ml": null,
+  "benign_vehicles": [
+    "6",
+    "8",
+    "11",
+    "12",
+    "17",
+    "18",
+    "19",
+    "21",
+    "22",
+    "23"
+  ]
+}

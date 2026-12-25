@@ -1,0 +1,262 @@
+[
+ {
+  "cars": 8,
+  "hz": 1,
+  "detector": "rules only",
+  "seconds": 120,
+  "mean_neighbours_within_300m": 1.9,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "cars_alerted_by_kind": {},
+  "final_ml_threshold": null
+ },
+ {
+  "cars": 25,
+  "hz": 1,
+  "detector": "rules only",
+  "seconds": 120,
+  "mean_neighbours_within_300m": 4.8,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "cars_alerted_by_kind": {},
+  "final_ml_threshold": null
+ },
+ {
+  "cars": 50,
+  "hz": 1,
+  "detector": "rules only",
+  "seconds": 120,
+  "mean_neighbours_within_300m": 11.4,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "cars_alerted_by_kind": {},
+  "final_ml_threshold": null
+ },
+ {
+  "cars": 100,
+  "hz": 1,
+  "detector": "rules only",
+  "seconds": 120,
+  "mean_neighbours_within_300m": 23.2,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "cars_alerted_by_kind": {},
+  "final_ml_threshold": null
+ },
+ {
+  "cars": 200,
+  "hz": 1,
+  "detector": "rules only",
+  "seconds": 120,
+  "mean_neighbours_within_300m": 47.5,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "cars_alerted_by_kind": {},
+  "final_ml_threshold": null
+ },
+ {
+  "cars": 400,
+  "hz": 1,
+  "detector": "rules only",
+  "seconds": 120,
+  "mean_neighbours_within_300m": 96.2,
+  "honest_alerted": 5,
+  "honest_revoked": 0,
+  "cars_alerted_by_kind": {
+   "position_overlap": 5
+  },
+  "final_ml_threshold": null
+ },
+ {
+  "cars": 50,
+  "hz": 2,
+  "detector": "rules only",
+  "seconds": 120,
+  "mean_neighbours_within_300m": 12.1,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "cars_alerted_by_kind": {},
+  "final_ml_threshold": null
+ },
+ {
+  "cars": 50,
+  "hz": 5,
+  "detector": "rules only",
+  "seconds": 120,
+  "mean_neighbours_within_300m": 12.1,
+  "honest_alerted": 50,
+  "honest_revoked": 50,
+  "cars_alerted_by_kind": {
+   "beacon_rate": 50
+  },
+  "final_ml_threshold": null
+ },
+ {
+  "cars": 50,
+  "hz": 10,
+  "detector": "rules only",
+  "seconds": 120,
+  "mean_neighbours_within_300m": 12.1,
+  "honest_alerted": 50,
+  "honest_revoked": 50,
+  "cars_alerted_by_kind": {
+   "beacon_rate": 50,
+   "speed_mismatch": 23,
+   "accel_mismatch": 1
+  },
+  "final_ml_threshold": null
+ },
+ {
+  "cars": 8,
+  "hz": 1,
+  "detector": "rules+ML",
+  "seconds": 120,
+  "mean_neighbours_within_300m": 1.9,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "cars_alerted_by_kind": {},
+  "final_ml_threshold": 0.9293238520622253
+ },
+ {
+  "cars": 25,
+  "hz": 1,
+  "detector": "rules+ML",
+  "seconds": 120,
+  "mean_neighbours_within_300m": 4.8,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "cars_alerted_by_kind": {},
+  "final_ml_threshold": 0.9293238520622253
+ },
+ {
+  "cars": 50,
+  "hz": 1,
+  "detector": "rules+ML",
+  "seconds": 120,
+  "mean_neighbours_within_300m": 11.4,
+  "honest_alerted": 1,
+  "honest_revoked": 0,
+  "cars_alerted_by_kind": {
+   "ml_anomaly": 1
+  },
+  "final_ml_threshold": 0.9293238520622253
+ },
+ {
+  "cars": 100,
+  "hz": 1,
+  "detector": "rules+ML",
+  "seconds": 120,
+  "mean_neighbours_within_300m": 23.2,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "cars_alerted_by_kind": {},
+  "final_ml_threshold": 0.9293238520622253
+ },
+ {
+  "cars": 200,
+  "hz": 1,
+  "detector": "rules+ML",
+  "seconds": 120,
+  "mean_neighbours_within_300m": 47.5,
+  "honest_alerted": 53,
+  "honest_revoked": 1,
+  "cars_alerted_by_kind": {
+   "ml_anomaly": 53
+  },
+  "final_ml_threshold": 0.9653217620116986
+ },
+ {
+  "cars": 400,
+  "hz": 1,
+  "detector": "rules+ML",
+  "seconds": 120,
+  "mean_neighbours_within_300m": 96.2,
+  "honest_alerted": 231,
+  "honest_revoked": 35,
+  "cars_alerted_by_kind": {
+   "ml_anomaly": 231,
+   "position_overlap": 18
+  },
+  "final_ml_threshold": 0.9653217620116986
+ },
+ {
+  "cars": 50,
+  "hz": 2,
+  "detector": "rules+ML",
+  "seconds": 120,
+  "mean_neighbours_within_300m": 12.1,
+  "honest_alerted": 3,
+  "honest_revoked": 0,
+  "cars_alerted_by_kind": {
+   "ml_anomaly": 3
+  },
+  "final_ml_threshold": 0.9293238520622253
+ },
+ {
+  "cars": 50,
+  "hz": 5,
+  "detector": "rules+ML",
+  "seconds": 120,
+  "mean_neighbours_within_300m": 12.1,
+  "honest_alerted": 50,
+  "honest_revoked": 50,
+  "cars_alerted_by_kind": {
+   "ml_anomaly": 45,
+   "beacon_rate": 50
+  },
+  "final_ml_threshold": 0.9293238520622253
+ },
+ {
+  "cars": 50,
+  "hz": 10,
+  "detector": "rules+ML",
+  "seconds": 120,
+  "mean_neighbours_within_300m": 12.1,
+  "honest_alerted": 50,
+  "honest_revoked": 50,
+  "cars_alerted_by_kind": {
+   "ml_anomaly": 50,
+   "beacon_rate": 50,
+   "speed_mismatch": 23,
+   "accel_mismatch": 1
+  },
+  "final_ml_threshold": 0.9293238520622253
+ },
+ {
+  "cars": 50,
+  "hz": 2,
+  "detector": "rules+ML, 1 message/s analysed",
+  "seconds": 120,
+  "mean_neighbours_within_300m": 12.0,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "cars_alerted_by_kind": {},
+  "final_ml_threshold": 0.9293238520622253
+ },
+ {
+  "cars": 50,
+  "hz": 5,
+  "detector": "rules+ML, 1 message/s analysed",
+  "seconds": 120,
+  "mean_neighbours_within_300m": 12.1,
+  "honest_alerted": 1,
+  "honest_revoked": 0,
+  "cars_alerted_by_kind": {
+   "ml_anomaly": 1
+  },
+  "final_ml_threshold": 0.9293238520622253
+ },
+ {
+  "cars": 50,
+  "hz": 10,
+  "detector": "rules+ML, 1 message/s analysed",
+  "seconds": 120,
+  "mean_neighbours_within_300m": 12.1,
+  "honest_alerted": 3,
+  "honest_revoked": 0,
+  "cars_alerted_by_kind": {
+   "ml_anomaly": 3
+  },
+  "final_ml_threshold": 0.9293238520622253
+ }
+]

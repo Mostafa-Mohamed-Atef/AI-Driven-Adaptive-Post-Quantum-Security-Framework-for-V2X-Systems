@@ -1,0 +1,87 @@
+{
+  "attack": "sybil",
+  "attacker": "7",
+  "attack_started": true,
+  "seconds_after_attack_start": {
+    "first_alert": 1.0,
+    "revoked": 1.4,
+    "ids_crl_updated": 7.8,
+    "rejected_after_revocation": 8.3
+  },
+  "attacker_certificate": "psnym_7_c2431f61",
+  "revocation_reason": "sustained misbehaviour: 3 reports within 120s",
+  "revocation_evidence": [
+    {
+      "reporter": "ids-1",
+      "layers": [
+        "plausibility"
+      ],
+      "kinds": [
+        "position_overlap",
+        "speed_mismatch"
+      ]
+    },
+    {
+      "reporter": "ids-1",
+      "layers": [
+        "plausibility"
+      ],
+      "kinds": [
+        "position_overlap",
+        "speed_mismatch"
+      ]
+    },
+    {
+      "reporter": "ids-1",
+      "layers": [
+        "plausibility"
+      ],
+      "kinds": [
+        "position_overlap",
+        "speed_mismatch"
+      ]
+    }
+  ],
+  "attacker_alert_kinds": [
+    "position_overlap",
+    "revoked_certificate",
+    "speed_mismatch"
+  ],
+  "attacker_identities_alerted": [
+    "7",
+    "7-ghost1",
+    "7-ghost2",
+    "7-ghost3"
+  ],
+  "benign_vehicles_alerted": [],
+  "benign_vehicles_revoked": [],
+  "ids_stats": {
+    "messages_processed": 428,
+    "alerts_generated": 11,
+    "evidence_counts": {
+      "invalid_signature": 4,
+      "position_overlap": 40,
+      "revoked_certificate": 25,
+      "speed_mismatch": 39,
+      "stale_message": 6
+    },
+    "avg_latency_ms": 5.5,
+    "p99_latency_ms": 58.561,
+    "messages_forged": 4
+  },
+  "success": true,
+  "mode": "local",
+  "ml": null,
+  "benign_vehicles": [
+    "1",
+    "2",
+    "5",
+    "8",
+    "11",
+    "13",
+    "14",
+    "21",
+    "22",
+    "24"
+  ]
+}

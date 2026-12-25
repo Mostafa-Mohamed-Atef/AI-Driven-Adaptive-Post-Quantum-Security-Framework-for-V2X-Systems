@@ -1,0 +1,466 @@
+{
+  "urban Train, rules only": {
+    "stale 2.5 (old)": {
+      "attackers_detected_pct": 70.7,
+      "attackers_revoked_pct": 50.8,
+      "honest_vehicles": 1165,
+      "honest_alerted": 118,
+      "honest_revoked": 8
+    },
+    "off": {
+      "attackers_detected_pct": 69.9,
+      "attackers_revoked_pct": 50.5,
+      "honest_vehicles": 1165,
+      "honest_alerted": 68,
+      "honest_revoked": 1
+    },
+    "aligned 1.0": {
+      "attackers_detected_pct": 69.9,
+      "attackers_revoked_pct": 50.6,
+      "honest_vehicles": 1165,
+      "honest_alerted": 91,
+      "honest_revoked": 2
+    },
+    "both 1.0": {
+      "attackers_detected_pct": 69.9,
+      "attackers_revoked_pct": 50.6,
+      "honest_vehicles": 1165,
+      "honest_alerted": 86,
+      "honest_revoked": 2
+    },
+    "aligned 1.5": {
+      "attackers_detected_pct": 70.2,
+      "attackers_revoked_pct": 50.6,
+      "honest_vehicles": 1165,
+      "honest_alerted": 97,
+      "honest_revoked": 3
+    },
+    "both 1.5": {
+      "attackers_detected_pct": 70.0,
+      "attackers_revoked_pct": 50.6,
+      "honest_vehicles": 1165,
+      "honest_alerted": 89,
+      "honest_revoked": 3
+    },
+    "aligned 2.0": {
+      "attackers_detected_pct": 70.4,
+      "attackers_revoked_pct": 50.6,
+      "honest_vehicles": 1165,
+      "honest_alerted": 115,
+      "honest_revoked": 7
+    },
+    "both 2.0": {
+      "attackers_detected_pct": 70.0,
+      "attackers_revoked_pct": 50.6,
+      "honest_vehicles": 1165,
+      "honest_alerted": 96,
+      "honest_revoked": 5
+    }
+  },
+  "urban Train, rules + ML": {
+    "stale 2.5 (old)": {
+      "attackers_detected_pct": 87.2,
+      "attackers_revoked_pct": 78.7,
+      "honest_vehicles": 1165,
+      "honest_alerted": 165,
+      "honest_revoked": 22
+    },
+    "off": {
+      "attackers_detected_pct": 87.0,
+      "attackers_revoked_pct": 78.6,
+      "honest_vehicles": 1165,
+      "honest_alerted": 121,
+      "honest_revoked": 9
+    },
+    "aligned 1.0": {
+      "attackers_detected_pct": 87.0,
+      "attackers_revoked_pct": 78.6,
+      "honest_vehicles": 1165,
+      "honest_alerted": 142,
+      "honest_revoked": 11
+    },
+    "both 1.0": {
+      "attackers_detected_pct": 87.0,
+      "attackers_revoked_pct": 78.6,
+      "honest_vehicles": 1165,
+      "honest_alerted": 137,
+      "honest_revoked": 11
+    },
+    "aligned 1.5": {
+      "attackers_detected_pct": 87.2,
+      "attackers_revoked_pct": 78.6,
+      "honest_vehicles": 1165,
+      "honest_alerted": 148,
+      "honest_revoked": 12
+    },
+    "both 1.5": {
+      "attackers_detected_pct": 87.1,
+      "attackers_revoked_pct": 78.6,
+      "honest_vehicles": 1165,
+      "honest_alerted": 140,
+      "honest_revoked": 12
+    },
+    "aligned 2.0": {
+      "attackers_detected_pct": 87.2,
+      "attackers_revoked_pct": 78.6,
+      "honest_vehicles": 1165,
+      "honest_alerted": 163,
+      "honest_revoked": 18
+    },
+    "both 2.0": {
+      "attackers_detected_pct": 87.1,
+      "attackers_revoked_pct": 78.6,
+      "honest_vehicles": 1165,
+      "honest_alerted": 145,
+      "honest_revoked": 16
+    }
+  },
+  "highway Train, rules only": {
+    "stale 2.5 (old)": {
+      "attackers_detected_pct": 67.3,
+      "attackers_revoked_pct": 38.6,
+      "honest_vehicles": 482,
+      "honest_alerted": 16,
+      "honest_revoked": 0
+    },
+    "off": {
+      "attackers_detected_pct": 67.3,
+      "attackers_revoked_pct": 38.6,
+      "honest_vehicles": 482,
+      "honest_alerted": 9,
+      "honest_revoked": 0
+    },
+    "aligned 1.0": {
+      "attackers_detected_pct": 67.3,
+      "attackers_revoked_pct": 38.6,
+      "honest_vehicles": 482,
+      "honest_alerted": 13,
+      "honest_revoked": 0
+    },
+    "both 1.0": {
+      "attackers_detected_pct": 67.3,
+      "attackers_revoked_pct": 38.6,
+      "honest_vehicles": 482,
+      "honest_alerted": 13,
+      "honest_revoked": 0
+    },
+    "aligned 1.5": {
+      "attackers_detected_pct": 67.3,
+      "attackers_revoked_pct": 38.6,
+      "honest_vehicles": 482,
+      "honest_alerted": 15,
+      "honest_revoked": 0
+    },
+    "both 1.5": {
+      "attackers_detected_pct": 67.3,
+      "attackers_revoked_pct": 38.6,
+      "honest_vehicles": 482,
+      "honest_alerted": 15,
+      "honest_revoked": 0
+    },
+    "aligned 2.0": {
+      "attackers_detected_pct": 67.3,
+      "attackers_revoked_pct": 38.6,
+      "honest_vehicles": 482,
+      "honest_alerted": 15,
+      "honest_revoked": 0
+    },
+    "both 2.0": {
+      "attackers_detected_pct": 67.3,
+      "attackers_revoked_pct": 38.6,
+      "honest_vehicles": 482,
+      "honest_alerted": 15,
+      "honest_revoked": 0
+    }
+  },
+  "highway Train, rules + ML": {
+    "stale 2.5 (old)": {
+      "attackers_detected_pct": 89.4,
+      "attackers_revoked_pct": 73.9,
+      "honest_vehicles": 482,
+      "honest_alerted": 42,
+      "honest_revoked": 1
+    },
+    "off": {
+      "attackers_detected_pct": 89.4,
+      "attackers_revoked_pct": 73.8,
+      "honest_vehicles": 482,
+      "honest_alerted": 36,
+      "honest_revoked": 0
+    },
+    "aligned 1.0": {
+      "attackers_detected_pct": 89.4,
+      "attackers_revoked_pct": 73.8,
+      "honest_vehicles": 482,
+      "honest_alerted": 40,
+      "honest_revoked": 0
+    },
+    "both 1.0": {
+      "attackers_detected_pct": 89.4,
+      "attackers_revoked_pct": 73.8,
+      "honest_vehicles": 482,
+      "honest_alerted": 40,
+      "honest_revoked": 0
+    },
+    "aligned 1.5": {
+      "attackers_detected_pct": 89.4,
+      "attackers_revoked_pct": 73.8,
+      "honest_vehicles": 482,
+      "honest_alerted": 42,
+      "honest_revoked": 0
+    },
+    "both 1.5": {
+      "attackers_detected_pct": 89.4,
+      "attackers_revoked_pct": 73.8,
+      "honest_vehicles": 482,
+      "honest_alerted": 42,
+      "honest_revoked": 0
+    },
+    "aligned 2.0": {
+      "attackers_detected_pct": 89.4,
+      "attackers_revoked_pct": 73.8,
+      "honest_vehicles": 482,
+      "honest_alerted": 42,
+      "honest_revoked": 0
+    },
+    "both 2.0": {
+      "attackers_detected_pct": 89.4,
+      "attackers_revoked_pct": 73.8,
+      "honest_vehicles": 482,
+      "honest_alerted": 42,
+      "honest_revoked": 0
+    }
+  },
+  "urban Validation, rules only": {
+    "stale 2.5 (old)": {
+      "attackers_detected_pct": 69.3,
+      "attackers_revoked_pct": 49.4,
+      "honest_vehicles": 317,
+      "honest_alerted": 30,
+      "honest_revoked": 4
+    },
+    "off": {
+      "attackers_detected_pct": 68.4,
+      "attackers_revoked_pct": 48.8,
+      "honest_vehicles": 317,
+      "honest_alerted": 15,
+      "honest_revoked": 0
+    },
+    "aligned 1.0": {
+      "attackers_detected_pct": 68.6,
+      "attackers_revoked_pct": 48.8,
+      "honest_vehicles": 317,
+      "honest_alerted": 19,
+      "honest_revoked": 0
+    },
+    "both 1.0": {
+      "attackers_detected_pct": 68.5,
+      "attackers_revoked_pct": 48.8,
+      "honest_vehicles": 317,
+      "honest_alerted": 18,
+      "honest_revoked": 0
+    },
+    "aligned 1.5": {
+      "attackers_detected_pct": 68.9,
+      "attackers_revoked_pct": 49.1,
+      "honest_vehicles": 317,
+      "honest_alerted": 23,
+      "honest_revoked": 2
+    },
+    "both 1.5": {
+      "attackers_detected_pct": 68.5,
+      "attackers_revoked_pct": 48.9,
+      "honest_vehicles": 317,
+      "honest_alerted": 19,
+      "honest_revoked": 2
+    },
+    "aligned 2.0": {
+      "attackers_detected_pct": 69.0,
+      "attackers_revoked_pct": 49.1,
+      "honest_vehicles": 317,
+      "honest_alerted": 32,
+      "honest_revoked": 2
+    },
+    "both 2.0": {
+      "attackers_detected_pct": 68.6,
+      "attackers_revoked_pct": 48.9,
+      "honest_vehicles": 317,
+      "honest_alerted": 21,
+      "honest_revoked": 2
+    }
+  },
+  "urban Validation, rules + ML": {
+    "stale 2.5 (old)": {
+      "attackers_detected_pct": 88.4,
+      "attackers_revoked_pct": 77.4,
+      "honest_vehicles": 317,
+      "honest_alerted": 56,
+      "honest_revoked": 13
+    },
+    "off": {
+      "attackers_detected_pct": 88.3,
+      "attackers_revoked_pct": 77.2,
+      "honest_vehicles": 317,
+      "honest_alerted": 43,
+      "honest_revoked": 10
+    },
+    "aligned 1.0": {
+      "attackers_detected_pct": 88.3,
+      "attackers_revoked_pct": 77.3,
+      "honest_vehicles": 317,
+      "honest_alerted": 47,
+      "honest_revoked": 10
+    },
+    "both 1.0": {
+      "attackers_detected_pct": 88.3,
+      "attackers_revoked_pct": 77.2,
+      "honest_vehicles": 317,
+      "honest_alerted": 46,
+      "honest_revoked": 10
+    },
+    "aligned 1.5": {
+      "attackers_detected_pct": 88.4,
+      "attackers_revoked_pct": 77.3,
+      "honest_vehicles": 317,
+      "honest_alerted": 51,
+      "honest_revoked": 11
+    },
+    "both 1.5": {
+      "attackers_detected_pct": 88.3,
+      "attackers_revoked_pct": 77.2,
+      "honest_vehicles": 317,
+      "honest_alerted": 47,
+      "honest_revoked": 11
+    },
+    "aligned 2.0": {
+      "attackers_detected_pct": 88.5,
+      "attackers_revoked_pct": 77.3,
+      "honest_vehicles": 317,
+      "honest_alerted": 58,
+      "honest_revoked": 11
+    },
+    "both 2.0": {
+      "attackers_detected_pct": 88.3,
+      "attackers_revoked_pct": 77.3,
+      "honest_vehicles": 317,
+      "honest_alerted": 48,
+      "honest_revoked": 11
+    }
+  },
+  "highway Validation, rules only": {
+    "stale 2.5 (old)": {
+      "attackers_detected_pct": 69.1,
+      "attackers_revoked_pct": 43.6,
+      "honest_vehicles": 152,
+      "honest_alerted": 5,
+      "honest_revoked": 0
+    },
+    "off": {
+      "attackers_detected_pct": 68.6,
+      "attackers_revoked_pct": 43.3,
+      "honest_vehicles": 152,
+      "honest_alerted": 1,
+      "honest_revoked": 0
+    },
+    "aligned 1.0": {
+      "attackers_detected_pct": 68.6,
+      "attackers_revoked_pct": 43.3,
+      "honest_vehicles": 152,
+      "honest_alerted": 2,
+      "honest_revoked": 0
+    },
+    "both 1.0": {
+      "attackers_detected_pct": 68.6,
+      "attackers_revoked_pct": 43.3,
+      "honest_vehicles": 152,
+      "honest_alerted": 2,
+      "honest_revoked": 0
+    },
+    "aligned 1.5": {
+      "attackers_detected_pct": 68.6,
+      "attackers_revoked_pct": 43.3,
+      "honest_vehicles": 152,
+      "honest_alerted": 2,
+      "honest_revoked": 0
+    },
+    "both 1.5": {
+      "attackers_detected_pct": 68.6,
+      "attackers_revoked_pct": 43.3,
+      "honest_vehicles": 152,
+      "honest_alerted": 2,
+      "honest_revoked": 0
+    },
+    "aligned 2.0": {
+      "attackers_detected_pct": 68.6,
+      "attackers_revoked_pct": 43.3,
+      "honest_vehicles": 152,
+      "honest_alerted": 3,
+      "honest_revoked": 0
+    },
+    "both 2.0": {
+      "attackers_detected_pct": 68.6,
+      "attackers_revoked_pct": 43.3,
+      "honest_vehicles": 152,
+      "honest_alerted": 3,
+      "honest_revoked": 0
+    }
+  },
+  "highway Validation, rules + ML": {
+    "stale 2.5 (old)": {
+      "attackers_detected_pct": 90.3,
+      "attackers_revoked_pct": 80.3,
+      "honest_vehicles": 152,
+      "honest_alerted": 17,
+      "honest_revoked": 1
+    },
+    "off": {
+      "attackers_detected_pct": 90.3,
+      "attackers_revoked_pct": 80.3,
+      "honest_vehicles": 152,
+      "honest_alerted": 15,
+      "honest_revoked": 1
+    },
+    "aligned 1.0": {
+      "attackers_detected_pct": 90.3,
+      "attackers_revoked_pct": 80.3,
+      "honest_vehicles": 152,
+      "honest_alerted": 16,
+      "honest_revoked": 1
+    },
+    "both 1.0": {
+      "attackers_detected_pct": 90.3,
+      "attackers_revoked_pct": 80.3,
+      "honest_vehicles": 152,
+      "honest_alerted": 16,
+      "honest_revoked": 1
+    },
+    "aligned 1.5": {
+      "attackers_detected_pct": 90.3,
+      "attackers_revoked_pct": 80.3,
+      "honest_vehicles": 152,
+      "honest_alerted": 16,
+      "honest_revoked": 1
+    },
+    "both 1.5": {
+      "attackers_detected_pct": 90.3,
+      "attackers_revoked_pct": 80.3,
+      "honest_vehicles": 152,
+      "honest_alerted": 16,
+      "honest_revoked": 1
+    },
+    "aligned 2.0": {
+      "attackers_detected_pct": 90.3,
+      "attackers_revoked_pct": 80.3,
+      "honest_vehicles": 152,
+      "honest_alerted": 16,
+      "honest_revoked": 1
+    },
+    "both 2.0": {
+      "attackers_detected_pct": 90.3,
+      "attackers_revoked_pct": 80.3,
+      "honest_vehicles": 152,
+      "honest_alerted": 16,
+      "honest_revoked": 1
+    }
+  }
+}

@@ -83,8 +83,10 @@ class EvidenceFusion:
         self._cooldown = cooldown_s
         self._tracks: VehicleTable[_Track] = VehicleTable(_Track)
 
-    def add(self, bsm: BSM, evidence: list[Evidence]) -> dict | None:
-        """Record evidence for `bsm`'s sender; return an alert dict if one fires."""
+    def add(self, bsm: BSM, evidence: list[Evidence], count: bool = True) -> dict | None:
+        """Record evidence for `bsm`'s sender; return an alert dict if one fires.
+        `count=False`: a message that was not analysed in full (core/beacons.py) and showed
+        nothing; it must not dilute the share of messages a sustained lie appears in."""
         now = bsm.recv_time
         track = self._tracks.touch(bsm.sender_id, now)
         if bsm.certificate_id and bsm.certificate_id != track.certificate_id:
@@ -95,7 +97,8 @@ class EvidenceFusion:
                 track.messages.clear()
                 track.last_alert = float("-inf")
             track.certificate_id = bsm.certificate_id
-        track.messages.append(now)
+        if count:
+            track.messages.append(now)
         for ev in evidence:
             track.evidence.append((now, ev))
         while track.evidence and now - track.evidence[0][0] > self._window:

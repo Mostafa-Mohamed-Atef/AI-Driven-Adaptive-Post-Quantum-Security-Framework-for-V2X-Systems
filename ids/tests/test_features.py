@@ -157,3 +157,13 @@ def test_train_serve_contract_with_road_map(veremi):
     online = [ext.process(veremi_row_to_bsm(r)).window for r in part.itertuples(index=False)]
     np.testing.assert_allclose(np.asarray(online, dtype=np.float32), X_offline, rtol=1e-5, atol=1e-4)
     assert not np.isnan(X_offline[:, WINDOW_FEATURES.index("map_density_mean")]).any()
+
+
+def test_dedupe_keeps_one_copy_when_receivers_logged_different_content():
+    """suddenStop / suddenConstantSpeed: the copies of one broadcast claim different speeds."""
+    import pandas as pd
+    from ids.core.features import dedupe_veremi
+    rows = [dict(attack_type="suddenStop", sender_id="a", pos_x=0.0, pos_y=0.0, spd=s, hed=0.0, acl=0.0,
+                 inter_msg_gap=0.001, rcvTime=t) for s, t in ((9.0, 1_001_000_300), (5.0, 1_001_000_000), (5.0, 2_001_000_000))]
+    out = dedupe_veremi(pd.DataFrame(rows))
+    assert list(out.spd) == [5.0, 5.0] and list(out.rcvTime) == [1_001_000_000, 2_001_000_000]

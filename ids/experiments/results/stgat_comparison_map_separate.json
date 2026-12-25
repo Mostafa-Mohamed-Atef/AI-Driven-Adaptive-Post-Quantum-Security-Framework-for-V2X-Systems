@@ -1,0 +1,216 @@
+{
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "max_far": 0.01,
+  "runs": [
+    {
+      "model": "ST-GAT",
+      "seed": 0,
+      "message AUC": 0.9835812056084186,
+      "message MCC": 0.4265845723368062,
+      "vehicle AUC (excl. Sybil)": 0.968384438790431,
+      "attackers detected @1% FAR": 0.5365853658536586,
+      "Sybil ghosts detected @1% FAR": 0.2504047490555855,
+      "FAR with validation threshold": 0.02564102564102564,
+      "train s": 284.3621741999523,
+      "ms / message": 3.358116000308655,
+      "params": 134401,
+      "epochs": 4
+    },
+    {
+      "model": "ST-GAT w/o graph",
+      "seed": 0,
+      "message AUC": 0.9800216005681401,
+      "message MCC": 0.6744709841591808,
+      "vehicle AUC (excl. Sybil)": 0.9613090015792243,
+      "attackers detected @1% FAR": 0.7235772357723578,
+      "Sybil ghosts detected @1% FAR": 0.7579600647598489,
+      "FAR with validation threshold": 0.016542597187758478,
+      "train s": 182.91209379996872,
+      "ms / message": 2.320153000182472,
+      "params": 94913,
+      "epochs": 3
+    },
+    {
+      "model": "ST-GAT",
+      "seed": 1,
+      "message AUC": 0.9601336562717975,
+      "message MCC": 0.7504243658074996,
+      "vehicle AUC (excl. Sybil)": 0.9402151006467554,
+      "attackers detected @1% FAR": 0.7745454545454545,
+      "Sybil ghosts detected @1% FAR": 0.8992961559285327,
+      "FAR with validation threshold": 0.0022058823529411764,
+      "train s": 216.33587840001564,
+      "ms / message": 3.294655000208877,
+      "params": 134401,
+      "epochs": 3
+    },
+    {
+      "model": "ST-GAT w/o graph",
+      "seed": 1,
+      "message AUC": 0.9546282411533458,
+      "message MCC": 0.7045436309837991,
+      "vehicle AUC (excl. Sybil)": 0.9351689557444953,
+      "attackers detected @1% FAR": 0.7018181818181818,
+      "Sybil ghosts detected @1% FAR": 0.8121277747698972,
+      "FAR with validation threshold": 0.0029411764705882353,
+      "train s": 184.1873677999829,
+      "ms / message": 2.318758000037633,
+      "params": 94913,
+      "epochs": 3
+    },
+    {
+      "model": "ST-GAT",
+      "seed": 2,
+      "message AUC": 0.9759556523424974,
+      "message MCC": 0.7786139001922264,
+      "vehicle AUC (excl. Sybil)": 0.9729899276268291,
+      "attackers detected @1% FAR": 0.8532110091743119,
+      "Sybil ghosts detected @1% FAR": 0.9181255049824939,
+      "FAR with validation threshold": 0.018551236749116608,
+      "train s": 216.23165209998842,
+      "ms / message": 3.541063999873586,
+      "params": 134401,
+      "epochs": 3
+    },
+    {
+      "model": "ST-GAT w/o graph",
+      "seed": 2,
+      "message AUC": 0.9717766245304704,
+      "message MCC": 0.8091321674688613,
+      "vehicle AUC (excl. Sybil)": 0.9717374843719735,
+      "attackers detected @1% FAR": 0.8348623853211009,
+      "Sybil ghosts detected @1% FAR": 0.9380554807433342,
+      "FAR with validation threshold": 0.00265017667844523,
+      "train s": 196.9615887000109,
+      "ms / message": 2.547414000146091,
+      "params": 94913,
+      "epochs": 3
+    }
+  ],
+  "per_attack": [
+    {
+      "model": "ST-GAT",
+      "seed": 0,
+      "per_attack": {
+        "accelerationMultiplication": 0.55,
+        "constantPositionOffset": 0.08695652173913043,
+        "dataReplay": 0.7058823529411765,
+        "dosAttack": 0.8823529411764706,
+        "feignedBraking": 0.6896551724137931,
+        "positionMirroring": 0.08,
+        "randomPositionOffset": 1.0,
+        "randomSpeedOffset": 1.0,
+        "reversedHeading": 0.42105263157894735,
+        "suddenConstantSpeed": 0.1111111111111111,
+        "suddenStop": 0.7857142857142857,
+        "timeDelayAttack": 0.0,
+        "trafficCongestionSybil": 0.2504047490555855,
+        "zeroSpeedReport": 0.5833333333333334
+      }
+    },
+    {
+      "model": "ST-GAT w/o graph",
+      "seed": 0,
+      "per_attack": {
+        "accelerationMultiplication": 0.75,
+        "constantPositionOffset": 0.34782608695652173,
+        "dataReplay": 0.9411764705882353,
+        "dosAttack": 1.0,
+        "feignedBraking": 0.8275862068965517,
+        "positionMirroring": 0.12,
+        "randomPositionOffset": 1.0,
+        "randomSpeedOffset": 1.0,
+        "reversedHeading": 0.7894736842105263,
+        "suddenConstantSpeed": 0.7777777777777778,
+        "suddenStop": 1.0,
+        "timeDelayAttack": 0.0,
+        "trafficCongestionSybil": 0.7579600647598489,
+        "zeroSpeedReport": 0.9583333333333334
+      }
+    },
+    {
+      "model": "ST-GAT",
+      "seed": 1,
+      "per_attack": {
+        "accelerationMultiplication": 0.75,
+        "constantPositionOffset": 0.6363636363636364,
+        "dataReplay": 1.0,
+        "dosAttack": 1.0,
+        "feignedBraking": 0.7727272727272727,
+        "positionMirroring": 0.56,
+        "randomPositionOffset": 1.0,
+        "randomSpeedOffset": 1.0,
+        "reversedHeading": 1.0,
+        "suddenConstantSpeed": 0.6,
+        "suddenStop": 0.9230769230769231,
+        "timeDelayAttack": 0.0,
+        "trafficCongestionSybil": 0.8992961559285327,
+        "zeroSpeedReport": 1.0
+      }
+    },
+    {
+      "model": "ST-GAT w/o graph",
+      "seed": 1,
+      "per_attack": {
+        "accelerationMultiplication": 0.6666666666666666,
+        "constantPositionOffset": 0.36363636363636365,
+        "dataReplay": 0.9473684210526315,
+        "dosAttack": 1.0,
+        "feignedBraking": 0.6818181818181818,
+        "positionMirroring": 0.2,
+        "randomPositionOffset": 1.0,
+        "randomSpeedOffset": 1.0,
+        "reversedHeading": 1.0,
+        "suddenConstantSpeed": 0.7,
+        "suddenStop": 0.9230769230769231,
+        "timeDelayAttack": 0.0,
+        "trafficCongestionSybil": 0.8121277747698972,
+        "zeroSpeedReport": 0.9523809523809523
+      }
+    },
+    {
+      "model": "ST-GAT",
+      "seed": 2,
+      "per_attack": {
+        "accelerationMultiplication": 0.95,
+        "constantPositionOffset": 0.8076923076923077,
+        "dataReplay": 0.9565217391304348,
+        "dosAttack": 1.0,
+        "feignedBraking": 0.7142857142857143,
+        "positionMirroring": 0.6666666666666666,
+        "randomPositionOffset": 1.0,
+        "randomSpeedOffset": 1.0,
+        "reversedHeading": 0.9444444444444444,
+        "suddenConstantSpeed": 0.875,
+        "suddenStop": 0.9285714285714286,
+        "timeDelayAttack": 0.0,
+        "trafficCongestionSybil": 0.9181255049824939,
+        "zeroSpeedReport": 1.0
+      }
+    },
+    {
+      "model": "ST-GAT w/o graph",
+      "seed": 2,
+      "per_attack": {
+        "accelerationMultiplication": 0.75,
+        "constantPositionOffset": 0.8461538461538461,
+        "dataReplay": 1.0,
+        "dosAttack": 1.0,
+        "feignedBraking": 0.5,
+        "positionMirroring": 0.6666666666666666,
+        "randomPositionOffset": 1.0,
+        "randomSpeedOffset": 1.0,
+        "reversedHeading": 1.0,
+        "suddenConstantSpeed": 0.75,
+        "suddenStop": 1.0,
+        "timeDelayAttack": 0.0,
+        "trafficCongestionSybil": 0.9380554807433342,
+        "zeroSpeedReport": 1.0
+      }
+    }
+  ]
+}

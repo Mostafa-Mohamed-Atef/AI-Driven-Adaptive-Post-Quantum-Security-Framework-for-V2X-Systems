@@ -1,0 +1,786 @@
+[
+ {
+  "attack": "constPosOffset",
+  "detector": "rules + ML",
+  "attackers": 101,
+  "alerted": 101,
+  "revoked": 101,
+  "revoked_after_s_median_min_max": [
+   10.0,
+   10.0,
+   20.0
+  ],
+  "alerted_after_s_median_min_max": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "honest": 296,
+  "honest_alerted": 1,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "ml_anomaly": 106,
+   "revoked_certificate": 105,
+   "position_jump": 98,
+   "speed_mismatch": 98,
+   "heading_mismatch": 59,
+   "position_overlap": 4
+  }
+ },
+ {
+  "attack": "constPosOffset",
+  "detector": "rules only",
+  "attackers": 101,
+  "alerted": 94,
+  "revoked": 0,
+  "revoked_after_s_median_min_max": null,
+  "alerted_after_s_median_min_max": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "honest": 296,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "position_jump": 98,
+   "speed_mismatch": 98,
+   "heading_mismatch": 59
+  }
+ },
+ {
+  "attack": "randomPosOffset",
+  "detector": "rules + ML",
+  "attackers": 100,
+  "alerted": 100,
+  "revoked": 100,
+  "revoked_after_s_median_min_max": [
+   10.0,
+   10.0,
+   11.0
+  ],
+  "alerted_after_s_median_min_max": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "honest": 267,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "ml_anomaly": 108,
+   "heading_mismatch": 107,
+   "position_jump": 107,
+   "speed_mismatch": 107,
+   "revoked_certificate": 103,
+   "position_overlap": 4
+  }
+ },
+ {
+  "attack": "randomPosOffset",
+  "detector": "rules only",
+  "attackers": 100,
+  "alerted": 100,
+  "revoked": 100,
+  "revoked_after_s_median_min_max": [
+   20.0,
+   20.0,
+   21.0
+  ],
+  "alerted_after_s_median_min_max": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "honest": 267,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "heading_mismatch": 107,
+   "position_jump": 107,
+   "speed_mismatch": 107,
+   "revoked_certificate": 101,
+   "position_overlap": 4
+  }
+ },
+ {
+  "attack": "constSpeedOffset",
+  "detector": "rules + ML",
+  "attackers": 94,
+  "alerted": 94,
+  "revoked": 94,
+  "revoked_after_s_median_min_max": [
+   10.0,
+   10.0,
+   11.0
+  ],
+  "alerted_after_s_median_min_max": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "honest": 254,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "ml_anomaly": 98,
+   "speed_mismatch": 98,
+   "revoked_certificate": 98,
+   "accel_mismatch": 89
+  }
+ },
+ {
+  "attack": "constSpeedOffset",
+  "detector": "rules only",
+  "attackers": 94,
+  "alerted": 94,
+  "revoked": 94,
+  "revoked_after_s_median_min_max": [
+   20.0,
+   20.0,
+   28.0
+  ],
+  "alerted_after_s_median_min_max": [
+   0.0,
+   0.0,
+   8.0
+  ],
+  "honest": 254,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "speed_mismatch": 98,
+   "revoked_certificate": 97,
+   "accel_mismatch": 89
+  }
+ },
+ {
+  "attack": "randomSpeedOffset",
+  "detector": "rules + ML",
+  "attackers": 74,
+  "alerted": 74,
+  "revoked": 74,
+  "revoked_after_s_median_min_max": [
+   10.0,
+   10.0,
+   11.0
+  ],
+  "alerted_after_s_median_min_max": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "honest": 270,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "accel_mismatch": 78,
+   "ml_anomaly": 78,
+   "speed_mismatch": 78,
+   "revoked_certificate": 76
+  }
+ },
+ {
+  "attack": "randomSpeedOffset",
+  "detector": "rules only",
+  "attackers": 74,
+  "alerted": 74,
+  "revoked": 74,
+  "revoked_after_s_median_min_max": [
+   20.0,
+   20.0,
+   24.0
+  ],
+  "alerted_after_s_median_min_max": [
+   0.0,
+   0.0,
+   4.0
+  ],
+  "honest": 270,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "accel_mismatch": 78,
+   "speed_mismatch": 78,
+   "revoked_certificate": 75
+  }
+ },
+ {
+  "attack": "zeroSpeed",
+  "detector": "rules + ML",
+  "attackers": 85,
+  "alerted": 85,
+  "revoked": 85,
+  "revoked_after_s_median_min_max": [
+   10.0,
+   10.0,
+   10.0
+  ],
+  "alerted_after_s_median_min_max": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "honest": 293,
+  "honest_alerted": 1,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "ml_anomaly": 89,
+   "speed_mismatch": 89,
+   "revoked_certificate": 88,
+   "accel_mismatch": 80,
+   "position_jump": 28
+  }
+ },
+ {
+  "attack": "zeroSpeed",
+  "detector": "rules only",
+  "attackers": 85,
+  "alerted": 85,
+  "revoked": 85,
+  "revoked_after_s_median_min_max": [
+   20.0,
+   20.0,
+   28.0
+  ],
+  "alerted_after_s_median_min_max": [
+   0.0,
+   0.0,
+   8.0
+  ],
+  "honest": 293,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "speed_mismatch": 89,
+   "revoked_certificate": 88,
+   "accel_mismatch": 80,
+   "position_jump": 28
+  }
+ },
+ {
+  "attack": "reversedHeading",
+  "detector": "rules + ML",
+  "attackers": 83,
+  "alerted": 83,
+  "revoked": 83,
+  "revoked_after_s_median_min_max": [
+   10.0,
+   10.0,
+   11.0
+  ],
+  "alerted_after_s_median_min_max": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "honest": 284,
+  "honest_alerted": 1,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "heading_mismatch": 89,
+   "ml_anomaly": 89,
+   "position_jump": 89,
+   "revoked_certificate": 88
+  }
+ },
+ {
+  "attack": "reversedHeading",
+  "detector": "rules only",
+  "attackers": 83,
+  "alerted": 83,
+  "revoked": 83,
+  "revoked_after_s_median_min_max": [
+   21.0,
+   21.0,
+   21.0
+  ],
+  "alerted_after_s_median_min_max": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "honest": 284,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "heading_mismatch": 89,
+   "position_jump": 89,
+   "revoked_certificate": 87
+  }
+ },
+ {
+  "attack": "suddenStop",
+  "detector": "rules + ML",
+  "attackers": 71,
+  "alerted": 71,
+  "revoked": 71,
+  "revoked_after_s_median_min_max": [
+   10.0,
+   10.0,
+   20.0
+  ],
+  "alerted_after_s_median_min_max": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "honest": 284,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "ml_anomaly": 78,
+   "revoked_certificate": 77,
+   "accel_mismatch": 69,
+   "speed_mismatch": 69,
+   "position_overlap": 44
+  }
+ },
+ {
+  "attack": "suddenStop",
+  "detector": "rules only",
+  "attackers": 71,
+  "alerted": 62,
+  "revoked": 2,
+  "revoked_after_s_median_min_max": [
+   47.5,
+   20.0,
+   75.0
+  ],
+  "alerted_after_s_median_min_max": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "honest": 284,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "accel_mismatch": 69,
+   "speed_mismatch": 69,
+   "position_overlap": 8,
+   "revoked_certificate": 2
+  }
+ },
+ {
+  "attack": "feignedBraking",
+  "detector": "rules + ML",
+  "attackers": 86,
+  "alerted": 86,
+  "revoked": 86,
+  "revoked_after_s_median_min_max": [
+   10.0,
+   10.0,
+   11.0
+  ],
+  "alerted_after_s_median_min_max": [
+   0.0,
+   0.0,
+   1.0
+  ],
+  "honest": 283,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "accel_mismatch": 89,
+   "ml_anomaly": 89,
+   "revoked_certificate": 89
+  }
+ },
+ {
+  "attack": "feignedBraking",
+  "detector": "rules only",
+  "attackers": 86,
+  "alerted": 86,
+  "revoked": 86,
+  "revoked_after_s_median_min_max": [
+   21.0,
+   21.0,
+   22.0
+  ],
+  "alerted_after_s_median_min_max": [
+   1.0,
+   1.0,
+   2.0
+  ],
+  "honest": 283,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "accel_mismatch": 89,
+   "revoked_certificate": 88
+  }
+ },
+ {
+  "attack": "accelMultiplication",
+  "detector": "rules + ML",
+  "attackers": 80,
+  "alerted": 80,
+  "revoked": 80,
+  "revoked_after_s_median_min_max": [
+   10.0,
+   10.0,
+   15.0
+  ],
+  "alerted_after_s_median_min_max": [
+   0.0,
+   0.0,
+   5.0
+  ],
+  "honest": 273,
+  "honest_alerted": 1,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "ml_anomaly": 85,
+   "accel_mismatch": 84,
+   "revoked_certificate": 83,
+   "implausible_accel": 72
+  }
+ },
+ {
+  "attack": "accelMultiplication",
+  "detector": "rules only",
+  "attackers": 80,
+  "alerted": 80,
+  "revoked": 80,
+  "revoked_after_s_median_min_max": [
+   24.0,
+   21.0,
+   47.0
+  ],
+  "alerted_after_s_median_min_max": [
+   4.0,
+   1.0,
+   27.0
+  ],
+  "honest": 273,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "accel_mismatch": 84,
+   "revoked_certificate": 81,
+   "implausible_accel": 70
+  }
+ },
+ {
+  "attack": "timeDelay",
+  "detector": "rules + ML",
+  "attackers": 94,
+  "alerted": 94,
+  "revoked": 94,
+  "revoked_after_s_median_min_max": [
+   10.0,
+   10.0,
+   10.0
+  ],
+  "alerted_after_s_median_min_max": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "honest": 285,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "heading_mismatch": 95,
+   "ml_anomaly": 95,
+   "position_jump": 95,
+   "speed_mismatch": 95,
+   "revoked_certificate": 94,
+   "position_overlap": 4
+  }
+ },
+ {
+  "attack": "timeDelay",
+  "detector": "rules only",
+  "attackers": 94,
+  "alerted": 94,
+  "revoked": 1,
+  "revoked_after_s_median_min_max": [
+   50.0,
+   50.0,
+   50.0
+  ],
+  "alerted_after_s_median_min_max": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "honest": 285,
+  "honest_alerted": 2,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "heading_mismatch": 95,
+   "position_jump": 95,
+   "speed_mismatch": 95,
+   "position_overlap": 2,
+   "revoked_certificate": 1
+  }
+ },
+ {
+  "attack": "replay",
+  "detector": "rules + ML",
+  "attackers": 80,
+  "alerted": 80,
+  "revoked": 80,
+  "revoked_after_s_median_min_max": [
+   10.0,
+   10.0,
+   10.0
+  ],
+  "alerted_after_s_median_min_max": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "honest": 301,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "accel_mismatch": 81,
+   "beacon_rate": 81,
+   "heading_mismatch": 81,
+   "ml_anomaly": 81,
+   "position_jump": 81,
+   "replay": 81,
+   "speed_mismatch": 81,
+   "stale_message": 81,
+   "revoked_certificate": 81,
+   "position_overlap": 25
+  }
+ },
+ {
+  "attack": "replay",
+  "detector": "rules only",
+  "attackers": 80,
+  "alerted": 80,
+  "revoked": 80,
+  "revoked_after_s_median_min_max": [
+   20.0,
+   20.0,
+   20.0
+  ],
+  "alerted_after_s_median_min_max": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "honest": 301,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "accel_mismatch": 81,
+   "beacon_rate": 81,
+   "heading_mismatch": 81,
+   "position_jump": 81,
+   "replay": 81,
+   "speed_mismatch": 81,
+   "stale_message": 81,
+   "revoked_certificate": 81,
+   "position_overlap": 25
+  }
+ },
+ {
+  "attack": "dos",
+  "detector": "rules + ML",
+  "attackers": 90,
+  "alerted": 90,
+  "revoked": 90,
+  "revoked_after_s_median_min_max": [
+   10.0,
+   10.0,
+   10.0
+  ],
+  "alerted_after_s_median_min_max": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "honest": 275,
+  "honest_alerted": 1,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "beacon_rate": 91,
+   "ml_anomaly": 91,
+   "speed_mismatch": 91,
+   "revoked_certificate": 91,
+   "position_overlap": 2
+  }
+ },
+ {
+  "attack": "dos",
+  "detector": "rules only",
+  "attackers": 90,
+  "alerted": 90,
+  "revoked": 90,
+  "revoked_after_s_median_min_max": [
+   20.0,
+   20.0,
+   20.0
+  ],
+  "alerted_after_s_median_min_max": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "honest": 275,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "beacon_rate": 91,
+   "speed_mismatch": 91,
+   "revoked_certificate": 90,
+   "position_overlap": 2
+  }
+ },
+ {
+  "attack": "sybil",
+  "detector": "rules + ML",
+  "attackers": 78,
+  "alerted": 78,
+  "revoked": 78,
+  "revoked_after_s_median_min_max": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "alerted_after_s_median_min_max": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "honest": 320,
+  "honest_alerted": 1,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "ml_anomaly": 85,
+   "position_overlap": 85,
+   "revoked_certificate": 84,
+   "speed_mismatch": 84
+  }
+ },
+ {
+  "attack": "sybil",
+  "detector": "rules only",
+  "attackers": 78,
+  "alerted": 78,
+  "revoked": 78,
+  "revoked_after_s_median_min_max": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "alerted_after_s_median_min_max": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "honest": 320,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "position_overlap": 85,
+   "speed_mismatch": 85,
+   "revoked_certificate": 84
+  }
+ },
+ {
+  "attack": "positionMirroring",
+  "detector": "rules + ML",
+  "attackers": 80,
+  "alerted": 51,
+  "revoked": 51,
+  "revoked_after_s_median_min_max": [
+   20.0,
+   10.0,
+   42.0
+  ],
+  "alerted_after_s_median_min_max": [
+   0.0,
+   0.0,
+   22.0
+  ],
+  "honest": 265,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "ml_anomaly": 55,
+   "revoked_certificate": 53,
+   "position_overlap": 29,
+   "speed_mismatch": 28,
+   "heading_mismatch": 4
+  }
+ },
+ {
+  "attack": "positionMirroring",
+  "detector": "rules only",
+  "attackers": 80,
+  "alerted": 4,
+  "revoked": 0,
+  "revoked_after_s_median_min_max": null,
+  "alerted_after_s_median_min_max": [
+   0.0,
+   0.0,
+   5.0
+  ],
+  "honest": 265,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "speed_mismatch": 5,
+   "heading_mismatch": 4,
+   "position_overlap": 1
+  }
+ },
+ {
+  "attack": "suddenConstantSpeed",
+  "detector": "rules + ML",
+  "attackers": 78,
+  "alerted": 78,
+  "revoked": 78,
+  "revoked_after_s_median_min_max": [
+   10.0,
+   10.0,
+   18.0
+  ],
+  "alerted_after_s_median_min_max": [
+   0.0,
+   0.0,
+   8.0
+  ],
+  "honest": 287,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "ml_anomaly": 85,
+   "speed_mismatch": 84,
+   "revoked_certificate": 83,
+   "position_overlap": 41
+  }
+ },
+ {
+  "attack": "suddenConstantSpeed",
+  "detector": "rules only",
+  "attackers": 78,
+  "alerted": 76,
+  "revoked": 75,
+  "revoked_after_s_median_min_max": [
+   30.0,
+   29.0,
+   75.0
+  ],
+  "alerted_after_s_median_min_max": [
+   10.0,
+   9.0,
+   75.0
+  ],
+  "honest": 287,
+  "honest_alerted": 0,
+  "honest_revoked": 0,
+  "attackers_by_kind": {
+   "speed_mismatch": 82,
+   "revoked_certificate": 75,
+   "position_overlap": 42
+  }
+ }
+]

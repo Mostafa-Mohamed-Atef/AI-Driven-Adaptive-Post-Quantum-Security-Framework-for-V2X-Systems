@@ -1,0 +1,74 @@
+{
+  "attack": "suddenConstantSpeed",
+  "attacker": "7",
+  "attack_started": true,
+  "seconds_after_attack_start": {
+    "first_alert": 1.7,
+    "revoked": 12.3,
+    "ids_crl_updated": 17.7,
+    "rejected_after_revocation": 18.3
+  },
+  "attacker_certificate": "psnym_7_0da8cf46",
+  "revocation_reason": "2 reports from independent detection layers ['ml', 'plausibility']",
+  "revocation_evidence": [
+    {
+      "reporter": "ids-1",
+      "layers": [
+        "ml"
+      ],
+      "kinds": [
+        "ml_anomaly"
+      ]
+    },
+    {
+      "reporter": "ids-1",
+      "layers": [
+        "ml",
+        "plausibility"
+      ],
+      "kinds": [
+        "ml_anomaly",
+        "speed_mismatch"
+      ]
+    }
+  ],
+  "attacker_alert_kinds": [
+    "ml_anomaly",
+    "revoked_certificate",
+    "speed_mismatch"
+  ],
+  "attacker_identities_alerted": [
+    "7"
+  ],
+  "benign_vehicles_alerted": [],
+  "benign_vehicles_revoked": [],
+  "ids_stats": {
+    "messages_processed": 476,
+    "alerts_generated": 5,
+    "evidence_counts": {
+      "invalid_signature": 2,
+      "ml_anomaly": 22,
+      "revoked_certificate": 7,
+      "speed_mismatch": 21,
+      "stale_message": 11
+    },
+    "avg_latency_ms": 6.093,
+    "p99_latency_ms": 54.831,
+    "messages_forged": 2
+  },
+  "success": true,
+  "mode": "local",
+  "ml": "ids/artifacts",
+  "benign_vehicles": [
+    "1",
+    "2",
+    "5",
+    "8",
+    "11",
+    "13",
+    "14",
+    "21",
+    "22",
+    "24"
+  ]
+}

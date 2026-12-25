@@ -1,0 +1,48 @@
+{
+  "attack": "tamper",
+  "attacker": "20",
+  "attack_started": true,
+  "seconds_after_attack_start": {
+    "first_alert": 0.0,
+    "revoked": null,
+    "ids_crl_updated": null,
+    "rejected_after_revocation": null
+  },
+  "attacker_certificate": "",
+  "revocation_reason": null,
+  "revocation_evidence": [],
+  "attacker_alert_kinds": [
+    "invalid_signature"
+  ],
+  "attacker_identities_alerted": [
+    "unauthenticated:20"
+  ],
+  "benign_vehicles_alerted": [],
+  "benign_vehicles_revoked": [],
+  "ids_stats": {
+    "messages_processed": 1425,
+    "alerts_generated": 11,
+    "evidence_counts": {
+      "invalid_signature": 101,
+      "stale_message": 10
+    },
+    "avg_latency_ms": 3.647,
+    "p99_latency_ms": 36.314,
+    "messages_forged": 101
+  },
+  "success": true,
+  "mode": "local",
+  "ml": "ids/artifacts",
+  "benign_vehicles": [
+    "4",
+    "7",
+    "9",
+    "10",
+    "11",
+    "13",
+    "15",
+    "17",
+    "19",
+    "23"
+  ]
+}

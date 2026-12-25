@@ -54,12 +54,14 @@ def get(url: str):
 class LocalStack:
     """PCA, MA, IDS and vehicles as child processes, logging into one folder."""
 
-    def __init__(self, workdir: Path, crl_refresh_s: float, artifacts: str | None = None):
+    def __init__(self, workdir: Path, crl_refresh_s: float, artifacts: str | None = None,
+                 ports: int = 0):
         self.workdir, self.procs = workdir, []
         self.env = dict(os.environ, PYTHONUNBUFFERED="1",
-                        PCA_URL="http://127.0.0.1:5005", MA_URL="http://127.0.0.1:5004",
-                        IDS_HOST="127.0.0.1", IDS_PORT="5011", DASHBOARD_HOST="127.0.0.1",
-                        IDS_HTTP_PORT="5010", IDS_UDP_PORT="5011", CRL_REFRESH_S=str(crl_refresh_s),
+                        PCA_URL="http://127.0.0.1:5005", MA_URL=f"http://127.0.0.1:{5004 + ports}",
+                        MA_PORT=str(5004 + ports),
+                        IDS_HOST="127.0.0.1", IDS_PORT=str(5011 + ports), DASHBOARD_HOST="127.0.0.1",
+                        IDS_HTTP_PORT=str(5010 + ports), IDS_UDP_PORT=str(5011 + ports), CRL_REFRESH_S=str(crl_refresh_s),
                         ARTIFACT_DIR=artifacts or str(workdir / "no_model"))   # default: rules only
 
     def start(self, name: str, args: list[str]) -> None:
@@ -93,7 +95,8 @@ def first_malicious_time(gt_file: Path, since: float, before: float | None = Non
             rec = json.loads(line)
         except json.JSONDecodeError:
             continue
-        t = float(rec.get("send_time", 0))
+        # when it went on the air: a replayed message still claims its original send_time
+        t = float(rec.get("sent_at", rec.get("send_time", 0)))
         if not rec.get("malicious") or t < since or (before is not None and t > before + 1.0):
             continue
         if last is None or t - last > gap_s:
@@ -179,28 +182,35 @@ def main() -> int:
     ap.add_argument("--artifacts", default=None,
                     help="local mode: ML artifact dir for the IDS, e.g. ids/artifacts (default: rules only)")
     ap.add_argument("--tag", default="", help="suffix for the result file name, e.g. _ml")
+    ap.add_argument("--ports", type=int, default=0,
+                    help="local mode: added to the MA and IDS ports, to run several tests at once")
+    ap.add_argument("--shared-pca", action="store_true", help="local mode: use the PCA already running on port 5005")
+    ap.add_argument("--out-dir", default=str(RESULTS))
     ap.add_argument("--ids-url", default="http://127.0.0.1:5010")
     ap.add_argument("--ma-url", default="http://127.0.0.1:5004")
     ap.add_argument("--groundtruth-dir", default=str(ROOT / "data" / "vehicles"))
     args = ap.parse_args()
     benign = [b for b in args.benign.split(",") if b]
+    if args.ports:
+        args.ids_url, args.ma_url = f"http://127.0.0.1:{5010 + args.ports}", f"http://127.0.0.1:{5004 + args.ports}"
     since = time.time() - (0 if args.local else args.duration)
 
     stack = None
     if args.local:
         work = Path(tempfile.mkdtemp(prefix="v2x_e2e_"))
         gt_dir = work / "groundtruth"
-        stack = LocalStack(work, args.crl_refresh, args.artifacts and str((ROOT / args.artifacts).resolve()))
+        stack = LocalStack(work, args.crl_refresh, args.artifacts and str((ROOT / args.artifacts).resolve()), args.ports)
         print(f"logs: {work}")
         stack.start("ma", ["scms/misbehavior_authority.py"])
-        stack.start("pca", ["scms/pca.py"])
+        if not args.shared_pca:
+            stack.start("pca", ["scms/pca.py"])
         wait_http(f"{args.ma_url}/health")
         wait_http("http://127.0.0.1:5005/health")
         stack.start("ids", ["-m", "ids.service"])
         wait_http(f"{args.ids_url}/health")
-        for vid in benign:
-            stack.start(f"vehicle_{vid}", ["vehicles/ids_vehicle.py", "--id", vid, "--duration", str(args.duration + 10),
-                                           "--groundtruth-dir", str(gt_dir)])
+        if benign:      # one process, one thread per vehicle
+            stack.start("vehicles_honest", ["vehicles/ids_vehicle.py", "--id", ",".join(benign),
+                                            "--duration", str(args.duration + 10), "--groundtruth-dir", str(gt_dir)])
         stack.start(f"vehicle_{args.attacker}", ["vehicles/ids_vehicle.py", "--id", args.attacker, "--attack", args.attack,
                                                  "--attack-start", str(args.attack_start),
                                                  "--duration", str(args.duration + 10), "--groundtruth-dir", str(gt_dir)])
@@ -218,8 +228,9 @@ def main() -> int:
     health = get(f"{args.ids_url}/health") if not args.local else None
     result["ml"] = (args.artifacts if args.local else bool(health and health.get("ml_enabled")))
 
-    RESULTS.mkdir(parents=True, exist_ok=True)
-    out = RESULTS / f"{args.attack}{args.tag}.json"
+    result["benign_vehicles"] = benign
+    Path(args.out_dir).mkdir(parents=True, exist_ok=True)
+    out = Path(args.out_dir) / f"{args.attack}{args.tag}.json"
     out.write_text(json.dumps(result, indent=2), encoding="utf-8")
     print(json.dumps(result, indent=2))
     print(f"\n{'PASS' if result['success'] else 'FAIL'} -> {out}")

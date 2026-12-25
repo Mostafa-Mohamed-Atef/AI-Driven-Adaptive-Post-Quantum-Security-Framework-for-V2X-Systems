@@ -1,0 +1,54 @@
+{
+  "attack": "suddenStop",
+  "attacker": "22",
+  "attack_started": true,
+  "seconds_after_attack_start": {
+    "first_alert": 0.1,
+    "revoked": null,
+    "ids_crl_updated": null,
+    "rejected_after_revocation": null
+  },
+  "attacker_certificate": "psnym_22_d9e5211c",
+  "revocation_reason": null,
+  "revocation_evidence": [],
+  "attacker_alert_kinds": [
+    "accel_mismatch",
+    "speed_mismatch"
+  ],
+  "attacker_identities_alerted": [
+    "22"
+  ],
+  "benign_vehicles_alerted": [
+    "12"
+  ],
+  "benign_vehicles_revoked": [],
+  "ids_stats": {
+    "messages_processed": 1312,
+    "alerts_generated": 7,
+    "evidence_counts": {
+      "accel_mismatch": 1,
+      "invalid_signature": 5,
+      "position_jump": 1,
+      "speed_mismatch": 1,
+      "stale_message": 69
+    },
+    "avg_latency_ms": 7.736,
+    "p99_latency_ms": 109.916,
+    "messages_forged": 5
+  },
+  "success": false,
+  "mode": "local",
+  "ml": null,
+  "benign_vehicles": [
+    "1",
+    "2",
+    "5",
+    "6",
+    "7",
+    "9",
+    "12",
+    "16",
+    "19",
+    "23"
+  ]
+}

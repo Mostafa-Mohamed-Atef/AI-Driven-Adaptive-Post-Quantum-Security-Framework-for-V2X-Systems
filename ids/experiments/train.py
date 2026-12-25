@@ -9,7 +9,10 @@ Protocol (fixes the notebook problems in ids/docs/audit.md §N):
   * road map (--map-source): "reference" = the RSU's road geometry, learned from the
     attack-free reference run (`normal` scenario, all vehicles; no speed profile);
     "train" = strict ablation, benign messages of TRAIN senders only (unmapped roads
-    used only by test vehicles then look off-road)
+    used only by test vehicles then look off-road);
+    "separate" = benign traffic in --map-csv (another time window of the same road),
+    without any vehicle that also occurs in --csv, so no evaluated vehicle shapes the map;
+    "none" = ablation without road-map features
   * features from ids.core.features.extract_veremi (same code as the live service),
     one sample per message (window over the history so far)
   * every attack type weighs the same in training (Sybil's 18k one-message
@@ -45,7 +48,8 @@ from ids.core.features import WINDOW_FEATURES, build_veremi_road_map, dedupe_ver
 from ids.core.roadmap import RoadMap
 
 RESULTS_DIR = os.path.join(os.path.dirname(__file__), "results")
-FEATURE_VERSION = f"v4-{len(WINDOW_FEATURES)}"   # bump when features.py or roadmap.py change
+FEATURE_VERSION = f"v5-{len(WINDOW_FEATURES)}"   # bump when features.py or roadmap.py change (v5: dedupe by send time)
+DEDUP_FILE = "veremi_dedup_v5.pkl"
 
 
 def split_senders(df: pd.DataFrame, seed: int) -> dict[str, list[str]]:
@@ -56,21 +60,41 @@ def split_senders(df: pd.DataFrame, seed: int) -> dict[str, list[str]]:
     return {"train": sorted(train), "val": sorted(val), "test": sorted(test)}
 
 
+def separate_road_map(map_csv: str, exclude: set[str]) -> RoadMap:
+    """Road map from the benign traffic of `map_csv`, without the `exclude` vehicles."""
+    df = dedupe_veremi(pd.read_csv(map_csv))
+    df = df[(df.label == 0) & ~df.sender_id.astype(str).isin(exclude)]
+    return build_veremi_road_map(df)
+
+
 def prepare_seed(args) -> str:
     """Worker: split, build the road map from train senders, extract features. Cached."""
-    dedup_path, seed, cache_dir, map_source = args
+    dedup_path, seed, cache_dir, map_source, map_csv = args
     out = os.path.join(cache_dir, f"seed{seed}_{FEATURE_VERSION}_{map_source}.npz")
     if os.path.exists(out):
         return out
     df = pd.read_pickle(dedup_path)
     split = split_senders(df, seed)
+    first = os.path.join(cache_dir, f"seed0_{FEATURE_VERSION}_{map_source}.npz")
+    if map_source != "train" and seed != 0 and os.path.exists(first):
+        # the map, and so the features, do not depend on the split: reuse seed 0's
+        d = dict(np.load(first, allow_pickle=True))
+        np.savez_compressed(out, **dict(d, split=json.dumps(split)))
+        return out
     if map_source == "reference":
         road_map = build_veremi_road_map(df[df.attack_type == "normal"])
+    elif map_source == "separate":
+        road_map = separate_road_map(map_csv, set(df.sender_id.astype(str)))
+    elif map_source == "none":
+        road_map = None
     else:
         road_map = build_veremi_road_map(df, split["train"])
     X, y, meta = extract_veremi(df, dedupe=False, road_map=road_map)
     map_path = out.replace(".npz", "_map.npz")
-    road_map.save(map_path)
+    if road_map is None:
+        map_path = ""
+    else:
+        road_map.save(map_path)
     np.savez_compressed(out, X=X, y=y, sender_id=meta.sender_id.values.astype(str),
                         scenario=meta.scenario.values.astype(str), feature_names=np.array(WINDOW_FEATURES),
                         split=json.dumps(split), map_path=map_path)
@@ -106,6 +130,31 @@ def vehicle_scores(score, y, sender, scenario) -> pd.DataFrame:
     """One row per vehicle trace (sender within a scenario): attacker flag and max score."""
     df = pd.DataFrame({"p": score, "y": y, "veh": pd.Series(scenario).str.cat(pd.Series(sender), sep="|")})
     return df.groupby("veh").agg(y=("y", "max"), p=("p", "max"))
+
+
+SYBIL_SCENARIO = "trafficCongestionSybil"
+
+
+def non_sybil_metrics(v: pd.DataFrame, thr: float, seed: int, resamples: int = 5000) -> dict:
+    """Vehicle-level metrics without the Sybil scenario, whose one-message ghosts are
+    ~94 % of all attacker traces. The 95 % intervals resample *vehicles*, because one
+    vehicle has a trace in every scenario file."""
+    scen_veh = v.index.str.split("|", n=1)
+    v = pd.DataFrame({"y": v.y.values, "p": v.p.values, "veh": scen_veh.str[1], "sc": scen_veh.str[0]})
+    sybil = v[(v.sc == SYBIL_SCENARIO) & (v.y == 1)]
+    v = v[v.sc != SYBIL_SCENARIO]
+    hit, att = v.p >= thr, v.y == 1
+    counts = pd.DataFrame({"veh": v.veh, "a": att, "ah": att & hit, "b": ~att, "bh": ~att & hit}) \
+        .groupby("veh").sum().values
+    idx = np.random.default_rng(seed).integers(0, len(counts), (resamples, len(counts)))
+    a, ah, b, bh = counts[idx].sum(axis=1).T
+    ci = lambda x: [float(q) for q in np.nanpercentile(x, [2.5, 97.5])]  # noqa: E731
+    return {"traces": int(len(v)), "attackers": int(att.sum()), "unique_vehicles": int(v.veh.nunique()),
+            "unique_attackers": int(v.veh[att].nunique()),
+            "detection_rate": float(hit[att].mean()), "detection_rate_ci95": ci(ah / a),
+            "false_alarm_rate": float(hit[~att].mean()), "false_alarm_rate_ci95": ci(bh / b),
+            "auc": float(roc_auc_score(v.y, v.p)),
+            "sybil_detection_rate": float((sybil.p >= thr).mean()) if len(sybil) else None}
 
 
 def far_threshold(v: pd.DataFrame, max_far: float) -> float:
@@ -191,7 +240,8 @@ def run_seed(cache_path: str, seed: int, max_far: float):
         "test_senders": split["test"],
         "split": {"train_messages": int(tr.sum()), "val_messages": int(va.sum()), "test_messages": int(te.sum()),
                   "train_senders": len(split["train"]), "test_senders": len(split["test"])},
-        "test": metrics(y[te], p_te, threshold), "test_vehicle": vehicle, "per_scenario": per_scenario,
+        "test": metrics(y[te], p_te, threshold), "test_vehicle": vehicle,
+        "test_vehicle_non_sybil": non_sybil_metrics(veh, threshold, seed), "per_scenario": per_scenario,
     }
 
 
@@ -203,6 +253,10 @@ def summarize(runs: list[dict]) -> dict:
                "std": float(np.std([r["test_vehicle"][k] for r in runs]))}
            for k in ("detection_rate", "false_alarm_rate", "auc")}
 
+    ns = {k: {"mean": float(np.mean(x)), "std": float(np.std(x))}
+          for k in ("detection_rate", "false_alarm_rate", "auc", "sybil_detection_rate", "unique_vehicles")
+          if None not in (x := [r["test_vehicle_non_sybil"][k] for r in runs])}
+
     def agg(sc, key):
         vals = [r["per_scenario"][sc][key] for r in runs if r["per_scenario"][sc][key] is not None]
         return (float(np.mean(vals)), float(np.std(vals))) if vals else (None, None)
@@ -213,7 +267,7 @@ def summarize(runs: list[dict]) -> dict:
         scen[sc] = {"recall_mean": rec[0], "recall_std": rec[1], "benign_fpr_mean": fpr[0],
                     "vehicle_detection_mean": vdr[0], "vehicle_detection_std": vdr[1],
                     "vehicle_far_mean": vfar[0]}
-    return {"overall": out, "vehicle": veh, "per_scenario": scen}
+    return {"overall": out, "vehicle": veh, "vehicle_non_sybil": ns, "per_scenario": scen}
 
 
 def main() -> None:
@@ -222,7 +276,10 @@ def main() -> None:
     ap.add_argument("--seeds", type=int, default=5)
     ap.add_argument("--cache-dir", default="dataset/cache")
     ap.add_argument("--workers", type=int, default=min(5, os.cpu_count() or 1))
-    ap.add_argument("--map-source", choices=["reference", "train"], default="reference")
+    ap.add_argument("--map-source", choices=["reference", "train", "separate", "none"],
+                    default="reference")
+    ap.add_argument("--map-csv", default="dataset/veremi_ng_validation_normal.csv",
+                    help="benign traffic for --map-source separate (convert_veremi_nextgen --baseline Validation)")
     ap.add_argument("--max-far", type=float, default=0.01,
                     help="target share of benign vehicle traces with an ML alert (chosen on validation)")
     ap.add_argument("--out", default=os.path.join(RESULTS_DIR, "xgb_veremi.json"))
@@ -231,12 +288,12 @@ def main() -> None:
 
     t0 = time.perf_counter()
     os.makedirs(args.cache_dir, exist_ok=True)
-    dedup_path = os.path.join(args.cache_dir, "veremi_dedup.pkl")
+    dedup_path = os.path.join(args.cache_dir, DEDUP_FILE)
     if not os.path.exists(dedup_path):
         dedupe_veremi(pd.read_csv(args.csv)).to_pickle(dedup_path)
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
-        caches = list(pool.map(prepare_seed, [(dedup_path, s, args.cache_dir, args.map_source)
-                                              for s in range(args.seeds)]))
+        jobs = [(dedup_path, s, args.cache_dir, args.map_source, args.map_csv) for s in range(args.seeds)]
+        caches = list(pool.map(prepare_seed, jobs[:1])) + list(pool.map(prepare_seed, jobs[1:]))
     print(f"features ready for {args.seeds} splits [{time.perf_counter() - t0:.0f}s]")
 
     runs, first = [], None
@@ -256,9 +313,10 @@ def main() -> None:
 
     os.makedirs(args.model_dir, exist_ok=True)
     model.save_model(os.path.join(args.model_dir, "xgb_model.json"))   # booster cut at best iteration
-    RoadMap.load(map_path).save(os.path.join(args.model_dir, "road_map.npz"))
+    if map_path:
+        RoadMap.load(map_path).save(os.path.join(args.model_dir, "road_map.npz"))
     manifest = {
-        "model": "xgboost", "file": "xgb_model.json", "road_map": "road_map.npz",
+        "model": "xgboost", "file": "xgb_model.json", "road_map": "road_map.npz" if map_path else None,
         "feature_names": WINDOW_FEATURES, "window_size": config.WINDOW_SIZE, "threshold": thr,
         "trained_on": f"{os.path.basename(args.csv)} (deduplicated, vehicle-ID split, seed 0)",
         "map_source": args.map_source,

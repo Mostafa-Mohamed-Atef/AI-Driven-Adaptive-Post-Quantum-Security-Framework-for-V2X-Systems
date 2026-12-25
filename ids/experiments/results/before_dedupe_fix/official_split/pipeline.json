@@ -1,0 +1,206 @@
+{
+  "none": {
+    "all_test_vehicles": {
+      "attackers": 1169,
+      "unique_attackers": 446,
+      "detected": 939,
+      "detected_pct": 80.3,
+      "detected_ci95": [
+        78.2,
+        82.3
+      ],
+      "revoked": 769,
+      "revoked_pct": 65.8,
+      "revoked_ci95": [
+        62.8,
+        68.8
+      ],
+      "median_of_scenario_median_time_to_revoke_s": 12.0,
+      "honest_traces": 5971,
+      "unique_honest": 476,
+      "honest_alerted": 561,
+      "unique_honest_alerted": 91,
+      "honest_revoked": 38,
+      "honest_revoked_vehicles": {
+        "veh_3019": 1,
+        "veh_3026": 9,
+        "veh_3167": 1,
+        "veh_3708": 1,
+        "veh_3818": 1,
+        "veh_3905": 1,
+        "veh_3982": 1,
+        "veh_4065": 1,
+        "veh_4079": 1,
+        "veh_4093": 1,
+        "veh_4155": 1,
+        "veh_4363": 1,
+        "veh_4390": 14,
+        "veh_4391": 1,
+        "veh_4798": 2,
+        "veh_4817": 1
+      }
+    },
+    "unseen_test_vehicles": {
+      "attackers": 510,
+      "unique_attackers": 196,
+      "detected": 423,
+      "detected_pct": 82.9,
+      "detected_ci95": [
+        79.8,
+        86.0
+      ],
+      "revoked": 360,
+      "revoked_pct": 70.6,
+      "revoked_ci95": [
+        66.2,
+        74.8
+      ],
+      "median_of_scenario_median_time_to_revoke_s": 12.0,
+      "honest_traces": 2625,
+      "unique_honest": 209,
+      "honest_alerted": 425,
+      "unique_honest_alerted": 52,
+      "honest_revoked": 28,
+      "honest_revoked_vehicles": {
+        "veh_3026": 9,
+        "veh_3905": 1,
+        "veh_4363": 1,
+        "veh_4390": 14,
+        "veh_4798": 2,
+        "veh_4817": 1
+      }
+    }
+  },
+  "others": {
+    "all_test_vehicles": {
+      "attackers": 1169,
+      "unique_attackers": 446,
+      "detected": 1009,
+      "detected_pct": 86.3,
+      "detected_ci95": [
+        84.4,
+        88.2
+      ],
+      "revoked": 798,
+      "revoked_pct": 68.3,
+      "revoked_ci95": [
+        65.1,
+        71.3
+      ],
+      "median_of_scenario_median_time_to_revoke_s": 14.5,
+      "honest_traces": 5971,
+      "unique_honest": 476,
+      "honest_alerted": 381,
+      "unique_honest_alerted": 70,
+      "honest_revoked": 13,
+      "honest_revoked_vehicles": {
+        "veh_3019": 1,
+        "veh_3167": 1,
+        "veh_3708": 1,
+        "veh_3818": 1,
+        "veh_3905": 1,
+        "veh_3982": 1,
+        "veh_4065": 1,
+        "veh_4079": 1,
+        "veh_4093": 1,
+        "veh_4155": 1,
+        "veh_4363": 1,
+        "veh_4391": 1,
+        "veh_4817": 1
+      }
+    },
+    "unseen_test_vehicles": {
+      "attackers": 510,
+      "unique_attackers": 196,
+      "detected": 453,
+      "detected_pct": 88.8,
+      "detected_ci95": [
+        86.1,
+        91.3
+      ],
+      "revoked": 376,
+      "revoked_pct": 73.7,
+      "revoked_ci95": [
+        69.3,
+        77.8
+      ],
+      "median_of_scenario_median_time_to_revoke_s": 12.2,
+      "honest_traces": 2625,
+      "unique_honest": 209,
+      "honest_alerted": 283,
+      "unique_honest_alerted": 39,
+      "honest_revoked": 3,
+      "honest_revoked_vehicles": {
+        "veh_3905": 1,
+        "veh_4363": 1,
+        "veh_4817": 1
+      }
+    }
+  },
+  "rules": {
+    "all_test_vehicles": {
+      "attackers": 1169,
+      "unique_attackers": 446,
+      "detected": 834,
+      "detected_pct": 71.3,
+      "detected_ci95": [
+        68.9,
+        73.7
+      ],
+      "revoked": 498,
+      "revoked_pct": 42.6,
+      "revoked_ci95": [
+        39.4,
+        45.9
+      ],
+      "median_of_scenario_median_time_to_revoke_s": 26.5,
+      "honest_traces": 5971,
+      "unique_honest": 476,
+      "honest_alerted": 342,
+      "unique_honest_alerted": 64,
+      "honest_revoked": 13,
+      "honest_revoked_vehicles": {
+        "veh_3019": 1,
+        "veh_3167": 1,
+        "veh_3708": 1,
+        "veh_3818": 1,
+        "veh_3905": 1,
+        "veh_3982": 1,
+        "veh_4065": 1,
+        "veh_4079": 1,
+        "veh_4093": 1,
+        "veh_4155": 1,
+        "veh_4363": 1,
+        "veh_4391": 1,
+        "veh_4817": 1
+      }
+    },
+    "unseen_test_vehicles": {
+      "attackers": 510,
+      "unique_attackers": 196,
+      "detected": 371,
+      "detected_pct": 72.7,
+      "detected_ci95": [
+        69.2,
+        76.3
+      ],
+      "revoked": 218,
+      "revoked_pct": 42.7,
+      "revoked_ci95": [
+        37.9,
+        47.4
+      ],
+      "median_of_scenario_median_time_to_revoke_s": 27.5,
+      "honest_traces": 2625,
+      "unique_honest": 209,
+      "honest_alerted": 257,
+      "unique_honest_alerted": 34,
+      "honest_revoked": 3,
+      "honest_revoked_vehicles": {
+        "veh_3905": 1,
+        "veh_4363": 1,
+        "veh_4817": 1
+      }
+    }
+  }
+}

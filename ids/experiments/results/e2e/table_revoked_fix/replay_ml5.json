@@ -1,0 +1,99 @@
+{
+  "attack": "replay",
+  "attacker": "11",
+  "attack_started": true,
+  "seconds_after_attack_start": {
+    "first_alert": 0.0,
+    "revoked": 11.2,
+    "ids_crl_updated": 19.0,
+    "rejected_after_revocation": 19.6
+  },
+  "attacker_certificate": "psnym_11_6862a64a",
+  "revocation_reason": "2 reports from independent detection layers ['ml', 'plausibility']",
+  "revocation_evidence": [
+    {
+      "reporter": "ids-1",
+      "layers": [
+        "ml",
+        "plausibility"
+      ],
+      "kinds": [
+        "accel_mismatch",
+        "beacon_rate",
+        "heading_mismatch",
+        "ml_anomaly",
+        "position_jump",
+        "replay",
+        "speed_mismatch",
+        "stale_message"
+      ]
+    },
+    {
+      "reporter": "ids-1",
+      "layers": [
+        "ml",
+        "plausibility"
+      ],
+      "kinds": [
+        "accel_mismatch",
+        "beacon_rate",
+        "heading_mismatch",
+        "ml_anomaly",
+        "position_jump",
+        "replay",
+        "speed_mismatch",
+        "stale_message"
+      ]
+    }
+  ],
+  "attacker_alert_kinds": [
+    "accel_mismatch",
+    "beacon_rate",
+    "heading_mismatch",
+    "ml_anomaly",
+    "position_jump",
+    "replay",
+    "revoked_certificate",
+    "speed_mismatch",
+    "stale_message"
+  ],
+  "attacker_identities_alerted": [
+    "11"
+  ],
+  "benign_vehicles_alerted": [],
+  "benign_vehicles_revoked": [],
+  "ids_stats": {
+    "messages_processed": 560,
+    "alerts_generated": 4,
+    "evidence_counts": {
+      "accel_mismatch": 24,
+      "beacon_rate": 25,
+      "heading_mismatch": 37,
+      "invalid_signature": 1,
+      "ml_anomaly": 49,
+      "position_jump": 49,
+      "replay": 25,
+      "revoked_certificate": 13,
+      "speed_mismatch": 25,
+      "stale_message": 25
+    },
+    "avg_latency_ms": 2.676,
+    "p99_latency_ms": 17.944,
+    "messages_forged": 1
+  },
+  "success": true,
+  "mode": "local",
+  "ml": "ids/artifacts",
+  "benign_vehicles": [
+    "2",
+    "7",
+    "9",
+    "10",
+    "12",
+    "13",
+    "15",
+    "17",
+    "23",
+    "24"
+  ]
+}

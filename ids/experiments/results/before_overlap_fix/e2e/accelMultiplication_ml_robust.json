@@ -1,0 +1,60 @@
+{
+  "attack": "accelMultiplication",
+  "attacker": "9",
+  "attack_started": true,
+  "seconds_after_attack_start": {
+    "first_alert": 0.0,
+    "revoked": 11.2,
+    "ids_crl_updated": 18.5,
+    "rejected_after_revocation": 18.5
+  },
+  "attacker_certificate": "pc_b78eb71ac1ba",
+  "revocation_reason": "2 reports from independent detection layers ['ml', 'plausibility']",
+  "revocation_evidence": [
+    {
+      "reporter": "ids-1",
+      "layers": [
+        "ml"
+      ],
+      "kinds": [
+        "ml_anomaly"
+      ]
+    },
+    {
+      "reporter": "ids-1",
+      "layers": [
+        "ml",
+        "plausibility"
+      ],
+      "kinds": [
+        "accel_mismatch",
+        "ml_anomaly"
+      ]
+    }
+  ],
+  "attacker_alert_kinds": [
+    "accel_mismatch",
+    "ml_anomaly",
+    "revoked_certificate"
+  ],
+  "attacker_identities_alerted": [
+    "9"
+  ],
+  "benign_vehicles_alerted": [],
+  "benign_vehicles_revoked": [],
+  "ids_stats": {
+    "messages_processed": 144,
+    "alerts_generated": 3,
+    "evidence_counts": {
+      "accel_mismatch": 12,
+      "ml_anomaly": 24,
+      "revoked_certificate": 7
+    },
+    "avg_latency_ms": 2.179,
+    "p99_latency_ms": 10.548,
+    "messages_forged": 0
+  },
+  "success": true,
+  "mode": "local",
+  "ml": "ids/artifacts"
+}

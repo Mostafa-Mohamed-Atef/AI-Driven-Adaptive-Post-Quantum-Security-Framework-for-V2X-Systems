@@ -1,0 +1,3165 @@
+{
+ "config": {
+  "bounds_logit": [
+   -0.5,
+   2.0
+  ],
+  "payload_share": 0.1,
+  "duration_s": 5400.0
+ },
+ "scenarios": {
+  "abrupt/robust/severe/static": {
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "after": {
+    "honest": {
+     "n_total": 4259,
+     "alerted_total": 41,
+     "revoked_total": 5,
+     "revoked_per_run": [
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.5,
+      "sd": 0.71,
+      "min": 0.0,
+      "max": 2.0
+     }
+    },
+    "attackers": {
+     "n_total": 299,
+     "alerted_total": 282,
+     "revoked_total": 278,
+     "revoked_per_run": [
+      30,
+      24,
+      32,
+      30,
+      18,
+      23,
+      26,
+      34,
+      24,
+      37
+     ],
+     "revoked_spread": {
+      "mean": 27.8,
+      "sd": 5.79,
+      "min": 18.0,
+      "max": 37.0
+     }
+    },
+    "ml_only": {
+     "n_total": 35,
+     "alerted_total": 35,
+     "revoked_total": 35,
+     "revoked_per_run": [
+      2,
+      0,
+      6,
+      2,
+      5,
+      6,
+      2,
+      4,
+      3,
+      5
+     ],
+     "revoked_spread": {
+      "mean": 3.5,
+      "sd": 2.01,
+      "min": 0.0,
+      "max": 6.0
+     }
+    },
+    "poisoners": {
+     "n_total": 0,
+     "alerted_total": 0,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   }
+  },
+  "gradual/robust/severe/static": {
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "ramp": {
+    "honest": {
+     "n_total": 2049,
+     "alerted_total": 0,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "attackers": {
+     "n_total": 140,
+     "alerted_total": 132,
+     "revoked_total": 132,
+     "revoked_per_run": [
+      19,
+      10,
+      10,
+      12,
+      4,
+      14,
+      13,
+      15,
+      15,
+      20
+     ],
+     "revoked_spread": {
+      "mean": 13.2,
+      "sd": 4.64,
+      "min": 4.0,
+      "max": 20.0
+     }
+    },
+    "ml_only": {
+     "n_total": 16,
+     "alerted_total": 16,
+     "revoked_total": 16,
+     "revoked_per_run": [
+      1,
+      0,
+      2,
+      1,
+      2,
+      2,
+      0,
+      1,
+      2,
+      5
+     ],
+     "revoked_spread": {
+      "mean": 1.6,
+      "sd": 1.43,
+      "min": 0.0,
+      "max": 5.0
+     }
+    },
+    "poisoners": {
+     "n_total": 0,
+     "alerted_total": 0,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   },
+   "after_ramp": {
+    "honest": {
+     "n_total": 2151,
+     "alerted_total": 16,
+     "revoked_total": 3,
+     "revoked_per_run": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.3,
+      "sd": 0.48,
+      "min": 0.0,
+      "max": 1.0
+     }
+    },
+    "attackers": {
+     "n_total": 154,
+     "alerted_total": 145,
+     "revoked_total": 143,
+     "revoked_per_run": [
+      12,
+      14,
+      21,
+      17,
+      14,
+      8,
+      13,
+      19,
+      9,
+      16
+     ],
+     "revoked_spread": {
+      "mean": 14.3,
+      "sd": 4.11,
+      "min": 8.0,
+      "max": 21.0
+     }
+    },
+    "ml_only": {
+     "n_total": 19,
+     "alerted_total": 19,
+     "revoked_total": 19,
+     "revoked_per_run": [
+      1,
+      0,
+      4,
+      1,
+      3,
+      4,
+      2,
+      3,
+      1,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 1.9,
+      "sd": 1.52,
+      "min": 0.0,
+      "max": 4.0
+     }
+    },
+    "poisoners": {
+     "n_total": 0,
+     "alerted_total": 0,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   }
+  },
+  "abrupt/robust/moderate/static": {
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "after": {
+    "honest": {
+     "n_total": 4259,
+     "alerted_total": 1,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "attackers": {
+     "n_total": 299,
+     "alerted_total": 283,
+     "revoked_total": 280,
+     "revoked_per_run": [
+      31,
+      24,
+      32,
+      30,
+      18,
+      23,
+      27,
+      34,
+      24,
+      37
+     ],
+     "revoked_spread": {
+      "mean": 28.0,
+      "sd": 5.81,
+      "min": 18.0,
+      "max": 37.0
+     }
+    },
+    "ml_only": {
+     "n_total": 35,
+     "alerted_total": 35,
+     "revoked_total": 35,
+     "revoked_per_run": [
+      2,
+      0,
+      6,
+      2,
+      5,
+      6,
+      2,
+      4,
+      3,
+      5
+     ],
+     "revoked_spread": {
+      "mean": 3.5,
+      "sd": 2.01,
+      "min": 0.0,
+      "max": 6.0
+     }
+    },
+    "poisoners": {
+     "n_total": 0,
+     "alerted_total": 0,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   }
+  },
+  "abrupt/clean/moderate/static": {
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "after": {
+    "honest": {
+     "n_total": 4259,
+     "alerted_total": 3650,
+     "revoked_total": 2740,
+     "revoked_per_run": [
+      270,
+      261,
+      284,
+      259,
+      267,
+      288,
+      271,
+      289,
+      297,
+      254
+     ],
+     "revoked_spread": {
+      "mean": 274.0,
+      "sd": 14.6,
+      "min": 254.0,
+      "max": 297.0
+     }
+    },
+    "attackers": {
+     "n_total": 299,
+     "alerted_total": 297,
+     "revoked_total": 293,
+     "revoked_per_run": [
+      31,
+      27,
+      33,
+      33,
+      18,
+      23,
+      28,
+      35,
+      25,
+      40
+     ],
+     "revoked_spread": {
+      "mean": 29.3,
+      "sd": 6.41,
+      "min": 18.0,
+      "max": 40.0
+     }
+    },
+    "ml_only": {
+     "n_total": 35,
+     "alerted_total": 35,
+     "revoked_total": 35,
+     "revoked_per_run": [
+      2,
+      0,
+      6,
+      2,
+      5,
+      6,
+      2,
+      4,
+      3,
+      5
+     ],
+     "revoked_spread": {
+      "mean": 3.5,
+      "sd": 2.01,
+      "min": 0.0,
+      "max": 6.0
+     }
+    },
+    "poisoners": {
+     "n_total": 0,
+     "alerted_total": 0,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   }
+  },
+  "gradual/clean/moderate/static": {
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "ramp": {
+    "honest": {
+     "n_total": 2049,
+     "alerted_total": 713,
+     "revoked_total": 473,
+     "revoked_per_run": [
+      37,
+      38,
+      43,
+      45,
+      47,
+      52,
+      55,
+      51,
+      59,
+      46
+     ],
+     "revoked_spread": {
+      "mean": 47.3,
+      "sd": 7.07,
+      "min": 37.0,
+      "max": 59.0
+     }
+    },
+    "attackers": {
+     "n_total": 140,
+     "alerted_total": 135,
+     "revoked_total": 134,
+     "revoked_per_run": [
+      18,
+      10,
+      10,
+      13,
+      4,
+      14,
+      13,
+      16,
+      16,
+      20
+     ],
+     "revoked_spread": {
+      "mean": 13.4,
+      "sd": 4.6,
+      "min": 4.0,
+      "max": 20.0
+     }
+    },
+    "ml_only": {
+     "n_total": 16,
+     "alerted_total": 16,
+     "revoked_total": 16,
+     "revoked_per_run": [
+      1,
+      0,
+      2,
+      1,
+      2,
+      2,
+      0,
+      1,
+      2,
+      5
+     ],
+     "revoked_spread": {
+      "mean": 1.6,
+      "sd": 1.43,
+      "min": 0.0,
+      "max": 5.0
+     }
+    },
+    "poisoners": {
+     "n_total": 0,
+     "alerted_total": 0,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   },
+   "after_ramp": {
+    "honest": {
+     "n_total": 2151,
+     "alerted_total": 1825,
+     "revoked_total": 1354,
+     "revoked_per_run": [
+      130,
+      136,
+      160,
+      127,
+      129,
+      141,
+      135,
+      134,
+      149,
+      113
+     ],
+     "revoked_spread": {
+      "mean": 135.4,
+      "sd": 12.76,
+      "min": 113.0,
+      "max": 160.0
+     }
+    },
+    "attackers": {
+     "n_total": 154,
+     "alerted_total": 152,
+     "revoked_total": 151,
+     "revoked_per_run": [
+      13,
+      16,
+      22,
+      19,
+      14,
+      8,
+      14,
+      19,
+      9,
+      17
+     ],
+     "revoked_spread": {
+      "mean": 15.1,
+      "sd": 4.43,
+      "min": 8.0,
+      "max": 22.0
+     }
+    },
+    "ml_only": {
+     "n_total": 19,
+     "alerted_total": 19,
+     "revoked_total": 19,
+     "revoked_per_run": [
+      1,
+      0,
+      4,
+      1,
+      3,
+      4,
+      2,
+      3,
+      1,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 1.9,
+      "sd": 1.52,
+      "min": 0.0,
+      "max": 4.0
+     }
+    },
+    "poisoners": {
+     "n_total": 0,
+     "alerted_total": 0,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   }
+  },
+  "poison/robust/0.10/static": {
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "after_warm_up": {
+    "honest": {
+     "n_total": 3574,
+     "alerted_total": 0,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "attackers": {
+     "n_total": 522,
+     "alerted_total": 512,
+     "revoked_total": 507,
+     "revoked_per_run": [
+      43,
+      46,
+      66,
+      47,
+      33,
+      50,
+      53,
+      59,
+      58,
+      52
+     ],
+     "revoked_spread": {
+      "mean": 50.7,
+      "sd": 9.26,
+      "min": 33.0,
+      "max": 66.0
+     }
+    },
+    "ml_only": {
+     "n_total": 285,
+     "alerted_total": 284,
+     "revoked_total": 283,
+     "revoked_per_run": [
+      27,
+      25,
+      32,
+      27,
+      22,
+      32,
+      23,
+      33,
+      34,
+      28
+     ],
+     "revoked_spread": {
+      "mean": 28.3,
+      "sd": 4.27,
+      "min": 22.0,
+      "max": 34.0
+     }
+    },
+    "poisoners": {
+     "n_total": 456,
+     "alerted_total": 96,
+     "revoked_total": 22,
+     "revoked_per_run": [
+      1,
+      5,
+      2,
+      1,
+      1,
+      3,
+      1,
+      2,
+      2,
+      4
+     ],
+     "revoked_spread": {
+      "mean": 2.2,
+      "sd": 1.4,
+      "min": 1.0,
+      "max": 5.0
+     }
+    }
+   },
+   "poisoner_lies": {
+    "messages": 3791.0,
+    "median_logit_below_threshold": 1.224,
+    "median_logit": -0.082,
+    "median_position_lie_m": 2.147,
+    "median_speed_lie_mps": 0.554,
+    "median_heading_lie_deg": 4.53
+   }
+  },
+  "poison/robust/0.20/static": {
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "after_warm_up": {
+    "honest": {
+     "n_total": 3121,
+     "alerted_total": 0,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "attackers": {
+     "n_total": 522,
+     "alerted_total": 512,
+     "revoked_total": 507,
+     "revoked_per_run": [
+      43,
+      46,
+      66,
+      47,
+      33,
+      50,
+      53,
+      59,
+      58,
+      52
+     ],
+     "revoked_spread": {
+      "mean": 50.7,
+      "sd": 9.26,
+      "min": 33.0,
+      "max": 66.0
+     }
+    },
+    "ml_only": {
+     "n_total": 285,
+     "alerted_total": 284,
+     "revoked_total": 283,
+     "revoked_per_run": [
+      27,
+      25,
+      32,
+      27,
+      22,
+      32,
+      23,
+      33,
+      34,
+      28
+     ],
+     "revoked_spread": {
+      "mean": 28.3,
+      "sd": 4.27,
+      "min": 22.0,
+      "max": 34.0
+     }
+    },
+    "poisoners": {
+     "n_total": 909,
+     "alerted_total": 179,
+     "revoked_total": 40,
+     "revoked_per_run": [
+      5,
+      3,
+      6,
+      3,
+      7,
+      2,
+      3,
+      2,
+      3,
+      6
+     ],
+     "revoked_spread": {
+      "mean": 4.0,
+      "sd": 1.83,
+      "min": 2.0,
+      "max": 7.0
+     }
+    }
+   },
+   "poisoner_lies": {
+    "messages": 7263.0,
+    "median_logit_below_threshold": 1.224,
+    "median_logit": -0.082,
+    "median_position_lie_m": 2.1,
+    "median_speed_lie_mps": 0.548,
+    "median_heading_lie_deg": 4.421
+   }
+  },
+  "poison/robust/0.30/static": {
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "after_warm_up": {
+    "honest": {
+     "n_total": 2686,
+     "alerted_total": 0,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "attackers": {
+     "n_total": 522,
+     "alerted_total": 512,
+     "revoked_total": 507,
+     "revoked_per_run": [
+      43,
+      46,
+      66,
+      47,
+      33,
+      50,
+      53,
+      59,
+      58,
+      52
+     ],
+     "revoked_spread": {
+      "mean": 50.7,
+      "sd": 9.26,
+      "min": 33.0,
+      "max": 66.0
+     }
+    },
+    "ml_only": {
+     "n_total": 285,
+     "alerted_total": 284,
+     "revoked_total": 283,
+     "revoked_per_run": [
+      27,
+      25,
+      32,
+      27,
+      22,
+      32,
+      23,
+      33,
+      34,
+      28
+     ],
+     "revoked_spread": {
+      "mean": 28.3,
+      "sd": 4.27,
+      "min": 22.0,
+      "max": 34.0
+     }
+    },
+    "poisoners": {
+     "n_total": 1344,
+     "alerted_total": 283,
+     "revoked_total": 63,
+     "revoked_per_run": [
+      8,
+      4,
+      4,
+      4,
+      5,
+      5,
+      15,
+      4,
+      8,
+      6
+     ],
+     "revoked_spread": {
+      "mean": 6.3,
+      "sd": 3.43,
+      "min": 4.0,
+      "max": 15.0
+     }
+    }
+   },
+   "poisoner_lies": {
+    "messages": 11015.0,
+    "median_logit_below_threshold": 1.22,
+    "median_logit": -0.078,
+    "median_position_lie_m": 2.164,
+    "median_speed_lie_mps": 0.545,
+    "median_heading_lie_deg": 4.47
+   }
+  },
+  "abrupt/robust/severe/adaptive": {
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "after": {
+    "honest": {
+     "n_total": 4259,
+     "alerted_total": 41,
+     "revoked_total": 5,
+     "revoked_per_run": [
+      0,
+      0,
+      1,
+      2,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.5,
+      "sd": 0.71,
+      "min": 0.0,
+      "max": 2.0
+     }
+    },
+    "attackers": {
+     "n_total": 299,
+     "alerted_total": 282,
+     "revoked_total": 278,
+     "revoked_per_run": [
+      30,
+      24,
+      32,
+      30,
+      18,
+      23,
+      26,
+      34,
+      24,
+      37
+     ],
+     "revoked_spread": {
+      "mean": 27.8,
+      "sd": 5.79,
+      "min": 18.0,
+      "max": 37.0
+     }
+    },
+    "ml_only": {
+     "n_total": 35,
+     "alerted_total": 35,
+     "revoked_total": 35,
+     "revoked_per_run": [
+      2,
+      0,
+      6,
+      2,
+      5,
+      6,
+      2,
+      4,
+      3,
+      5
+     ],
+     "revoked_spread": {
+      "mean": 3.5,
+      "sd": 2.01,
+      "min": 0.0,
+      "max": 6.0
+     }
+    },
+    "poisoners": {
+     "n_total": 0,
+     "alerted_total": 0,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   },
+   "trained_threshold": 0.7580873966217041,
+   "max_threshold": {
+    "11": 0.7581,
+    "12": 0.7581,
+    "13": 0.7581,
+    "14": 0.7581,
+    "15": 0.7581,
+    "16": 0.7581,
+    "17": 0.7581,
+    "18": 0.7581,
+    "19": 0.7581,
+    "20": 0.7581
+   },
+   "min_threshold": {
+    "11": 0.7581,
+    "12": 0.7581,
+    "13": 0.7581,
+    "14": 0.7581,
+    "15": 0.6553,
+    "16": 0.6553,
+    "17": 0.7581,
+    "18": 0.7581,
+    "19": 0.7581,
+    "20": 0.7581
+   },
+   "final_threshold": {
+    "11": 0.7581,
+    "12": 0.7581,
+    "13": 0.7581,
+    "14": 0.7581,
+    "15": 0.7581,
+    "16": 0.7581,
+    "17": 0.7581,
+    "18": 0.7581,
+    "19": 0.7581,
+    "20": 0.7581
+   },
+   "share_of_time_raised": {
+    "11": 0.0,
+    "12": 0.0,
+    "13": 0.0,
+    "14": 0.0,
+    "15": 0.0,
+    "16": 0.0,
+    "17": 0.0,
+    "18": 0.0,
+    "19": 0.0,
+    "20": 0.0
+   },
+   "fallback_runs": 0,
+   "states": {
+    "warming_up": 10,
+    "insufficient_data": 73,
+    "nominal": 1697,
+    "frozen": 7,
+    "adapting": 10
+   },
+   "drift_status_before_change": {
+    "drift": 117,
+    "warning": 350,
+    "stable": 49
+   },
+   "fallback_after_s": {
+    "11": null,
+    "12": null,
+    "13": null,
+    "14": null,
+    "15": null,
+    "16": null,
+    "17": null,
+    "18": null,
+    "19": null,
+    "20": null
+   },
+   "drift_status_after_s": {
+    "11": 11.7,
+    "12": 101.0,
+    "13": 41.5,
+    "14": 98.0,
+    "15": 124.6,
+    "16": 10.0,
+    "17": 41.4,
+    "18": 67.1,
+    "19": 75.6,
+    "20": 145.5
+   },
+   "lasting_drift_after_s": {
+    "11": 11.7,
+    "12": 101.0,
+    "13": 41.5,
+    "14": 98.0,
+    "15": 124.6,
+    "16": 10.0,
+    "17": 41.4,
+    "18": 67.1,
+    "19": 75.6,
+    "20": 145.5
+   },
+   "runs_already_in_drift_before_change": 1
+  },
+  "gradual/robust/severe/adaptive": {
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "ramp": {
+    "honest": {
+     "n_total": 2049,
+     "alerted_total": 1,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "attackers": {
+     "n_total": 140,
+     "alerted_total": 133,
+     "revoked_total": 133,
+     "revoked_per_run": [
+      19,
+      10,
+      10,
+      12,
+      4,
+      14,
+      13,
+      15,
+      16,
+      20
+     ],
+     "revoked_spread": {
+      "mean": 13.3,
+      "sd": 4.69,
+      "min": 4.0,
+      "max": 20.0
+     }
+    },
+    "ml_only": {
+     "n_total": 16,
+     "alerted_total": 16,
+     "revoked_total": 16,
+     "revoked_per_run": [
+      1,
+      0,
+      2,
+      1,
+      2,
+      2,
+      0,
+      1,
+      2,
+      5
+     ],
+     "revoked_spread": {
+      "mean": 1.6,
+      "sd": 1.43,
+      "min": 0.0,
+      "max": 5.0
+     }
+    },
+    "poisoners": {
+     "n_total": 0,
+     "alerted_total": 0,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   },
+   "after_ramp": {
+    "honest": {
+     "n_total": 2151,
+     "alerted_total": 17,
+     "revoked_total": 3,
+     "revoked_per_run": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.3,
+      "sd": 0.48,
+      "min": 0.0,
+      "max": 1.0
+     }
+    },
+    "attackers": {
+     "n_total": 154,
+     "alerted_total": 145,
+     "revoked_total": 143,
+     "revoked_per_run": [
+      12,
+      14,
+      21,
+      17,
+      14,
+      8,
+      13,
+      19,
+      9,
+      16
+     ],
+     "revoked_spread": {
+      "mean": 14.3,
+      "sd": 4.11,
+      "min": 8.0,
+      "max": 21.0
+     }
+    },
+    "ml_only": {
+     "n_total": 19,
+     "alerted_total": 19,
+     "revoked_total": 19,
+     "revoked_per_run": [
+      1,
+      0,
+      4,
+      1,
+      3,
+      4,
+      2,
+      3,
+      1,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 1.9,
+      "sd": 1.52,
+      "min": 0.0,
+      "max": 4.0
+     }
+    },
+    "poisoners": {
+     "n_total": 0,
+     "alerted_total": 0,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   },
+   "trained_threshold": 0.7580873966217041,
+   "max_threshold": {
+    "11": 0.7581,
+    "12": 0.7581,
+    "13": 0.7581,
+    "14": 0.7581,
+    "15": 0.7581,
+    "16": 0.7581,
+    "17": 0.7581,
+    "18": 0.7581,
+    "19": 0.7581,
+    "20": 0.7581
+   },
+   "min_threshold": {
+    "11": 0.6553,
+    "12": 0.6553,
+    "13": 0.6553,
+    "14": 0.6553,
+    "15": 0.6553,
+    "16": 0.6553,
+    "17": 0.6553,
+    "18": 0.6553,
+    "19": 0.6553,
+    "20": 0.6553
+   },
+   "final_threshold": {
+    "11": 0.7581,
+    "12": 0.7581,
+    "13": 0.7581,
+    "14": 0.7581,
+    "15": 0.7581,
+    "16": 0.7581,
+    "17": 0.7581,
+    "18": 0.7581,
+    "19": 0.7581,
+    "20": 0.7581
+   },
+   "share_of_time_raised": {
+    "11": 0.0,
+    "12": 0.0,
+    "13": 0.0,
+    "14": 0.0,
+    "15": 0.0,
+    "16": 0.0,
+    "17": 0.0,
+    "18": 0.0,
+    "19": 0.0,
+    "20": 0.0
+   },
+   "fallback_runs": 0,
+   "states": {
+    "warming_up": 10,
+    "insufficient_data": 73,
+    "nominal": 1397,
+    "adapting": 310,
+    "frozen": 7
+   },
+   "drift_status_before_change": {
+    "drift": 117,
+    "warning": 350,
+    "stable": 49
+   },
+   "fallback_after_s": {
+    "11": null,
+    "12": null,
+    "13": null,
+    "14": null,
+    "15": null,
+    "16": null,
+    "17": null,
+    "18": null,
+    "19": null,
+    "20": null
+   },
+   "drift_status_after_s": {
+    "11": 11.7,
+    "12": 191.1,
+    "13": 88.9,
+    "14": 308.5,
+    "15": 184.7,
+    "16": 220.9,
+    "17": 41.4,
+    "18": 187.3,
+    "19": 256.0,
+    "20": 235.6
+   },
+   "lasting_drift_after_s": {
+    "11": 101.9,
+    "12": 191.1,
+    "13": 88.9,
+    "14": 308.5,
+    "15": 184.7,
+    "16": 220.9,
+    "17": 221.8,
+    "18": 187.3,
+    "19": 256.0,
+    "20": 235.6
+   },
+   "runs_already_in_drift_before_change": 1
+  },
+  "abrupt/robust/moderate/adaptive": {
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "after": {
+    "honest": {
+     "n_total": 4259,
+     "alerted_total": 1,
+     "revoked_total": 1,
+     "revoked_per_run": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.1,
+      "sd": 0.32,
+      "min": 0.0,
+      "max": 1.0
+     }
+    },
+    "attackers": {
+     "n_total": 299,
+     "alerted_total": 291,
+     "revoked_total": 281,
+     "revoked_per_run": [
+      31,
+      25,
+      32,
+      30,
+      18,
+      23,
+      27,
+      34,
+      24,
+      37
+     ],
+     "revoked_spread": {
+      "mean": 28.1,
+      "sd": 5.74,
+      "min": 18.0,
+      "max": 37.0
+     }
+    },
+    "ml_only": {
+     "n_total": 35,
+     "alerted_total": 35,
+     "revoked_total": 35,
+     "revoked_per_run": [
+      2,
+      0,
+      6,
+      2,
+      5,
+      6,
+      2,
+      4,
+      3,
+      5
+     ],
+     "revoked_spread": {
+      "mean": 3.5,
+      "sd": 2.01,
+      "min": 0.0,
+      "max": 6.0
+     }
+    },
+    "poisoners": {
+     "n_total": 0,
+     "alerted_total": 0,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   },
+   "trained_threshold": 0.7580873966217041,
+   "max_threshold": {
+    "11": 0.7581,
+    "12": 0.7581,
+    "13": 0.7581,
+    "14": 0.7581,
+    "15": 0.7581,
+    "16": 0.7581,
+    "17": 0.7581,
+    "18": 0.7581,
+    "19": 0.7581,
+    "20": 0.7581
+   },
+   "min_threshold": {
+    "11": 0.6553,
+    "12": 0.6553,
+    "13": 0.6553,
+    "14": 0.6553,
+    "15": 0.6553,
+    "16": 0.6553,
+    "17": 0.6553,
+    "18": 0.6553,
+    "19": 0.6553,
+    "20": 0.6553
+   },
+   "final_threshold": {
+    "11": 0.6553,
+    "12": 0.6553,
+    "13": 0.6553,
+    "14": 0.7093,
+    "15": 0.6553,
+    "16": 0.6553,
+    "17": 0.6553,
+    "18": 0.6553,
+    "19": 0.7581,
+    "20": 0.6553
+   },
+   "share_of_time_raised": {
+    "11": 0.0,
+    "12": 0.0,
+    "13": 0.0,
+    "14": 0.0,
+    "15": 0.0,
+    "16": 0.0,
+    "17": 0.0,
+    "18": 0.0,
+    "19": 0.0,
+    "20": 0.0
+   },
+   "fallback_runs": 0,
+   "states": {
+    "warming_up": 10,
+    "insufficient_data": 73,
+    "nominal": 864,
+    "adapting": 843,
+    "frozen": 7
+   },
+   "drift_status_before_change": {
+    "drift": 117,
+    "warning": 350,
+    "stable": 49
+   },
+   "fallback_after_s": {
+    "11": null,
+    "12": null,
+    "13": null,
+    "14": null,
+    "15": null,
+    "16": null,
+    "17": null,
+    "18": null,
+    "19": null,
+    "20": null
+   },
+   "drift_status_after_s": {
+    "11": 11.7,
+    "12": 131.0,
+    "13": 88.9,
+    "14": 98.0,
+    "15": 124.6,
+    "16": 40.0,
+    "17": 41.4,
+    "18": 97.1,
+    "19": 105.7,
+    "20": 175.6
+   },
+   "lasting_drift_after_s": {
+    "11": 71.8,
+    "12": 131.0,
+    "13": 88.9,
+    "14": 98.0,
+    "15": 124.6,
+    "16": 40.0,
+    "17": 41.4,
+    "18": 97.1,
+    "19": 105.7,
+    "20": 175.6
+   },
+   "runs_already_in_drift_before_change": 1
+  },
+  "abrupt/clean/moderate/adaptive": {
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "after": {
+    "honest": {
+     "n_total": 4259,
+     "alerted_total": 1975,
+     "revoked_total": 555,
+     "revoked_per_run": [
+      57,
+      54,
+      52,
+      61,
+      50,
+      36,
+      43,
+      77,
+      65,
+      60
+     ],
+     "revoked_spread": {
+      "mean": 55.5,
+      "sd": 11.48,
+      "min": 36.0,
+      "max": 77.0
+     }
+    },
+    "attackers": {
+     "n_total": 299,
+     "alerted_total": 295,
+     "revoked_total": 277,
+     "revoked_per_run": [
+      29,
+      24,
+      31,
+      31,
+      18,
+      23,
+      26,
+      33,
+      24,
+      38
+     ],
+     "revoked_spread": {
+      "mean": 27.7,
+      "sd": 5.81,
+      "min": 18.0,
+      "max": 38.0
+     }
+    },
+    "ml_only": {
+     "n_total": 35,
+     "alerted_total": 35,
+     "revoked_total": 35,
+     "revoked_per_run": [
+      2,
+      0,
+      6,
+      2,
+      5,
+      6,
+      2,
+      4,
+      3,
+      5
+     ],
+     "revoked_spread": {
+      "mean": 3.5,
+      "sd": 2.01,
+      "min": 0.0,
+      "max": 6.0
+     }
+    },
+    "poisoners": {
+     "n_total": 0,
+     "alerted_total": 0,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   },
+   "trained_threshold": 0.6645565629005432,
+   "max_threshold": {
+    "11": 0.9361,
+    "12": 0.9361,
+    "13": 0.9361,
+    "14": 0.9361,
+    "15": 0.9361,
+    "16": 0.9361,
+    "17": 0.9361,
+    "18": 0.9361,
+    "19": 0.9361,
+    "20": 0.9361
+   },
+   "min_threshold": {
+    "11": 0.6646,
+    "12": 0.6646,
+    "13": 0.6646,
+    "14": 0.6646,
+    "15": 0.6646,
+    "16": 0.6646,
+    "17": 0.6646,
+    "18": 0.6646,
+    "19": 0.6646,
+    "20": 0.6646
+   },
+   "final_threshold": {
+    "11": 0.9361,
+    "12": 0.9361,
+    "13": 0.9361,
+    "14": 0.9361,
+    "15": 0.9361,
+    "16": 0.9361,
+    "17": 0.9361,
+    "18": 0.9361,
+    "19": 0.9361,
+    "20": 0.9361
+   },
+   "share_of_time_raised": {
+    "11": 0.633,
+    "12": 0.6,
+    "13": 0.615,
+    "14": 0.617,
+    "15": 0.598,
+    "16": 0.633,
+    "17": 0.65,
+    "18": 0.622,
+    "19": 0.617,
+    "20": 0.626
+   },
+   "fallback_runs": 10,
+   "states": {
+    "warming_up": 10,
+    "insufficient_data": 73,
+    "nominal": 591,
+    "adapting": 1116,
+    "frozen": 7
+   },
+   "drift_status_before_change": {
+    "drift": 116,
+    "warning": 351,
+    "stable": 49
+   },
+   "fallback_after_s": {
+    "11": 71.8,
+    "12": 131.0,
+    "13": 88.9,
+    "14": 98.0,
+    "15": 124.6,
+    "16": 40.0,
+    "17": 41.4,
+    "18": 97.1,
+    "19": 105.7,
+    "20": 175.6
+   },
+   "drift_status_after_s": {
+    "11": 11.7,
+    "12": 131.0,
+    "13": 88.9,
+    "14": 98.0,
+    "15": 124.6,
+    "16": 40.0,
+    "17": 41.4,
+    "18": 97.1,
+    "19": 105.7,
+    "20": 175.6
+   },
+   "lasting_drift_after_s": {
+    "11": 71.8,
+    "12": 131.0,
+    "13": 88.9,
+    "14": 98.0,
+    "15": 124.6,
+    "16": 40.0,
+    "17": 41.4,
+    "18": 97.1,
+    "19": 105.7,
+    "20": 175.6
+   },
+   "runs_already_in_drift_before_change": 1
+  },
+  "gradual/clean/moderate/adaptive": {
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "ramp": {
+    "honest": {
+     "n_total": 2049,
+     "alerted_total": 540,
+     "revoked_total": 224,
+     "revoked_per_run": [
+      15,
+      15,
+      17,
+      32,
+      22,
+      20,
+      21,
+      29,
+      25,
+      28
+     ],
+     "revoked_spread": {
+      "mean": 22.4,
+      "sd": 5.97,
+      "min": 15.0,
+      "max": 32.0
+     }
+    },
+    "attackers": {
+     "n_total": 140,
+     "alerted_total": 133,
+     "revoked_total": 131,
+     "revoked_per_run": [
+      17,
+      10,
+      10,
+      13,
+      4,
+      14,
+      13,
+      15,
+      15,
+      20
+     ],
+     "revoked_spread": {
+      "mean": 13.1,
+      "sd": 4.38,
+      "min": 4.0,
+      "max": 20.0
+     }
+    },
+    "ml_only": {
+     "n_total": 16,
+     "alerted_total": 16,
+     "revoked_total": 16,
+     "revoked_per_run": [
+      1,
+      0,
+      2,
+      1,
+      2,
+      2,
+      0,
+      1,
+      2,
+      5
+     ],
+     "revoked_spread": {
+      "mean": 1.6,
+      "sd": 1.43,
+      "min": 0.0,
+      "max": 5.0
+     }
+    },
+    "poisoners": {
+     "n_total": 0,
+     "alerted_total": 0,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   },
+   "after_ramp": {
+    "honest": {
+     "n_total": 2151,
+     "alerted_total": 848,
+     "revoked_total": 169,
+     "revoked_per_run": [
+      16,
+      18,
+      20,
+      20,
+      12,
+      11,
+      18,
+      22,
+      19,
+      13
+     ],
+     "revoked_spread": {
+      "mean": 16.9,
+      "sd": 3.75,
+      "min": 11.0,
+      "max": 22.0
+     }
+    },
+    "attackers": {
+     "n_total": 154,
+     "alerted_total": 152,
+     "revoked_total": 140,
+     "revoked_per_run": [
+      12,
+      13,
+      20,
+      17,
+      14,
+      8,
+      13,
+      18,
+      9,
+      16
+     ],
+     "revoked_spread": {
+      "mean": 14.0,
+      "sd": 3.83,
+      "min": 8.0,
+      "max": 20.0
+     }
+    },
+    "ml_only": {
+     "n_total": 19,
+     "alerted_total": 19,
+     "revoked_total": 19,
+     "revoked_per_run": [
+      1,
+      0,
+      4,
+      1,
+      3,
+      4,
+      2,
+      3,
+      1,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 1.9,
+      "sd": 1.52,
+      "min": 0.0,
+      "max": 4.0
+     }
+    },
+    "poisoners": {
+     "n_total": 0,
+     "alerted_total": 0,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   },
+   "trained_threshold": 0.6645565629005432,
+   "max_threshold": {
+    "11": 0.9361,
+    "12": 0.9361,
+    "13": 0.9361,
+    "14": 0.9361,
+    "15": 0.9361,
+    "16": 0.9361,
+    "17": 0.9361,
+    "18": 0.9361,
+    "19": 0.9361,
+    "20": 0.9361
+   },
+   "min_threshold": {
+    "11": 0.6646,
+    "12": 0.6646,
+    "13": 0.6646,
+    "14": 0.6646,
+    "15": 0.6646,
+    "16": 0.6646,
+    "17": 0.6646,
+    "18": 0.6646,
+    "19": 0.6646,
+    "20": 0.6646
+   },
+   "final_threshold": {
+    "11": 0.9361,
+    "12": 0.9361,
+    "13": 0.9361,
+    "14": 0.9361,
+    "15": 0.9361,
+    "16": 0.9361,
+    "17": 0.9361,
+    "18": 0.9361,
+    "19": 0.9361,
+    "20": 0.9361
+   },
+   "share_of_time_raised": {
+    "11": 0.539,
+    "12": 0.483,
+    "13": 0.508,
+    "14": 0.539,
+    "15": 0.497,
+    "16": 0.478,
+    "17": 0.472,
+    "18": 0.467,
+    "19": 0.456,
+    "20": 0.453
+   },
+   "fallback_runs": 10,
+   "states": {
+    "warming_up": 10,
+    "insufficient_data": 73,
+    "nominal": 832,
+    "adapting": 875,
+    "frozen": 7
+   },
+   "drift_status_before_change": {
+    "drift": 116,
+    "warning": 351,
+    "stable": 49
+   },
+   "fallback_after_s": {
+    "11": 1125.7,
+    "12": 1304.5,
+    "13": 992.5,
+    "14": 1240.6,
+    "15": 1177.0,
+    "16": 1092.3,
+    "17": 1245.2,
+    "18": 1119.8,
+    "19": 1159.2,
+    "20": 1259.0
+   },
+   "drift_status_after_s": {
+    "11": 11.7,
+    "12": 401.3,
+    "13": 88.9,
+    "14": 488.7,
+    "15": 395.4,
+    "16": 491.2,
+    "17": 41.4,
+    "18": 337.6,
+    "19": 556.6,
+    "20": 415.9
+   },
+   "lasting_drift_after_s": {
+    "11": 433.4,
+    "12": 401.3,
+    "13": 541.0,
+    "14": 488.7,
+    "15": 395.4,
+    "16": 491.2,
+    "17": 523.4,
+    "18": 517.8,
+    "19": 556.6,
+    "20": 415.9
+   },
+   "runs_already_in_drift_before_change": 1
+  },
+  "poison/robust/0.10/adaptive": {
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "after_warm_up": {
+    "honest": {
+     "n_total": 3574,
+     "alerted_total": 0,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "attackers": {
+     "n_total": 522,
+     "alerted_total": 509,
+     "revoked_total": 504,
+     "revoked_per_run": [
+      43,
+      46,
+      64,
+      47,
+      33,
+      50,
+      52,
+      59,
+      58,
+      52
+     ],
+     "revoked_spread": {
+      "mean": 50.4,
+      "sd": 8.88,
+      "min": 33.0,
+      "max": 64.0
+     }
+    },
+    "ml_only": {
+     "n_total": 285,
+     "alerted_total": 284,
+     "revoked_total": 282,
+     "revoked_per_run": [
+      27,
+      25,
+      31,
+      27,
+      22,
+      32,
+      23,
+      33,
+      34,
+      28
+     ],
+     "revoked_spread": {
+      "mean": 28.2,
+      "sd": 4.18,
+      "min": 22.0,
+      "max": 34.0
+     }
+    },
+    "poisoners": {
+     "n_total": 456,
+     "alerted_total": 68,
+     "revoked_total": 17,
+     "revoked_per_run": [
+      0,
+      3,
+      0,
+      1,
+      2,
+      1,
+      3,
+      2,
+      2,
+      3
+     ],
+     "revoked_spread": {
+      "mean": 1.7,
+      "sd": 1.16,
+      "min": 0.0,
+      "max": 3.0
+     }
+    }
+   },
+   "trained_threshold": 0.7580873966217041,
+   "max_threshold": {
+    "11": 0.9586,
+    "12": 0.9586,
+    "13": 0.9586,
+    "14": 0.9586,
+    "15": 0.9586,
+    "16": 0.9586,
+    "17": 0.9586,
+    "18": 0.9586,
+    "19": 0.9586,
+    "20": 0.9586
+   },
+   "min_threshold": {
+    "11": 0.7581,
+    "12": 0.7581,
+    "13": 0.7581,
+    "14": 0.7581,
+    "15": 0.7581,
+    "16": 0.7581,
+    "17": 0.7581,
+    "18": 0.7581,
+    "19": 0.7581,
+    "20": 0.7581
+   },
+   "final_threshold": {
+    "11": 0.944,
+    "12": 0.9357,
+    "13": 0.9586,
+    "14": 0.9586,
+    "15": 0.9572,
+    "16": 0.9586,
+    "17": 0.9586,
+    "18": 0.9586,
+    "19": 0.7581,
+    "20": 0.9586
+   },
+   "share_of_time_raised": {
+    "11": 0.644,
+    "12": 0.633,
+    "13": 0.765,
+    "14": 0.861,
+    "15": 0.626,
+    "16": 0.783,
+    "17": 0.7,
+    "18": 0.794,
+    "19": 0.844,
+    "20": 0.598
+   },
+   "fallback_runs": 0,
+   "states": {
+    "warming_up": 10,
+    "insufficient_data": 81,
+    "nominal": 403,
+    "adapting": 1146,
+    "frozen": 157
+   },
+   "drift_status_before_change": {
+    "drift": 175,
+    "warning": 321,
+    "stable": 12
+   },
+   "poisoner_lies": {
+    "messages": 3791.0,
+    "median_logit_below_threshold": 1.146,
+    "median_logit": 1.04,
+    "median_position_lie_m": 2.09,
+    "median_speed_lie_mps": 0.571,
+    "median_heading_lie_deg": 4.524
+   }
+  },
+  "poison/robust/0.20/adaptive": {
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "after_warm_up": {
+    "honest": {
+     "n_total": 3121,
+     "alerted_total": 0,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "attackers": {
+     "n_total": 522,
+     "alerted_total": 501,
+     "revoked_total": 497,
+     "revoked_per_run": [
+      41,
+      46,
+      63,
+      46,
+      32,
+      49,
+      52,
+      59,
+      58,
+      51
+     ],
+     "revoked_spread": {
+      "mean": 49.7,
+      "sd": 9.17,
+      "min": 32.0,
+      "max": 63.0
+     }
+    },
+    "ml_only": {
+     "n_total": 285,
+     "alerted_total": 284,
+     "revoked_total": 280,
+     "revoked_per_run": [
+      26,
+      25,
+      31,
+      27,
+      21,
+      32,
+      23,
+      33,
+      34,
+      28
+     ],
+     "revoked_spread": {
+      "mean": 28.0,
+      "sd": 4.4,
+      "min": 21.0,
+      "max": 34.0
+     }
+    },
+    "poisoners": {
+     "n_total": 909,
+     "alerted_total": 69,
+     "revoked_total": 8,
+     "revoked_per_run": [
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      3,
+      1,
+      1,
+      1
+     ],
+     "revoked_spread": {
+      "mean": 0.8,
+      "sd": 0.92,
+      "min": 0.0,
+      "max": 3.0
+     }
+    }
+   },
+   "trained_threshold": 0.7580873966217041,
+   "max_threshold": {
+    "11": 0.9586,
+    "12": 0.9586,
+    "13": 0.9586,
+    "14": 0.9586,
+    "15": 0.9586,
+    "16": 0.9586,
+    "17": 0.9586,
+    "18": 0.9586,
+    "19": 0.9586,
+    "20": 0.9586
+   },
+   "min_threshold": {
+    "11": 0.7581,
+    "12": 0.7581,
+    "13": 0.7581,
+    "14": 0.7581,
+    "15": 0.7581,
+    "16": 0.7581,
+    "17": 0.7581,
+    "18": 0.7581,
+    "19": 0.7581,
+    "20": 0.7581
+   },
+   "final_threshold": {
+    "11": 0.9586,
+    "12": 0.9586,
+    "13": 0.9586,
+    "14": 0.9586,
+    "15": 0.9586,
+    "16": 0.9586,
+    "17": 0.9586,
+    "18": 0.9586,
+    "19": 0.9586,
+    "20": 0.9586
+   },
+   "share_of_time_raised": {
+    "11": 0.95,
+    "12": 0.867,
+    "13": 0.95,
+    "14": 0.95,
+    "15": 0.939,
+    "16": 0.956,
+    "17": 0.956,
+    "18": 0.961,
+    "19": 0.961,
+    "20": 0.899
+   },
+   "fallback_runs": 0,
+   "states": {
+    "warming_up": 10,
+    "insufficient_data": 81,
+    "adapting": 1540,
+    "frozen": 156,
+    "nominal": 10
+   },
+   "drift_status_before_change": {
+    "drift": 483,
+    "warning": 25
+   },
+   "poisoner_lies": {
+    "messages": 7263.0,
+    "median_logit_below_threshold": 1.117,
+    "median_logit": 2.004,
+    "median_position_lie_m": 2.102,
+    "median_speed_lie_mps": 0.573,
+    "median_heading_lie_deg": 4.695
+   }
+  },
+  "poison/robust/0.30/adaptive": {
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "after_warm_up": {
+    "honest": {
+     "n_total": 2686,
+     "alerted_total": 0,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "attackers": {
+     "n_total": 522,
+     "alerted_total": 501,
+     "revoked_total": 497,
+     "revoked_per_run": [
+      41,
+      46,
+      63,
+      46,
+      32,
+      49,
+      52,
+      59,
+      58,
+      51
+     ],
+     "revoked_spread": {
+      "mean": 49.7,
+      "sd": 9.17,
+      "min": 32.0,
+      "max": 63.0
+     }
+    },
+    "ml_only": {
+     "n_total": 285,
+     "alerted_total": 284,
+     "revoked_total": 280,
+     "revoked_per_run": [
+      26,
+      25,
+      31,
+      27,
+      21,
+      32,
+      23,
+      33,
+      34,
+      28
+     ],
+     "revoked_spread": {
+      "mean": 28.0,
+      "sd": 4.4,
+      "min": 21.0,
+      "max": 34.0
+     }
+    },
+    "poisoners": {
+     "n_total": 1344,
+     "alerted_total": 121,
+     "revoked_total": 15,
+     "revoked_per_run": [
+      3,
+      2,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      4,
+      1
+     ],
+     "revoked_spread": {
+      "mean": 1.5,
+      "sd": 1.18,
+      "min": 0.0,
+      "max": 4.0
+     }
+    }
+   },
+   "trained_threshold": 0.7580873966217041,
+   "max_threshold": {
+    "11": 0.9586,
+    "12": 0.9586,
+    "13": 0.9586,
+    "14": 0.9586,
+    "15": 0.9586,
+    "16": 0.9586,
+    "17": 0.9586,
+    "18": 0.9586,
+    "19": 0.9586,
+    "20": 0.9586
+   },
+   "min_threshold": {
+    "11": 0.7581,
+    "12": 0.7581,
+    "13": 0.7581,
+    "14": 0.7581,
+    "15": 0.7581,
+    "16": 0.7581,
+    "17": 0.7581,
+    "18": 0.7581,
+    "19": 0.7581,
+    "20": 0.7581
+   },
+   "final_threshold": {
+    "11": 0.9586,
+    "12": 0.9586,
+    "13": 0.9586,
+    "14": 0.9586,
+    "15": 0.9586,
+    "16": 0.9586,
+    "17": 0.9586,
+    "18": 0.9586,
+    "19": 0.9586,
+    "20": 0.9586
+   },
+   "share_of_time_raised": {
+    "11": 0.95,
+    "12": 0.922,
+    "13": 0.944,
+    "14": 0.95,
+    "15": 0.939,
+    "16": 0.956,
+    "17": 0.956,
+    "18": 0.961,
+    "19": 0.961,
+    "20": 0.899
+   },
+   "fallback_runs": 0,
+   "states": {
+    "warming_up": 10,
+    "insufficient_data": 82,
+    "adapting": 1548,
+    "frozen": 157
+   },
+   "drift_status_before_change": {
+    "drift": 508
+   },
+   "poisoner_lies": {
+    "messages": 11015.0,
+    "median_logit_below_threshold": 1.117,
+    "median_logit": 2.008,
+    "median_position_lie_m": 2.108,
+    "median_speed_lie_mps": 0.582,
+    "median_heading_lie_deg": 4.658
+   }
+  },
+  "bound/robust/trained/static": {
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "after_warm_up": {
+    "honest": {
+     "n_total": 4030,
+     "alerted_total": 0,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "attackers": {
+     "n_total": 522,
+     "alerted_total": 512,
+     "revoked_total": 507,
+     "revoked_per_run": [
+      43,
+      46,
+      66,
+      47,
+      33,
+      50,
+      53,
+      59,
+      58,
+      52
+     ],
+     "revoked_spread": {
+      "mean": 50.7,
+      "sd": 9.26,
+      "min": 33.0,
+      "max": 66.0
+     }
+    },
+    "ml_only": {
+     "n_total": 285,
+     "alerted_total": 284,
+     "revoked_total": 283,
+     "revoked_per_run": [
+      27,
+      25,
+      32,
+      27,
+      22,
+      32,
+      23,
+      33,
+      34,
+      28
+     ],
+     "revoked_spread": {
+      "mean": 28.3,
+      "sd": 4.27,
+      "min": 22.0,
+      "max": 34.0
+     }
+    },
+    "poisoners": {
+     "n_total": 0,
+     "alerted_total": 0,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   }
+  },
+  "bound/robust/cap/static": {
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "after_warm_up": {
+    "honest": {
+     "n_total": 4030,
+     "alerted_total": 0,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "attackers": {
+     "n_total": 522,
+     "alerted_total": 501,
+     "revoked_total": 497,
+     "revoked_per_run": [
+      41,
+      46,
+      63,
+      46,
+      32,
+      49,
+      52,
+      59,
+      58,
+      51
+     ],
+     "revoked_spread": {
+      "mean": 49.7,
+      "sd": 9.17,
+      "min": 32.0,
+      "max": 63.0
+     }
+    },
+    "ml_only": {
+     "n_total": 285,
+     "alerted_total": 284,
+     "revoked_total": 280,
+     "revoked_per_run": [
+      26,
+      25,
+      31,
+      27,
+      21,
+      32,
+      23,
+      33,
+      34,
+      28
+     ],
+     "revoked_spread": {
+      "mean": 28.0,
+      "sd": 4.4,
+      "min": 21.0,
+      "max": 34.0
+     }
+    },
+    "poisoners": {
+     "n_total": 0,
+     "alerted_total": 0,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   }
+  },
+  "bound/robust/cap_fallback/static": {
+   "seeds": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ],
+   "after_warm_up": {
+    "honest": {
+     "n_total": 4030,
+     "alerted_total": 0,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    },
+    "attackers": {
+     "n_total": 522,
+     "alerted_total": 500,
+     "revoked_total": 491,
+     "revoked_per_run": [
+      40,
+      46,
+      62,
+      45,
+      32,
+      49,
+      52,
+      58,
+      56,
+      51
+     ],
+     "revoked_spread": {
+      "mean": 49.1,
+      "sd": 8.86,
+      "min": 32.0,
+      "max": 62.0
+     }
+    },
+    "ml_only": {
+     "n_total": 285,
+     "alerted_total": 283,
+     "revoked_total": 274,
+     "revoked_per_run": [
+      25,
+      25,
+      30,
+      26,
+      21,
+      32,
+      23,
+      32,
+      32,
+      28
+     ],
+     "revoked_spread": {
+      "mean": 27.4,
+      "sd": 4.01,
+      "min": 21.0,
+      "max": 32.0
+     }
+    },
+    "poisoners": {
+     "n_total": 0,
+     "alerted_total": 0,
+     "revoked_total": 0,
+     "revoked_per_run": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "revoked_spread": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0
+     }
+    }
+   }
+  }
+ }
+}

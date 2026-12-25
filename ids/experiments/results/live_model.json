@@ -1,0 +1,199 @@
+{
+ "threshold": 0.7580873966217041,
+ "threshold_per_density": {
+  "8 cars": 0.4173525869846344,
+  "30 cars": 0.6129258275032043,
+  "100 cars": 0.7580873966217041,
+  "200 cars": 0.7174952626228333,
+  "325 cars": 0.7538700103759766
+ },
+ "trees": 65,
+ "train_messages": 934757,
+ "train_cars": 7784,
+ "test": {
+  "honest": {
+   "cars": 1853,
+   "flagged": 11,
+   "share": 0.0059
+  },
+  "attackers": {
+   "cars": 824,
+   "flagged": 800,
+   "share": 0.9709
+  },
+  "by_density": {
+   "8 cars": {
+    "honest": {
+     "cars": 170,
+     "flagged": 1,
+     "share": 0.0059
+    },
+    "attackers": {
+     "cars": 101,
+     "flagged": 100,
+     "share": 0.9901
+    }
+   },
+   "30 cars": {
+    "honest": {
+     "cars": 161,
+     "flagged": 1,
+     "share": 0.0062
+    },
+    "attackers": {
+     "cars": 90,
+     "flagged": 89,
+     "share": 0.9889
+    }
+   },
+   "100 cars": {
+    "honest": {
+     "cars": 251,
+     "flagged": 3,
+     "share": 0.012
+    },
+    "attackers": {
+     "cars": 127,
+     "flagged": 124,
+     "share": 0.9764
+    }
+   },
+   "200 cars": {
+    "honest": {
+     "cars": 488,
+     "flagged": 2,
+     "share": 0.0041
+    },
+    "attackers": {
+     "cars": 178,
+     "flagged": 174,
+     "share": 0.9775
+    }
+   },
+   "325 cars": {
+    "honest": {
+     "cars": 783,
+     "flagged": 4,
+     "share": 0.0051
+    },
+    "attackers": {
+     "cars": 328,
+     "flagged": 313,
+     "share": 0.9543
+    }
+   }
+  },
+  "by_rate_hz": {
+   "1": {
+    "honest": {
+     "cars": 455,
+     "flagged": 4,
+     "share": 0.0088
+    },
+    "attackers": {
+     "cars": 219,
+     "flagged": 208,
+     "share": 0.9498
+    }
+   },
+   "2": {
+    "honest": {
+     "cars": 493,
+     "flagged": 1,
+     "share": 0.002
+    },
+    "attackers": {
+     "cars": 204,
+     "flagged": 200,
+     "share": 0.9804
+    }
+   },
+   "5": {
+    "honest": {
+     "cars": 422,
+     "flagged": 4,
+     "share": 0.0095
+    },
+    "attackers": {
+     "cars": 206,
+     "flagged": 201,
+     "share": 0.9757
+    }
+   },
+   "10": {
+    "honest": {
+     "cars": 483,
+     "flagged": 2,
+     "share": 0.0041
+    },
+    "attackers": {
+     "cars": 195,
+     "flagged": 191,
+     "share": 0.9795
+    }
+   }
+  },
+  "by_attack": {
+   "accelMultiplication": {
+    "cars": 60,
+    "flagged": 60,
+    "share": 1.0
+   },
+   "constPosOffset": {
+    "cars": 70,
+    "flagged": 70,
+    "share": 1.0
+   },
+   "constSpeedOffset": {
+    "cars": 58,
+    "flagged": 58,
+    "share": 1.0
+   },
+   "dos": {
+    "cars": 61,
+    "flagged": 61,
+    "share": 1.0
+   },
+   "feignedBraking": {
+    "cars": 47,
+    "flagged": 47,
+    "share": 1.0
+   },
+   "randomPosOffset": {
+    "cars": 67,
+    "flagged": 67,
+    "share": 1.0
+   },
+   "randomSpeedOffset": {
+    "cars": 64,
+    "flagged": 64,
+    "share": 1.0
+   },
+   "reversedHeading": {
+    "cars": 43,
+    "flagged": 43,
+    "share": 1.0
+   },
+   "suddenStop": {
+    "cars": 54,
+    "flagged": 54,
+    "share": 1.0
+   },
+   "sybil": {
+    "cars": 200,
+    "flagged": 176,
+    "share": 0.88
+   },
+   "timeDelay": {
+    "cars": 55,
+    "flagged": 55,
+    "share": 1.0
+   },
+   "zeroSpeed": {
+    "cars": 45,
+    "flagged": 45,
+    "share": 1.0
+   }
+  }
+ }
+}

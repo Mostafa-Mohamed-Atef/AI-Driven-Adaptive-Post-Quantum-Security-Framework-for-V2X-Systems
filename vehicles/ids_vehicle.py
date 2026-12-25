@@ -88,11 +88,15 @@ def default_placement(vehicle_id):
     ramp = ON_RAMPS_DEG[(slot // (2 * LANES_PER_DIRECTION)) % len(ON_RAMPS_DEG)]
     return direction, lane, ramp
 
-ATTACKS = [
+# The attacks the training data and the drift/poisoning experiments draw from. Do not
+# extend this list: it would change which vehicle runs which attack in those experiments.
+FIRST_ATTACKS = [
     "none", "constPosOffset", "randomPosOffset", "constSpeedOffset", "randomSpeedOffset",
     "zeroSpeed", "reversedHeading", "suddenStop", "feignedBraking", "accelMultiplication",
     "timeDelay", "replay", "dos", "sybil", "tamper",
 ]
+# Added later; no model in ids/artifacts was trained on them.
+ATTACKS = FIRST_ATTACKS + ["positionMirroring", "suddenConstantSpeed"]
 
 
 class Vehicle:
@@ -238,6 +242,11 @@ class Vehicle:
 
     def step(self, now):
         """Advance to `now` and return [(message, is_malicious)] to send this tick."""
+        if self.attack == "suddenConstantSpeed" and self.attacking(now) and not hasattr(self, "_frozen_speed"):
+            # as in VeReMi NextGen, the claimed speed freezes while the real speed changes;
+            # cars here hold their speed, so this one really slows down (by 4-14 m/s)
+            self._frozen_speed = self.speed
+            self.target_speed *= self.rng.uniform(0.3, 0.7)
         self.advance(now)
         self.cam_count += 1
         self.obs = self.observe()
@@ -268,6 +277,14 @@ class Vehicle:
                 self._stop_pos = (x, y)
             x, y = self._stop_pos
             spd, acl = 0.0, 0.0
+        elif a == "positionMirroring":
+            # as in VeReMi NextGen: reflected across the road's centre line, so the car
+            # appears in the oncoming lanes; its speed and heading stay true
+            k = 2.0 * ROAD_RADIUS_M / math.hypot(x, y) - 1.0
+            x, y = x * k, y * k
+        elif a == "suddenConstantSpeed":
+            lie = abs(self._frozen_speed - spd) >= 1.0     # VeReMi labels changes from 1 m/s
+            return [(self.sign_cam(self._cam_data(now, x, y, self._frozen_speed, hed, acl)), lie)]
         elif a == "feignedBraking":
             acl = -self.rng.uniform(6, 9)
         elif a == "accelMultiplication":
@@ -350,7 +367,9 @@ class VehicleNode:
             for msg, malicious in self.v.step(now):
                 self.send(msg)
                 d = msg["data"]
-                self.gt.write(json.dumps({"send_time": d["timestamp"], "vehicle_id": d["vehicle_id"],
+                # "send_time" is what the message claims (a replayed message keeps its
+                # original one); "sent_at" is when it really went on the air
+                self.gt.write(json.dumps({"send_time": d["timestamp"], "sent_at": now, "vehicle_id": d["vehicle_id"],
                                           "type": d["message_type"], "malicious": malicious,
                                           "attack": self.v.attack if malicious else "none"}) + "\n")
             self.gt.flush()
@@ -382,7 +401,7 @@ class VehicleNode:
 
 def main():
     ap = argparse.ArgumentParser(description="IDS testbed vehicle node")
-    ap.add_argument("--id", required=True)
+    ap.add_argument("--id", required=True, help="vehicle id, or several (1,2,3) to run in this process")
     ap.add_argument("--no-pqc", action="store_true", help="SHA-512 stand-in instead of real Dilithium2 for DENMs")
     ap.add_argument("--attack", default=os.environ.get("ATTACK", "none"), choices=ATTACKS)
     ap.add_argument("--attack-start", type=float, default=float(os.environ.get("ATTACK_START", "20")))
@@ -392,17 +411,28 @@ def main():
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s - VEHICLE - %(levelname)s - %(message)s")
 
-    vehicle = Vehicle(args.id, attack=args.attack, attack_start=args.attack_start,
+    ids = args.id.split(",")
+    threads = [threading.Thread(target=run_vehicle, args=(v, args, i / len(ids)), daemon=True) for i, v in enumerate(ids)]
+    try:
+        for t in threads:
+            t.start()
+        for t in threads:
+            while t.is_alive():
+                t.join(1.0)
+    except KeyboardInterrupt:
+        pass
+
+
+def run_vehicle(vehicle_id, args, delay=0.0):
+    vehicle = Vehicle(vehicle_id, attack=args.attack, attack_start=args.attack_start,
                       pqc="sim" if args.no_pqc else "dilithium2")
     cert = request_certificate(vehicle.vehicle_id, vehicle.public_key_pem(), args.cert_attempts)
     if cert:
         vehicle.set_certificate(cert)
     logging.info("Vehicle %s (cert %s, attack=%s from t+%.0fs)", vehicle.vehicle_id,
                  vehicle.certificate_id, args.attack, args.attack_start)
-    try:
-        VehicleNode(vehicle, args.groundtruth_dir).run(args.duration)
-    except KeyboardInterrupt:
-        pass
+    time.sleep(delay)      # vehicles of one process do not all send at the same moment
+    VehicleNode(vehicle, args.groundtruth_dir).run(args.duration)
 
 
 if __name__ == "__main__":
