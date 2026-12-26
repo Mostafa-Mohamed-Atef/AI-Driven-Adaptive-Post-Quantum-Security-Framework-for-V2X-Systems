@@ -1,0 +1,21 @@
+{
+  "source": "InTAS_urban_7.zip",
+  "messages": 140930,
+  "vehicles": 1024,
+  "vehicles_removed_because_in_2am_data": 0,
+  "cells": 18204,
+  "coverage": {
+    "Train": {
+      "on_map": 0.9560526162168473,
+      "usual_direction": 0.8370920978381429
+    },
+    "Validation": {
+      "on_map": 0.9514921581247248,
+      "usual_direction": 0.8698892313946005
+    },
+    "Test": {
+      "on_map": 0.9857003489220331,
+      "usual_direction": 0.9323161567600348
+    }
+  }
+}

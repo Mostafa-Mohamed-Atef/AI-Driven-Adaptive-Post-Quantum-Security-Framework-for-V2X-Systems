@@ -1,0 +1,21 @@
+{
+  "source": "InTAS_highway_7.zip",
+  "messages": 86774,
+  "vehicles": 1104,
+  "vehicles_removed_because_in_2am_data": 0,
+  "cells": 9332,
+  "coverage": {
+    "Train": {
+      "on_map": 0.9974460544146774,
+      "usual_direction": 0.9675805274679454
+    },
+    "Validation": {
+      "on_map": 1.0,
+      "usual_direction": 0.9782144382742418
+    },
+    "Test": {
+      "on_map": 0.9951831463053145,
+      "usual_direction": 0.9626826169807325
+    }
+  }
+}

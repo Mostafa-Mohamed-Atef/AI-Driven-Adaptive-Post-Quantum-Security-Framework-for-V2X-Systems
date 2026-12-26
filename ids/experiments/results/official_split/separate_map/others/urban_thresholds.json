@@ -1,0 +1,170 @@
+{
+  "traffic": "urban Train + Validation",
+  "ml_scores": "highway model",
+  "max_loss_pp": 1.0,
+  "candidates": {
+    "present values": {
+      "limits": {
+        "MAX_KINEMATIC_ERR_M": 20.0,
+        "MAX_SPEED_INCONSISTENCY": 5.0,
+        "MAX_HEADING_INCONSISTENCY_DEG": 45.0,
+        "MAX_ACCEL_INCONSISTENCY": 3.0
+      },
+      "share_of_benign_messages_flagged": {
+        "MAX_KINEMATIC_ERR_M": 0.0008616584657944264,
+        "MAX_SPEED_INCONSISTENCY": 0.00154947355691103,
+        "MAX_HEADING_INCONSISTENCY_DEG": 0.0015267983341269661,
+        "MAX_ACCEL_INCONSISTENCY": 0.0001738433746778229
+      }
+    },
+    "0.3 % of benign messages": {
+      "limits": {
+        "MAX_KINEMATIC_ERR_M": 8.543516159057617,
+        "MAX_SPEED_INCONSISTENCY": 3.8464395999908447,
+        "MAX_HEADING_INCONSISTENCY_DEG": 28.266910552978516,
+        "MAX_ACCEL_INCONSISTENCY": 3.0
+      },
+      "share_of_benign_messages_flagged": {
+        "MAX_KINEMATIC_ERR_M": 0.0029931294074964287,
+        "MAX_SPEED_INCONSISTENCY": 0.0029931294074964287,
+        "MAX_HEADING_INCONSISTENCY_DEG": 0.0029931294074964287,
+        "MAX_ACCEL_INCONSISTENCY": 0.0001738433746778229
+      }
+    },
+    "0.1 % of benign messages": {
+      "limits": {
+        "MAX_KINEMATIC_ERR_M": 17.844560623168945,
+        "MAX_SPEED_INCONSISTENCY": 5.560884475708008,
+        "MAX_HEADING_INCONSISTENCY_DEG": 52.68549346923828,
+        "MAX_ACCEL_INCONSISTENCY": 3.0
+      },
+      "share_of_benign_messages_flagged": {
+        "MAX_KINEMATIC_ERR_M": 0.0009977098024988096,
+        "MAX_SPEED_INCONSISTENCY": 0.0009977098024988096,
+        "MAX_HEADING_INCONSISTENCY_DEG": 0.0009977098024988096,
+        "MAX_ACCEL_INCONSISTENCY": 0.0001738433746778229
+      }
+    },
+    "0.03 % of benign messages": {
+      "limits": {
+        "MAX_KINEMATIC_ERR_M": 32.64426803588867,
+        "MAX_SPEED_INCONSISTENCY": 9.001258850097656,
+        "MAX_HEADING_INCONSISTENCY_DEG": 67.85670471191406,
+        "MAX_ACCEL_INCONSISTENCY": 3.0
+      },
+      "share_of_benign_messages_flagged": {
+        "MAX_KINEMATIC_ERR_M": 0.0002947778961928301,
+        "MAX_SPEED_INCONSISTENCY": 0.0002947778961928301,
+        "MAX_HEADING_INCONSISTENCY_DEG": 0.0002947778961928301,
+        "MAX_ACCEL_INCONSISTENCY": 0.0001738433746778229
+      }
+    },
+    "0.01 % of benign messages": {
+      "limits": {
+        "MAX_KINEMATIC_ERR_M": 54.45094299316406,
+        "MAX_SPEED_INCONSISTENCY": 14.279452323913574,
+        "MAX_HEADING_INCONSISTENCY_DEG": 164.57000732421875,
+        "MAX_ACCEL_INCONSISTENCY": 5.714285850524902
+      },
+      "share_of_benign_messages_flagged": {
+        "MAX_KINEMATIC_ERR_M": 9.825929873094337e-05,
+        "MAX_SPEED_INCONSISTENCY": 9.825929873094337e-05,
+        "MAX_HEADING_INCONSISTENCY_DEG": 9.825929873094337e-05,
+        "MAX_ACCEL_INCONSISTENCY": 9.070089113625541e-05
+      }
+    }
+  },
+  "results": {
+    "rules only": {
+      "present values": {
+        "attackers": 4012,
+        "attackers_detected_pct": 69.91525423728814,
+        "attackers_revoked_pct": 50.299102691924226,
+        "honest_vehicles": 1464,
+        "honest_alerted": 120,
+        "honest_revoked": 5
+      },
+      "0.3 % of benign messages": {
+        "attackers": 4012,
+        "attackers_detected_pct": 76.71984047856431,
+        "attackers_revoked_pct": 53.938185443669,
+        "honest_vehicles": 1464,
+        "honest_alerted": 202,
+        "honest_revoked": 11
+      },
+      "0.1 % of benign messages": {
+        "attackers": 4012,
+        "attackers_detected_pct": 68.6939182452642,
+        "attackers_revoked_pct": 49.60119641076769,
+        "honest_vehicles": 1464,
+        "honest_alerted": 113,
+        "honest_revoked": 4
+      },
+      "0.03 % of benign messages": {
+        "attackers": 4012,
+        "attackers_detected_pct": 63.559322033898304,
+        "attackers_revoked_pct": 46.734795613160514,
+        "honest_vehicles": 1464,
+        "honest_alerted": 59,
+        "honest_revoked": 4
+      },
+      "0.01 % of benign messages": {
+        "attackers": 4012,
+        "attackers_detected_pct": 50.94715852442672,
+        "attackers_revoked_pct": 37.56231306081755,
+        "honest_vehicles": 1464,
+        "honest_alerted": 41,
+        "honest_revoked": 3
+      }
+    },
+    "rules + ML": {
+      "present values": {
+        "attackers": 4012,
+        "attackers_detected_pct": 87.43768693918246,
+        "attackers_revoked_pct": 78.33998005982053,
+        "honest_vehicles": 1464,
+        "honest_alerted": 199,
+        "honest_revoked": 23
+      },
+      "0.3 % of benign messages": {
+        "attackers": 4012,
+        "attackers_detected_pct": 88.2851445663011,
+        "attackers_revoked_pct": 79.26221335992024,
+        "honest_vehicles": 1464,
+        "honest_alerted": 274,
+        "honest_revoked": 37
+      },
+      "0.1 % of benign messages": {
+        "attackers": 4012,
+        "attackers_detected_pct": 87.33798604187437,
+        "attackers_revoked_pct": 78.21535393818544,
+        "honest_vehicles": 1464,
+        "honest_alerted": 192,
+        "honest_revoked": 22
+      },
+      "0.03 % of benign messages": {
+        "attackers": 4012,
+        "attackers_detected_pct": 86.81455633100697,
+        "attackers_revoked_pct": 77.56729810568295,
+        "honest_vehicles": 1464,
+        "honest_alerted": 144,
+        "honest_revoked": 19
+      },
+      "0.01 % of benign messages": {
+        "attackers": 4012,
+        "attackers_detected_pct": 86.26620139581256,
+        "attackers_revoked_pct": 76.09670987038884,
+        "honest_vehicles": 1464,
+        "honest_alerted": 132,
+        "honest_revoked": 16
+      }
+    }
+  },
+  "chosen": "0.03 % of benign messages",
+  "limits": {
+    "MAX_KINEMATIC_ERR_M": 32.64426803588867,
+    "MAX_SPEED_INCONSISTENCY": 9.001258850097656,
+    "MAX_HEADING_INCONSISTENCY_DEG": 67.85670471191406,
+    "MAX_ACCEL_INCONSISTENCY": 3.0
+  }
+}

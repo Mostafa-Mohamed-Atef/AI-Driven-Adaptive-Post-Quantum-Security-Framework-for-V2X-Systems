@@ -1,0 +1,17 @@
+{
+  "map": "others",
+  "seeds": 5,
+  "python": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.22621-SP0",
+  "numpy": "2.4.4",
+  "pandas": "3.0.2",
+  "xgboost": "2.1.4",
+  "scikit-learn": "1.8.0",
+  "present_limits": {
+    "MAX_KINEMATIC_ERR_M": 20.0,
+    "MAX_SPEED_INCONSISTENCY": 5.0,
+    "MAX_HEADING_INCONSISTENCY_DEG": 45.0,
+    "MAX_ACCEL_INCONSISTENCY": 3.0
+  },
+  "finished": "2026-12-26 19:30"
+}

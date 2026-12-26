@@ -374,11 +374,11 @@ def check(data: str) -> dict:
 
 # ── comparison ───────────────────────────────────────────────────────────────
 
-def same_broadcasts(data: str, part: str, scenario: str) -> pd.DataFrame:
+def same_broadcasts(data: str, part: str, scenario: str, road_map: str = "others") -> pd.DataFrame:
     """Our stream (first reception of each broadcast) with CaTch's factor and our model's score."""
     ours = load(data, part, scenario)
-    f = np.load(work(data, "features", f"others_{part}_{scenario}.npz"), allow_pickle=True)
-    booster, _ = load_model(data, "others")
+    f = np.load(work(data, "features", f"{road_map}_{part}_{scenario}.npz"), allow_pickle=True)
+    booster, _ = load_model(data, road_map)
     ours = ours.sort_values("rcvTime", kind="stable")            # the order of the feature file
     assert (f["y"] == ours.label.values).all() and (f["sender"].astype(str) == ours.sender_id.values).all()
     ours = pd.DataFrame({"sender": ours.sender_id.values, "rcv": ours.rcvTime.values, "label": ours.label.values,
@@ -413,10 +413,10 @@ def f1_at(p, y, thr) -> dict:
             "false_positive_rate": float(fp / max((~y).sum(), 1))}
 
 
-def compare(data: str) -> dict:
-    val, test = (pd.concat([same_broadcasts(data, part, sc) for sc in PUBLISHED[data]], ignore_index=True)
+def compare(data: str, road_map: str = "others") -> dict:
+    val, test = (pd.concat([same_broadcasts(data, part, sc, road_map) for sc in PUBLISHED[data]], ignore_index=True)
                  for part in ("Validation", "Test"))
-    _, thr = load_model(data, "others")
+    _, thr = load_model(data, road_map)
     grid = np.quantile(val.p[val.label == 1], np.linspace(0.001, 0.8, 400))
     best = float(max(grid, key=lambda t: f1_at(val.p.values, val.label.values, t)["f1"]))
     ways = {"CaTch": (lambda m: (m.factor < 0.5).values, 0.5), "CaTch, merged stream": (lambda m: (m.merged < 0.5).values, 0.5),

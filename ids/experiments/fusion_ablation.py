@@ -69,11 +69,14 @@ class AllPolicies:
 
 
 def replay(job) -> list[dict]:
+    data, scenario = job
+    return run_policies(data, scenario, Detector(data, scenario, "others", data))
+
+
+def run_policies(data: str, scenario: str, det) -> list[dict]:
     from ids.layers.l0_crypto import CRLCache
     from ids.service import IDSPipeline
     logging.getLogger().setLevel(logging.ERROR)
-    data, scenario = job
-    det = Detector(data, scenario, "others", data)
     pipe = IDSPipeline(crl=CRLCache(), detector=det)
     pipe.fusion = AllPolicies()
     part = load(data, "Test", scenario).sort_values("rcvTime", kind="stable")
@@ -81,7 +84,8 @@ def replay(job) -> list[dict]:
     for row in part.itertuples(index=False):
         bsm = veremi_row_to_bsm(row)
         first.setdefault(bsm.sender_id, bsm.recv_time)
-        det.road_map.use(bsm.sender_id)
+        if hasattr(det.road_map, "use"):               # one map per vehicle fold
+            det.road_map.use(bsm.sender_id)
         pipe.process_bsm(bsm)
     if pipe.ml_errors:
         raise RuntimeError(f"{job}: {pipe.ml_errors} ML errors")
@@ -115,6 +119,11 @@ def main() -> None:
         if diff:
             raise SystemExit("the replay does not reproduce the stored pipeline results")
 
+    with open(os.path.join(out_dir, "fusion_ablation.json"), "w", encoding="utf-8") as fh:
+        json.dump(summarise(data, v), fh, indent=2)
+
+
+def summarise(data: str, v: pd.DataFrame) -> dict:
     fixed = {sc: unlabelled_attackers(data, "Test", sc) for sc in scenarios(data)}
     v["attacker"] = [int(a or s in fixed[sc]) for a, s, sc in zip(v.attacker, v.vehicle, v.scenario)]
     res = {"labels": "corrected", "attackers": "Sybil excluded"}
@@ -131,8 +140,7 @@ def main() -> None:
               f"median {s['median_of_scenario_median_time_to_revoke_s']} s | honest alerted {s['unique_honest_alerted']}/{s['unique_honest']} "
               f"revoked {len(s['honest_revoked_vehicles'])} | reports per honest trace {s['reports_per_honest_trace']}, "
               f"per attacker {s['reports_per_attacker_trace']}")
-    with open(os.path.join(out_dir, "fusion_ablation.json"), "w", encoding="utf-8") as fh:
-        json.dump(res, fh, indent=2)
+    return res
 
 
 if __name__ == "__main__":

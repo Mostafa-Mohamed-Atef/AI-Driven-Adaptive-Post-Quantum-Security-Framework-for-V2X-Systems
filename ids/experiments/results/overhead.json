@@ -1,0 +1,414 @@
+{
+ "messages": {
+  "bytes": {
+   "CAM": {
+    "mean": 1248.2,
+    "min": 1242,
+    "max": 1254,
+    "n": 200
+   },
+   "CAM without certificate": {
+    "mean": 630.0,
+    "min": 625,
+    "max": 635,
+    "n": 200
+   },
+   "certificate": {
+    "mean": 601.2,
+    "min": 599,
+    "max": 603,
+    "n": 200
+   },
+   "DENM": {
+    "mean": 5343.6,
+    "min": 5342,
+    "max": 5344,
+    "n": 20
+   }
+  },
+  "raw_bytes": {
+   "ECDSA signature (DER)": 71,
+   "ECDSA public key": 33,
+   "Dilithium2 signature": 2420,
+   "Dilithium2 public key": 1312
+  }
+ },
+ "reports": [
+  {
+   "attacker_share": 0.0,
+   "vehicles": 371,
+   "attackers": 0,
+   "mean_vehicles_on_the_road": 37.2,
+   "messages": 55641,
+   "revoked": 0,
+   "all_reports": {
+    "reports": 8,
+    "body_bytes_median": 550.0,
+    "body_bytes_p95": 556.0,
+    "body_bytes_max": 556,
+    "http_bytes_total": 6023,
+    "bytes_per_s": 4.0
+   },
+   "before_revocation": {
+    "reports": 8,
+    "body_bytes_median": 550.0,
+    "body_bytes_p95": 556.0,
+    "body_bytes_max": 556,
+    "http_bytes_total": 6023,
+    "bytes_per_s": 4.0
+   },
+   "after_revocation": null,
+   "by_attack": {
+    "none": {
+     "reports": 8,
+     "body_bytes_median": 550.0,
+     "body_bytes_p95": 556.0,
+     "body_bytes_max": 556,
+     "http_bytes_total": 6023,
+     "bytes_per_s": 4.0
+    }
+   }
+  },
+  {
+   "attacker_share": 0.05,
+   "vehicles": 388,
+   "attackers": 22,
+   "mean_vehicles_on_the_road": 41.2,
+   "messages": 66677,
+   "revoked": 21,
+   "all_reports": {
+    "reports": 316,
+    "body_bytes_median": 8002.0,
+    "body_bytes_p95": 70059.0,
+    "body_bytes_max": 70060,
+    "http_bytes_total": 5846819,
+    "bytes_per_s": 3897.9
+   },
+   "before_revocation": {
+    "reports": 44,
+    "body_bytes_median": 1777.5,
+    "body_bytes_p95": 47465.800000000054,
+    "body_bytes_max": 53462,
+    "http_bytes_total": 325228,
+    "bytes_per_s": 216.8
+   },
+   "after_revocation": {
+    "reports": 272,
+    "body_bytes_median": 8744.0,
+    "body_bytes_p95": 70059.0,
+    "body_bytes_max": 70060,
+    "http_bytes_total": 5521591,
+    "bytes_per_s": 3681.1
+   },
+   "by_attack": {
+    "constSpeedOffset": {
+     "reports": 24,
+     "body_bytes_median": 4941.5,
+     "body_bytes_p95": 4942.0,
+     "body_bytes_max": 4942,
+     "http_bytes_total": 111611,
+     "bytes_per_s": 74.4
+    },
+    "dos": {
+     "reports": 50,
+     "body_bytes_median": 70058.0,
+     "body_bytes_p95": 70059.0,
+     "body_bytes_max": 70060,
+     "http_bytes_total": 3235774,
+     "bytes_per_s": 2157.2
+    },
+    "feignedBraking": {
+     "reports": 10,
+     "body_bytes_median": 5002.0,
+     "body_bytes_p95": 5002.0,
+     "body_bytes_max": 5002,
+     "http_bytes_total": 45810,
+     "bytes_per_s": 30.5
+    },
+    "none": {
+     "reports": 2,
+     "body_bytes_median": 550.0,
+     "body_bytes_p95": 550.0,
+     "body_bytes_max": 550,
+     "http_bytes_total": 1502,
+     "bytes_per_s": 1.0
+    },
+    "randomPosOffset": {
+     "reports": 37,
+     "body_bytes_median": 9021.0,
+     "body_bytes_p95": 9331.2,
+     "body_bytes_max": 9354,
+     "http_bytes_total": 321305,
+     "bytes_per_s": 214.2
+    },
+    "randomSpeedOffset": {
+     "reports": 33,
+     "body_bytes_median": 5971.0,
+     "body_bytes_p95": 6453.0,
+     "body_bytes_max": 6567,
+     "http_bytes_total": 188681,
+     "bytes_per_s": 125.8
+    },
+    "replay": {
+     "reports": 77,
+     "body_bytes_median": 19267.0,
+     "body_bytes_p95": 20270.6,
+     "body_bytes_max": 20413,
+     "http_bytes_total": 1372668,
+     "bytes_per_s": 915.1
+    },
+    "reversedHeading": {
+     "reports": 59,
+     "body_bytes_median": 7989.0,
+     "body_bytes_p95": 8002.0,
+     "body_bytes_max": 8003,
+     "http_bytes_total": 445346,
+     "bytes_per_s": 296.9
+    },
+    "suddenConstantSpeed": {
+     "reports": 18,
+     "body_bytes_median": 5009.0,
+     "body_bytes_p95": 5033.45,
+     "body_bytes_max": 5172,
+     "http_bytes_total": 86359,
+     "bytes_per_s": 57.6
+    },
+    "zeroSpeed": {
+     "reports": 6,
+     "body_bytes_median": 7069.0,
+     "body_bytes_p95": 7861.0,
+     "body_bytes_max": 7933,
+     "http_bytes_total": 37763,
+     "bytes_per_s": 25.2
+    }
+   }
+  },
+  {
+   "attacker_share": 0.25,
+   "vehicles": 396,
+   "attackers": 113,
+   "mean_vehicles_on_the_road": 41.1,
+   "messages": 71449,
+   "revoked": 109,
+   "all_reports": {
+    "reports": 1969,
+    "body_bytes_median": 4930.0,
+    "body_bytes_p95": 19724.999999999978,
+    "body_bytes_max": 70059,
+    "http_bytes_total": 15145243,
+    "bytes_per_s": 10096.8
+   },
+   "before_revocation": {
+    "reports": 222,
+    "body_bytes_median": 1610.0,
+    "body_bytes_p95": 12118.549999999945,
+    "body_bytes_max": 53461,
+    "http_bytes_total": 747850,
+    "bytes_per_s": 498.6
+   },
+   "after_revocation": {
+    "reports": 1747,
+    "body_bytes_median": 4937.0,
+    "body_bytes_p95": 19974.0,
+    "body_bytes_max": 70059,
+    "http_bytes_total": 14397393,
+    "bytes_per_s": 9598.3
+   },
+   "by_attack": {
+    "accelMultiplication": {
+     "reports": 147,
+     "body_bytes_median": 4102.0,
+     "body_bytes_p95": 4480.1,
+     "body_bytes_max": 4625,
+     "http_bytes_total": 583964,
+     "bytes_per_s": 389.3
+    },
+    "constPosOffset": {
+     "reports": 87,
+     "body_bytes_median": 3496.0,
+     "body_bytes_p95": 3544.0,
+     "body_bytes_max": 3652,
+     "http_bytes_total": 297080,
+     "bytes_per_s": 198.1
+    },
+    "constSpeedOffset": {
+     "reports": 50,
+     "body_bytes_median": 4941.0,
+     "body_bytes_p95": 4942.0,
+     "body_bytes_max": 4942,
+     "http_bytes_total": 237090,
+     "bytes_per_s": 158.1
+    },
+    "dos": {
+     "reports": 64,
+     "body_bytes_median": 69955.0,
+     "body_bytes_p95": 70059.0,
+     "body_bytes_max": 70059,
+     "http_bytes_total": 4194462,
+     "bytes_per_s": 2796.3
+    },
+    "feignedBraking": {
+     "reports": 61,
+     "body_bytes_median": 5093.0,
+     "body_bytes_p95": 5095.0,
+     "body_bytes_max": 5095,
+     "http_bytes_total": 294727,
+     "bytes_per_s": 196.5
+    },
+    "positionMirroring": {
+     "reports": 89,
+     "body_bytes_median": 3481.0,
+     "body_bytes_p95": 3608.7999999999997,
+     "body_bytes_max": 3738,
+     "http_bytes_total": 292891,
+     "bytes_per_s": 195.3
+    },
+    "randomPosOffset": {
+     "reports": 133,
+     "body_bytes_median": 8860.0,
+     "body_bytes_p95": 9191.0,
+     "body_bytes_max": 9351,
+     "http_bytes_total": 1114736,
+     "bytes_per_s": 743.2
+    },
+    "randomSpeedOffset": {
+     "reports": 59,
+     "body_bytes_median": 5973.0,
+     "body_bytes_p95": 6590.0,
+     "body_bytes_max": 6859,
+     "http_bytes_total": 331607,
+     "bytes_per_s": 221.1
+    },
+    "replay": {
+     "reports": 162,
+     "body_bytes_median": 18843.0,
+     "body_bytes_p95": 20677.699999999997,
+     "body_bytes_max": 20839,
+     "http_bytes_total": 2888367,
+     "bytes_per_s": 1925.6
+    },
+    "reversedHeading": {
+     "reports": 142,
+     "body_bytes_median": 7849.0,
+     "body_bytes_p95": 8002.0,
+     "body_bytes_max": 8165,
+     "http_bytes_total": 1064610,
+     "bytes_per_s": 709.7
+    },
+    "suddenConstantSpeed": {
+     "reports": 99,
+     "body_bytes_median": 4928.0,
+     "body_bytes_p95": 5023.0,
+     "body_bytes_max": 5076,
+     "http_bytes_total": 459748,
+     "bytes_per_s": 306.5
+    },
+    "suddenStop": {
+     "reports": 148,
+     "body_bytes_median": 3557.0,
+     "body_bytes_p95": 3559.0,
+     "body_bytes_max": 3738,
+     "http_bytes_total": 501381,
+     "bytes_per_s": 334.3
+    },
+    "sybil": {
+     "reports": 382,
+     "body_bytes_median": 4937.0,
+     "body_bytes_p95": 5030.0,
+     "body_bytes_max": 5109,
+     "http_bytes_total": 1625094,
+     "bytes_per_s": 1083.4
+    },
+    "timeDelay": {
+     "reports": 193,
+     "body_bytes_median": 2249.0,
+     "body_bytes_p95": 3411.399999999997,
+     "body_bytes_max": 4024,
+     "http_bytes_total": 481358,
+     "bytes_per_s": 320.9
+    },
+    "zeroSpeed": {
+     "reports": 153,
+     "body_bytes_median": 4942.0,
+     "body_bytes_p95": 7161.600000000002,
+     "body_bytes_max": 7921,
+     "http_bytes_total": 778128,
+     "bytes_per_s": 518.8
+    }
+   }
+  }
+ ],
+ "crl": [
+  {
+   "certificates": 0,
+   "content": "as served",
+   "bytes": 21,
+   "bytes_per_s_at_10_s_refresh": 2.1,
+   "refresh_ms_median": 15.9
+  },
+  {
+   "certificates": 10,
+   "content": "as served",
+   "bytes": 7164,
+   "bytes_per_s_at_10_s_refresh": 716.4,
+   "refresh_ms_median": 26.8
+  },
+  {
+   "certificates": 100,
+   "content": "as served",
+   "bytes": 67430,
+   "bytes_per_s_at_10_s_refresh": 6743.0,
+   "refresh_ms_median": 19.0
+  },
+  {
+   "certificates": 1000,
+   "content": "as served",
+   "bytes": 675886,
+   "bytes_per_s_at_10_s_refresh": 67588.6,
+   "refresh_ms_median": 35.1
+  },
+  {
+   "certificates": 10000,
+   "content": "as served",
+   "bytes": 6769033,
+   "bytes_per_s_at_10_s_refresh": 676903.3,
+   "refresh_ms_median": 347.3
+  },
+  {
+   "certificates": 0,
+   "content": "ids only",
+   "bytes": 21,
+   "bytes_per_s_at_10_s_refresh": 2.1,
+   "refresh_ms_median": 12.7
+  },
+  {
+   "certificates": 10,
+   "content": "ids only",
+   "bytes": 401,
+   "bytes_per_s_at_10_s_refresh": 40.1,
+   "refresh_ms_median": 8.9
+  },
+  {
+   "certificates": 100,
+   "content": "ids only",
+   "bytes": 3912,
+   "bytes_per_s_at_10_s_refresh": 391.2,
+   "refresh_ms_median": 9.1
+  },
+  {
+   "certificates": 1000,
+   "content": "ids only",
+   "bytes": 39913,
+   "bytes_per_s_at_10_s_refresh": 3991.3,
+   "refresh_ms_median": 25.5
+  },
+  {
+   "certificates": 10000,
+   "content": "ids only",
+   "bytes": 408914,
+   "bytes_per_s_at_10_s_refresh": 40891.4,
+   "refresh_ms_median": 33.3
+  }
+ ],
+ "crl_entry_bytes_mean": 724.5
+}
