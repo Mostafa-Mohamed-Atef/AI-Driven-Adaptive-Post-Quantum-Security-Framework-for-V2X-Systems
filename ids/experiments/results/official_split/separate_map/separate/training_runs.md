@@ -4,7 +4,7 @@ Official VeReMi NextGen partitions, road map from separate traffic (7 AM). The r
 Detection and false alarms are per vehicle, without Sybil identities. "Mean" gives the mean and the sample standard deviation (n - 1).
 The numbers come from `classifier_highway.json` and `classifier_urban.json` (key `seeds`, field `runs`).
 
-Only the classifier was run with five seeds. The complete pipeline, the fusion ablation and the CaTch comparison use seed 0 only.
+The classifier, the complete pipeline and the fusion ablation were run with all five seeds. The CaTch comparison, and the urban tests with the highway thresholds and the highway model, use seed 0 only.
 Seed 0 has the highest detection rate of the five on both roads: clearly on the highway, by a small margin in the city.
 
 ## Alert threshold and number of trees
@@ -104,3 +104,16 @@ Seed 0 has the highest detection rate of the five on both roads: clearly on the 
 | 3 | 83.8 % | 1.58 % | 0.9476 | 98.6 % |
 | 4 | 84.2 % | 2.46 % | 0.9463 | 98.7 % |
 | **Mean** | 84.0 % ± 0.4 % | 2.10 % ± 0.35 % | 0.9466 ± 0.0008 | 98.7 % ± 0.2 % |
+
+## Complete pipeline: all test vehicles, corrected labels
+
+From `pipeline_seeds.json`. Urban runs use the urban thresholds.
+
+| Seed | Highway: detected | Highway: revoked | Highway: honest alerted / revoked, of 476 | Urban: detected | Urban: revoked | Urban: honest alerted / revoked, of 1,019 |
+|---|---|---|---|---|---|---|
+| 0 | 86.4 % | 66.4 % | 35 / 0 | 88.4 % | 81.0 % | 117 / 12 |
+| 1 | 83.3 % | 63.0 % | 33 / 1 | 87.9 % | 80.7 % | 111 / 14 |
+| 2 | 83.9 % | 62.9 % | 34 / 1 | 87.3 % | 79.9 % | 107 / 11 |
+| 3 | 82.2 % | 61.5 % | 34 / 0 | 87.8 % | 80.0 % | 103 / 12 |
+| 4 | 84.8 % | 66.0 % | 34 / 1 | 88.1 % | 80.8 % | 108 / 16 |
+| **Mean** | 84.1 ± 1.6 % | 64.0 ± 2.1 % | 34.0 / 0.6 | 87.9 ± 0.4 % | 80.5 ± 0.5 % | 109.2 / 13.0 |

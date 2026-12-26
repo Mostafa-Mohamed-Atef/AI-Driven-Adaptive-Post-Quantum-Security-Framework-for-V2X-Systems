@@ -1,0 +1,2116 @@
+{
+  "highway": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "all_test_vehicles": {
+      "detected_pct": {
+        "mean": 84.22,
+        "std": 1.586505594065146,
+        "runs": [
+          86.5,
+          83.4,
+          84.0,
+          82.3,
+          84.9
+        ]
+      },
+      "revoked_pct": {
+        "mean": 64.2,
+        "std": 2.1505813167606567,
+        "runs": [
+          66.7,
+          63.2,
+          63.2,
+          61.7,
+          66.2
+        ]
+      },
+      "unique_honest_alerted": {
+        "mean": 49.0,
+        "std": 0.7071067811865476,
+        "runs": [
+          50,
+          48,
+          49,
+          49,
+          49
+        ]
+      },
+      "unique_honest_revoked": {
+        "mean": 11.0,
+        "std": 0.0,
+        "runs": [
+          11,
+          11,
+          11,
+          11,
+          11
+        ]
+      },
+      "median_of_scenario_median_time_to_revoke_s": {
+        "mean": 17.0,
+        "std": 0.0,
+        "runs": [
+          17.0,
+          17.0,
+          17.0,
+          17.0,
+          17.0
+        ]
+      },
+      "unique_honest": 476,
+      "honest_revoked_in_any_run": 11
+    },
+    "unseen_test_vehicles": {
+      "detected_pct": {
+        "mean": 84.82000000000001,
+        "std": 2.1833460559425744,
+        "runs": [
+          88.1,
+          83.9,
+          85.0,
+          82.1,
+          85.0
+        ]
+      },
+      "revoked_pct": {
+        "mean": 68.0,
+        "std": 2.5739075352467498,
+        "runs": [
+          70.4,
+          67.0,
+          68.1,
+          64.2,
+          70.3
+        ]
+      },
+      "unique_honest_alerted": {
+        "mean": 29.0,
+        "std": 0.7071067811865476,
+        "runs": [
+          30,
+          28,
+          29,
+          29,
+          29
+        ]
+      },
+      "unique_honest_revoked": {
+        "mean": 2.0,
+        "std": 0.0,
+        "runs": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "median_of_scenario_median_time_to_revoke_s": {
+        "mean": 15.0,
+        "std": 2.345207879911715,
+        "runs": [
+          17.0,
+          16.0,
+          17.0,
+          12.0,
+          13.0
+        ]
+      },
+      "unique_honest": 209,
+      "honest_revoked_in_any_run": 2
+    },
+    "all_corrected_labels": {
+      "detected_pct": {
+        "mean": 84.12,
+        "std": 1.5865055940651465,
+        "runs": [
+          86.4,
+          83.3,
+          83.9,
+          82.2,
+          84.8
+        ]
+      },
+      "revoked_pct": {
+        "mean": 63.96,
+        "std": 2.1337759957408857,
+        "runs": [
+          66.4,
+          63.0,
+          62.9,
+          61.5,
+          66.0
+        ]
+      },
+      "unique_honest_alerted": {
+        "mean": 34.0,
+        "std": 0.7071067811865476,
+        "runs": [
+          35,
+          33,
+          34,
+          34,
+          34
+        ]
+      },
+      "unique_honest_revoked": {
+        "mean": 0.6,
+        "std": 0.5477225575051662,
+        "runs": [
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      "median_of_scenario_median_time_to_revoke_s": {
+        "mean": 17.0,
+        "std": 0.0,
+        "runs": [
+          17.0,
+          17.0,
+          17.0,
+          17.0,
+          17.0
+        ]
+      },
+      "unique_honest": 476,
+      "honest_revoked_in_any_run": 1
+    },
+    "unseen_corrected_labels": {
+      "detected_pct": {
+        "mean": 84.5,
+        "std": 2.1459263733874963,
+        "runs": [
+          87.7,
+          83.6,
+          84.7,
+          81.8,
+          84.7
+        ]
+      },
+      "revoked_pct": {
+        "mean": 67.58,
+        "std": 2.5371243564319057,
+        "runs": [
+          70.0,
+          66.6,
+          67.5,
+          63.9,
+          69.9
+        ]
+      },
+      "unique_honest_alerted": {
+        "mean": 28.0,
+        "std": 0.7071067811865476,
+        "runs": [
+          29,
+          27,
+          28,
+          28,
+          28
+        ]
+      },
+      "unique_honest_revoked": {
+        "mean": 0.6,
+        "std": 0.5477225575051662,
+        "runs": [
+          0,
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      "median_of_scenario_median_time_to_revoke_s": {
+        "mean": 15.0,
+        "std": 2.345207879911715,
+        "runs": [
+          17.0,
+          16.0,
+          17.0,
+          12.0,
+          13.0
+        ]
+      },
+      "unique_honest": 209,
+      "honest_revoked_in_any_run": 1
+    },
+    "fusion": {
+      "rules + ML": {
+        "fusion": {
+          "detected_pct": {
+            "mean": 84.12,
+            "std": 1.5865055940651465,
+            "runs": [
+              86.4,
+              83.3,
+              83.9,
+              82.2,
+              84.8
+            ]
+          },
+          "revoked_pct": {
+            "mean": 63.96,
+            "std": 2.1337759957408857,
+            "runs": [
+              66.4,
+              63.0,
+              62.9,
+              61.5,
+              66.0
+            ]
+          },
+          "unique_honest_alerted": {
+            "mean": 34.0,
+            "std": 0.7071067811865476,
+            "runs": [
+              35,
+              33,
+              34,
+              34,
+              34
+            ]
+          },
+          "unique_honest_revoked": {
+            "mean": 0.6,
+            "std": 0.5477225575051662,
+            "runs": [
+              0,
+              1,
+              1,
+              0,
+              1
+            ]
+          },
+          "median_of_scenario_median_time_to_revoke_s": {
+            "mean": 17.0,
+            "std": 0.0,
+            "runs": [
+              17.0,
+              17.0,
+              17.0,
+              17.0,
+              17.0
+            ]
+          },
+          "unique_honest": 476,
+          "honest_revoked_in_any_run": 1
+        },
+        "strong only": {
+          "detected_pct": {
+            "mean": 74.32000000000001,
+            "std": 3.1107876816009172,
+            "runs": [
+              78.7,
+              73.4,
+              72.9,
+              70.6,
+              76.0
+            ]
+          },
+          "revoked_pct": {
+            "mean": 47.160000000000004,
+            "std": 2.7005554984113904,
+            "runs": [
+              50.9,
+              46.2,
+              45.9,
+              44.0,
+              48.8
+            ]
+          },
+          "unique_honest_alerted": {
+            "mean": 3.0,
+            "std": 0.7071067811865476,
+            "runs": [
+              4,
+              2,
+              3,
+              3,
+              3
+            ]
+          },
+          "unique_honest_revoked": {
+            "mean": 0.6,
+            "std": 0.5477225575051662,
+            "runs": [
+              0,
+              1,
+              1,
+              0,
+              1
+            ]
+          },
+          "median_of_scenario_median_time_to_revoke_s": {
+            "mean": 22.8,
+            "std": 0.4472135954999579,
+            "runs": [
+              22.0,
+              23.0,
+              23.0,
+              23.0,
+              23.0
+            ]
+          },
+          "unique_honest": 476,
+          "honest_revoked_in_any_run": 1
+        },
+        "no weighting": {
+          "detected_pct": {
+            "mean": 86.76000000000002,
+            "std": 1.0454664030948102,
+            "runs": [
+              88.2,
+              85.9,
+              86.6,
+              85.7,
+              87.4
+            ]
+          },
+          "revoked_pct": {
+            "mean": 64.9,
+            "std": 1.8654758106177622,
+            "runs": [
+              67.1,
+              63.5,
+              64.1,
+              63.1,
+              66.7
+            ]
+          },
+          "unique_honest_alerted": {
+            "mean": 79.8,
+            "std": 0.8366600265340756,
+            "runs": [
+              81,
+              79,
+              79,
+              80,
+              80
+            ]
+          },
+          "unique_honest_revoked": {
+            "mean": 11.8,
+            "std": 0.8366600265340756,
+            "runs": [
+              11,
+              12,
+              13,
+              11,
+              12
+            ]
+          },
+          "median_of_scenario_median_time_to_revoke_s": {
+            "mean": 19.02,
+            "std": 0.45497252664309284,
+            "runs": [
+              19.0,
+              19.0,
+              19.3,
+              18.3,
+              19.5
+            ]
+          },
+          "unique_honest": 476,
+          "honest_revoked_in_any_run": 13
+        },
+        "no fusion": {
+          "detected_pct": {
+            "mean": 86.76000000000002,
+            "std": 1.0454664030948102,
+            "runs": [
+              88.2,
+              85.9,
+              86.6,
+              85.7,
+              87.4
+            ]
+          },
+          "revoked_pct": {
+            "mean": 80.62,
+            "std": 2.0547505931377636,
+            "runs": [
+              83.8,
+              79.4,
+              79.2,
+              79.1,
+              81.6
+            ]
+          },
+          "unique_honest_alerted": {
+            "mean": 79.8,
+            "std": 0.8366600265340756,
+            "runs": [
+              81,
+              79,
+              79,
+              80,
+              80
+            ]
+          },
+          "unique_honest_revoked": {
+            "mean": 31.4,
+            "std": 0.8944271909999159,
+            "runs": [
+              33,
+              31,
+              31,
+              31,
+              31
+            ]
+          },
+          "median_of_scenario_median_time_to_revoke_s": {
+            "mean": 4.16,
+            "std": 0.9762171889492625,
+            "runs": [
+              2.8,
+              5.0,
+              5.0,
+              4.5,
+              3.5
+            ]
+          },
+          "unique_honest": 476,
+          "honest_revoked_in_any_run": 33
+        }
+      },
+      "rules only": {
+        "fusion": {
+          "detected_pct": {
+            "mean": 67.1,
+            "std": 0.0,
+            "runs": [
+              67.1,
+              67.1,
+              67.1,
+              67.1,
+              67.1
+            ]
+          },
+          "revoked_pct": {
+            "mean": 40.6,
+            "std": 0.0,
+            "runs": [
+              40.6,
+              40.6,
+              40.6,
+              40.6,
+              40.6
+            ]
+          },
+          "unique_honest_alerted": {
+            "mean": 31.0,
+            "std": 0.0,
+            "runs": [
+              31,
+              31,
+              31,
+              31,
+              31
+            ]
+          },
+          "unique_honest_revoked": {
+            "mean": 0.0,
+            "std": 0.0,
+            "runs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "median_of_scenario_median_time_to_revoke_s": {
+            "mean": 28.0,
+            "std": 0.0,
+            "runs": [
+              28.0,
+              28.0,
+              28.0,
+              28.0,
+              28.0
+            ]
+          },
+          "unique_honest": 476,
+          "honest_revoked_in_any_run": 0
+        },
+        "strong only": {
+          "detected_pct": {
+            "mean": 2.6,
+            "std": 0.0,
+            "runs": [
+              2.6,
+              2.6,
+              2.6,
+              2.6,
+              2.6
+            ]
+          },
+          "revoked_pct": {
+            "mean": 1.1,
+            "std": 0.0,
+            "runs": [
+              1.1,
+              1.1,
+              1.1,
+              1.1,
+              1.1
+            ]
+          },
+          "unique_honest_alerted": {
+            "mean": 0.0,
+            "std": 0.0,
+            "runs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "unique_honest_revoked": {
+            "mean": 0.0,
+            "std": 0.0,
+            "runs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "median_of_scenario_median_time_to_revoke_s": {
+            "mean": 36.5,
+            "std": 0.0,
+            "runs": [
+              36.5,
+              36.5,
+              36.5,
+              36.5,
+              36.5
+            ]
+          },
+          "unique_honest": 476,
+          "honest_revoked_in_any_run": 0
+        },
+        "no weighting": {
+          "detected_pct": {
+            "mean": 74.2,
+            "std": 0.0,
+            "runs": [
+              74.2,
+              74.2,
+              74.2,
+              74.2,
+              74.2
+            ]
+          },
+          "revoked_pct": {
+            "mean": 44.6,
+            "std": 0.0,
+            "runs": [
+              44.6,
+              44.6,
+              44.6,
+              44.6,
+              44.6
+            ]
+          },
+          "unique_honest_alerted": {
+            "mean": 77.0,
+            "std": 0.0,
+            "runs": [
+              77,
+              77,
+              77,
+              77,
+              77
+            ]
+          },
+          "unique_honest_revoked": {
+            "mean": 11.0,
+            "std": 0.0,
+            "runs": [
+              11,
+              11,
+              11,
+              11,
+              11
+            ]
+          },
+          "median_of_scenario_median_time_to_revoke_s": {
+            "mean": 25.0,
+            "std": 0.0,
+            "runs": [
+              25.0,
+              25.0,
+              25.0,
+              25.0,
+              25.0
+            ]
+          },
+          "unique_honest": 476,
+          "honest_revoked_in_any_run": 11
+        },
+        "no fusion": {
+          "detected_pct": {
+            "mean": 74.2,
+            "std": 0.0,
+            "runs": [
+              74.2,
+              74.2,
+              74.2,
+              74.2,
+              74.2
+            ]
+          },
+          "revoked_pct": {
+            "mean": 63.2,
+            "std": 0.0,
+            "runs": [
+              63.2,
+              63.2,
+              63.2,
+              63.2,
+              63.2
+            ]
+          },
+          "unique_honest_alerted": {
+            "mean": 77.0,
+            "std": 0.0,
+            "runs": [
+              77,
+              77,
+              77,
+              77,
+              77
+            ]
+          },
+          "unique_honest_revoked": {
+            "mean": 29.0,
+            "std": 0.0,
+            "runs": [
+              29,
+              29,
+              29,
+              29,
+              29
+            ]
+          },
+          "median_of_scenario_median_time_to_revoke_s": {
+            "mean": 6.5,
+            "std": 0.0,
+            "runs": [
+              6.5,
+              6.5,
+              6.5,
+              6.5,
+              6.5
+            ]
+          },
+          "unique_honest": 476,
+          "honest_revoked_in_any_run": 29
+        }
+      }
+    },
+    "detected_pct_per_attack": {
+      "accelerationMultiplication": {
+        "mean": 87.32,
+        "std": 6.055741077688179,
+        "runs": [
+          92.5,
+          83.9,
+          92.5,
+          78.5,
+          89.2
+        ]
+      },
+      "constantPositionOffset": {
+        "mean": 82.3,
+        "std": 7.529276193632426,
+        "runs": [
+          92.6,
+          80.0,
+          72.6,
+          80.0,
+          86.3
+        ]
+      },
+      "constantSpeedOffset": {
+        "mean": 97.68,
+        "std": 1.5642889758609198,
+        "runs": [
+          97.9,
+          97.9,
+          96.8,
+          95.8,
+          100.0
+        ]
+      },
+      "dataReplay": {
+        "mean": 97.9,
+        "std": 0.0,
+        "runs": [
+          97.9,
+          97.9,
+          97.9,
+          97.9,
+          97.9
+        ]
+      },
+      "dosAttack": {
+        "mean": 100.0,
+        "std": 0.0,
+        "runs": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "feignedBraking": {
+        "mean": 96.62,
+        "std": 1.3845576911057211,
+        "runs": [
+          97.9,
+          94.7,
+          97.9,
+          95.8,
+          96.8
+        ]
+      },
+      "positionMirroring": {
+        "mean": 45.48,
+        "std": 4.314162722939411,
+        "runs": [
+          49.5,
+          40.0,
+          49.5,
+          42.1,
+          46.3
+        ]
+      },
+      "randomPositionOffset": {
+        "mean": 100.0,
+        "std": 0.0,
+        "runs": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "randomSpeedOffset": {
+        "mean": 100.0,
+        "std": 0.0,
+        "runs": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "reversedHeading": {
+        "mean": 100.0,
+        "std": 0.0,
+        "runs": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "suddenConstantSpeed": {
+        "mean": 78.6,
+        "std": 1.8000000000000043,
+        "runs": [
+          80.4,
+          76.8,
+          78.6,
+          76.8,
+          80.4
+        ]
+      },
+      "suddenStop": {
+        "mean": 82.88000000000001,
+        "std": 6.613017465574998,
+        "runs": [
+          92.2,
+          85.6,
+          80.0,
+          74.4,
+          82.2
+        ]
+      },
+      "timeDelayAttack": {
+        "mean": 6.3,
+        "std": 0.0,
+        "runs": [
+          6.3,
+          6.3,
+          6.3,
+          6.3,
+          6.3
+        ]
+      },
+      "trafficCongestionSybil": {
+        "mean": 49.32000000000001,
+        "std": 17.24404244949542,
+        "runs": [
+          77.7,
+          38.3,
+          43.8,
+          34.4,
+          52.4
+        ]
+      },
+      "zeroSpeedReport": {
+        "mean": 100.0,
+        "std": 0.0,
+        "runs": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "revoked_pct_per_attack": {
+      "accelerationMultiplication": {
+        "mean": 66.66,
+        "std": 3.64184019418755,
+        "runs": [
+          68.8,
+          64.5,
+          69.9,
+          61.3,
+          68.8
+        ]
+      },
+      "constantPositionOffset": {
+        "mean": 49.92,
+        "std": 12.990458036574385,
+        "runs": [
+          67.4,
+          45.3,
+          33.7,
+          45.3,
+          57.9
+        ]
+      },
+      "constantSpeedOffset": {
+        "mean": 70.94,
+        "std": 5.045592135716082,
+        "runs": [
+          72.6,
+          69.5,
+          72.6,
+          63.2,
+          76.8
+        ]
+      },
+      "dataReplay": {
+        "mean": 69.25999999999999,
+        "std": 2.2788154817799513,
+        "runs": [
+          70.5,
+          71.6,
+          66.3,
+          67.4,
+          70.5
+        ]
+      },
+      "dosAttack": {
+        "mean": 91.79999999999998,
+        "std": 1.1640446726822835,
+        "runs": [
+          91.6,
+          91.6,
+          91.6,
+          90.5,
+          93.7
+        ]
+      },
+      "feignedBraking": {
+        "mean": 81.28,
+        "std": 3.1123945765278553,
+        "runs": [
+          82.1,
+          82.1,
+          83.2,
+          75.8,
+          83.2
+        ]
+      },
+      "positionMirroring": {
+        "mean": 22.96,
+        "std": 3.75739271303919,
+        "runs": [
+          26.3,
+          17.9,
+          25.3,
+          20.0,
+          25.3
+        ]
+      },
+      "randomPositionOffset": {
+        "mean": 85.06,
+        "std": 1.3538833036861013,
+        "runs": [
+          83.2,
+          84.2,
+          86.3,
+          85.3,
+          86.3
+        ]
+      },
+      "randomSpeedOffset": {
+        "mean": 90.5,
+        "std": 0.0,
+        "runs": [
+          90.5,
+          90.5,
+          90.5,
+          90.5,
+          90.5
+        ]
+      },
+      "reversedHeading": {
+        "mean": 94.5,
+        "std": 0.4472135954999579,
+        "runs": [
+          94.7,
+          93.7,
+          94.7,
+          94.7,
+          94.7
+        ]
+      },
+      "suddenConstantSpeed": {
+        "mean": 50.72,
+        "std": 2.7298351598585575,
+        "runs": [
+          53.6,
+          50.0,
+          48.2,
+          48.2,
+          53.6
+        ]
+      },
+      "suddenStop": {
+        "mean": 26.439999999999998,
+        "std": 3.9525940849017105,
+        "runs": [
+          33.3,
+          25.6,
+          24.4,
+          23.3,
+          25.6
+        ]
+      },
+      "timeDelayAttack": {
+        "mean": 0.0,
+        "std": 0.0,
+        "runs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "trafficCongestionSybil": {
+        "mean": 0.0,
+        "std": 0.0,
+        "runs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "zeroSpeedReport": {
+        "mean": 88.2,
+        "std": 1.1640446726822835,
+        "runs": [
+          88.4,
+          88.4,
+          86.3,
+          88.4,
+          89.5
+        ]
+      }
+    }
+  },
+  "urban": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "all_test_vehicles": {
+      "detected_pct": {
+        "mean": 88.98,
+        "std": 0.37682887362833495,
+        "runs": [
+          89.4,
+          89.0,
+          88.4,
+          88.9,
+          89.2
+        ]
+      },
+      "revoked_pct": {
+        "mean": 82.6,
+        "std": 0.47434164902525544,
+        "runs": [
+          83.1,
+          82.8,
+          82.0,
+          82.2,
+          82.9
+        ]
+      },
+      "unique_honest_alerted": {
+        "mean": 151.2,
+        "std": 4.764451699828638,
+        "runs": [
+          158,
+          153,
+          150,
+          145,
+          150
+        ]
+      },
+      "unique_honest_revoked": {
+        "mean": 24.2,
+        "std": 2.7748873851023217,
+        "runs": [
+          24,
+          27,
+          22,
+          21,
+          27
+        ]
+      },
+      "median_of_scenario_median_time_to_revoke_s": {
+        "mean": 17.6,
+        "std": 0.22360679774997896,
+        "runs": [
+          17.5,
+          17.5,
+          18.0,
+          17.5,
+          17.5
+        ]
+      },
+      "unique_honest": 1019,
+      "honest_revoked_in_any_run": 32
+    },
+    "unseen_test_vehicles": {
+      "detected_pct": {
+        "mean": 87.16,
+        "std": 0.33615472627942916,
+        "runs": [
+          87.6,
+          87.0,
+          86.7,
+          87.3,
+          87.2
+        ]
+      },
+      "revoked_pct": {
+        "mean": 79.44,
+        "std": 0.4219004621945805,
+        "runs": [
+          79.9,
+          79.6,
+          78.9,
+          79.1,
+          79.7
+        ]
+      },
+      "unique_honest_alerted": {
+        "mean": 71.2,
+        "std": 2.3874672772626644,
+        "runs": [
+          73,
+          74,
+          71,
+          68,
+          70
+        ]
+      },
+      "unique_honest_revoked": {
+        "mean": 13.0,
+        "std": 2.0,
+        "runs": [
+          13,
+          15,
+          11,
+          11,
+          15
+        ]
+      },
+      "median_of_scenario_median_time_to_revoke_s": {
+        "mean": 17.0,
+        "std": 0.0,
+        "runs": [
+          17.0,
+          17.0,
+          17.0,
+          17.0,
+          17.0
+        ]
+      },
+      "unique_honest": 549,
+      "honest_revoked_in_any_run": 18
+    },
+    "all_corrected_labels": {
+      "detected_pct": {
+        "mean": 87.9,
+        "std": 0.4062019202318003,
+        "runs": [
+          88.4,
+          87.9,
+          87.3,
+          87.8,
+          88.1
+        ]
+      },
+      "revoked_pct": {
+        "mean": 80.48,
+        "std": 0.49699094559156526,
+        "runs": [
+          81.0,
+          80.7,
+          79.9,
+          80.0,
+          80.8
+        ]
+      },
+      "unique_honest_alerted": {
+        "mean": 109.2,
+        "std": 5.215361924162119,
+        "runs": [
+          117,
+          111,
+          107,
+          103,
+          108
+        ]
+      },
+      "unique_honest_revoked": {
+        "mean": 13.0,
+        "std": 2.0,
+        "runs": [
+          12,
+          14,
+          11,
+          12,
+          16
+        ]
+      },
+      "median_of_scenario_median_time_to_revoke_s": {
+        "mean": 17.6,
+        "std": 0.22360679774997896,
+        "runs": [
+          17.5,
+          17.5,
+          18.0,
+          17.5,
+          17.5
+        ]
+      },
+      "unique_honest": 1019,
+      "honest_revoked_in_any_run": 17
+    },
+    "unseen_corrected_labels": {
+      "detected_pct": {
+        "mean": 86.24000000000001,
+        "std": 0.32863353450310195,
+        "runs": [
+          86.7,
+          86.1,
+          85.8,
+          86.3,
+          86.3
+        ]
+      },
+      "revoked_pct": {
+        "mean": 77.64000000000001,
+        "std": 0.45607017003965644,
+        "runs": [
+          78.1,
+          77.9,
+          77.1,
+          77.2,
+          77.9
+        ]
+      },
+      "unique_honest_alerted": {
+        "mean": 50.8,
+        "std": 2.16794833886788,
+        "runs": [
+          53,
+          53,
+          50,
+          48,
+          50
+        ]
+      },
+      "unique_honest_revoked": {
+        "mean": 7.4,
+        "std": 1.1401754250991378,
+        "runs": [
+          7,
+          8,
+          6,
+          7,
+          9
+        ]
+      },
+      "median_of_scenario_median_time_to_revoke_s": {
+        "mean": 17.0,
+        "std": 0.0,
+        "runs": [
+          17.0,
+          17.0,
+          17.0,
+          17.0,
+          17.0
+        ]
+      },
+      "unique_honest": 549,
+      "honest_revoked_in_any_run": 10
+    },
+    "fusion": {
+      "rules + ML": {
+        "fusion": {
+          "detected_pct": {
+            "mean": 87.9,
+            "std": 0.4062019202318003,
+            "runs": [
+              88.4,
+              87.9,
+              87.3,
+              87.8,
+              88.1
+            ]
+          },
+          "revoked_pct": {
+            "mean": 80.48,
+            "std": 0.49699094559156526,
+            "runs": [
+              81.0,
+              80.7,
+              79.9,
+              80.0,
+              80.8
+            ]
+          },
+          "unique_honest_alerted": {
+            "mean": 109.2,
+            "std": 5.215361924162119,
+            "runs": [
+              117,
+              111,
+              107,
+              103,
+              108
+            ]
+          },
+          "unique_honest_revoked": {
+            "mean": 13.0,
+            "std": 2.0,
+            "runs": [
+              12,
+              14,
+              11,
+              12,
+              16
+            ]
+          },
+          "median_of_scenario_median_time_to_revoke_s": {
+            "mean": 17.6,
+            "std": 0.22360679774997896,
+            "runs": [
+              17.5,
+              17.5,
+              18.0,
+              17.5,
+              17.5
+            ]
+          },
+          "unique_honest": 1019,
+          "honest_revoked_in_any_run": 17
+        },
+        "strong only": {
+          "detected_pct": {
+            "mean": 85.46000000000001,
+            "std": 0.4722287581247033,
+            "runs": [
+              85.9,
+              85.7,
+              84.9,
+              85.0,
+              85.8
+            ]
+          },
+          "revoked_pct": {
+            "mean": 76.5,
+            "std": 0.47434164902525616,
+            "runs": [
+              77.0,
+              76.7,
+              75.9,
+              76.1,
+              76.8
+            ]
+          },
+          "unique_honest_alerted": {
+            "mean": 47.6,
+            "std": 6.6932802122726045,
+            "runs": [
+              56,
+              51,
+              43,
+              39,
+              49
+            ]
+          },
+          "unique_honest_revoked": {
+            "mean": 0.0,
+            "std": 0.0,
+            "runs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "median_of_scenario_median_time_to_revoke_s": {
+            "mean": 22.0,
+            "std": 0.0,
+            "runs": [
+              22.0,
+              22.0,
+              22.0,
+              22.0,
+              22.0
+            ]
+          },
+          "unique_honest": 1019,
+          "honest_revoked_in_any_run": 0
+        },
+        "no weighting": {
+          "detected_pct": {
+            "mean": 90.11999999999998,
+            "std": 0.3701351104664373,
+            "runs": [
+              90.5,
+              90.2,
+              89.6,
+              89.9,
+              90.4
+            ]
+          },
+          "revoked_pct": {
+            "mean": 81.53999999999999,
+            "std": 0.4827007354458826,
+            "runs": [
+              82.1,
+              81.8,
+              80.9,
+              81.2,
+              81.7
+            ]
+          },
+          "unique_honest_alerted": {
+            "mean": 391.4,
+            "std": 2.701851217221259,
+            "runs": [
+              395,
+              393,
+              391,
+              388,
+              390
+            ]
+          },
+          "unique_honest_revoked": {
+            "mean": 92.8,
+            "std": 1.7888543819998317,
+            "runs": [
+              95,
+              93,
+              91,
+              91,
+              94
+            ]
+          },
+          "median_of_scenario_median_time_to_revoke_s": {
+            "mean": 17.1,
+            "std": 0.22360679774997896,
+            "runs": [
+              17.0,
+              17.0,
+              17.5,
+              17.0,
+              17.0
+            ]
+          },
+          "unique_honest": 1019,
+          "honest_revoked_in_any_run": 99
+        },
+        "no fusion": {
+          "detected_pct": {
+            "mean": 90.11999999999998,
+            "std": 0.3701351104664373,
+            "runs": [
+              90.5,
+              90.2,
+              89.6,
+              89.9,
+              90.4
+            ]
+          },
+          "revoked_pct": {
+            "mean": 86.67999999999999,
+            "std": 0.3898717737923597,
+            "runs": [
+              87.1,
+              86.8,
+              86.1,
+              86.5,
+              86.9
+            ]
+          },
+          "unique_honest_alerted": {
+            "mean": 391.4,
+            "std": 2.701851217221259,
+            "runs": [
+              395,
+              393,
+              391,
+              388,
+              390
+            ]
+          },
+          "unique_honest_revoked": {
+            "mean": 161.6,
+            "std": 1.816590212458495,
+            "runs": [
+              164,
+              161,
+              160,
+              160,
+              163
+            ]
+          },
+          "median_of_scenario_median_time_to_revoke_s": {
+            "mean": 4.5,
+            "std": 0.0,
+            "runs": [
+              4.5,
+              4.5,
+              4.5,
+              4.5,
+              4.5
+            ]
+          },
+          "unique_honest": 1019,
+          "honest_revoked_in_any_run": 167
+        }
+      },
+      "rules only": {
+        "fusion": {
+          "detected_pct": {
+            "mean": 67.8,
+            "std": 0.0,
+            "runs": [
+              67.8,
+              67.8,
+              67.8,
+              67.8,
+              67.8
+            ]
+          },
+          "revoked_pct": {
+            "mean": 51.5,
+            "std": 0.0,
+            "runs": [
+              51.5,
+              51.5,
+              51.5,
+              51.5,
+              51.5
+            ]
+          },
+          "unique_honest_alerted": {
+            "mean": 75.0,
+            "std": 0.0,
+            "runs": [
+              75,
+              75,
+              75,
+              75,
+              75
+            ]
+          },
+          "unique_honest_revoked": {
+            "mean": 4.0,
+            "std": 0.0,
+            "runs": [
+              4,
+              4,
+              4,
+              4,
+              4
+            ]
+          },
+          "median_of_scenario_median_time_to_revoke_s": {
+            "mean": 29.0,
+            "std": 0.0,
+            "runs": [
+              29.0,
+              29.0,
+              29.0,
+              29.0,
+              29.0
+            ]
+          },
+          "unique_honest": 1019,
+          "honest_revoked_in_any_run": 4
+        },
+        "strong only": {
+          "detected_pct": {
+            "mean": 5.5,
+            "std": 0.0,
+            "runs": [
+              5.5,
+              5.5,
+              5.5,
+              5.5,
+              5.5
+            ]
+          },
+          "revoked_pct": {
+            "mean": 2.1,
+            "std": 0.0,
+            "runs": [
+              2.1,
+              2.1,
+              2.1,
+              2.1,
+              2.1
+            ]
+          },
+          "unique_honest_alerted": {
+            "mean": 0.0,
+            "std": 0.0,
+            "runs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "unique_honest_revoked": {
+            "mean": 0.0,
+            "std": 0.0,
+            "runs": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "median_of_scenario_median_time_to_revoke_s": {
+            "mean": 72.0,
+            "std": 0.0,
+            "runs": [
+              72.0,
+              72.0,
+              72.0,
+              72.0,
+              72.0
+            ]
+          },
+          "unique_honest": 1019,
+          "honest_revoked_in_any_run": 0
+        },
+        "no weighting": {
+          "detected_pct": {
+            "mean": 79.6,
+            "std": 0.0,
+            "runs": [
+              79.6,
+              79.6,
+              79.6,
+              79.6,
+              79.6
+            ]
+          },
+          "revoked_pct": {
+            "mean": 57.1,
+            "std": 0.0,
+            "runs": [
+              57.1,
+              57.1,
+              57.1,
+              57.1,
+              57.1
+            ]
+          },
+          "unique_honest_alerted": {
+            "mean": 375.0,
+            "std": 0.0,
+            "runs": [
+              375,
+              375,
+              375,
+              375,
+              375
+            ]
+          },
+          "unique_honest_revoked": {
+            "mean": 78.0,
+            "std": 0.0,
+            "runs": [
+              78,
+              78,
+              78,
+              78,
+              78
+            ]
+          },
+          "median_of_scenario_median_time_to_revoke_s": {
+            "mean": 25.5,
+            "std": 0.0,
+            "runs": [
+              25.5,
+              25.5,
+              25.5,
+              25.5,
+              25.5
+            ]
+          },
+          "unique_honest": 1019,
+          "honest_revoked_in_any_run": 78
+        },
+        "no fusion": {
+          "detected_pct": {
+            "mean": 79.6,
+            "std": 0.0,
+            "runs": [
+              79.6,
+              79.6,
+              79.6,
+              79.6,
+              79.6
+            ]
+          },
+          "revoked_pct": {
+            "mean": 65.9,
+            "std": 0.0,
+            "runs": [
+              65.9,
+              65.9,
+              65.9,
+              65.9,
+              65.9
+            ]
+          },
+          "unique_honest_alerted": {
+            "mean": 375.0,
+            "std": 0.0,
+            "runs": [
+              375,
+              375,
+              375,
+              375,
+              375
+            ]
+          },
+          "unique_honest_revoked": {
+            "mean": 148.0,
+            "std": 0.0,
+            "runs": [
+              148,
+              148,
+              148,
+              148,
+              148
+            ]
+          },
+          "median_of_scenario_median_time_to_revoke_s": {
+            "mean": 11.0,
+            "std": 0.0,
+            "runs": [
+              11.0,
+              11.0,
+              11.0,
+              11.0,
+              11.0
+            ]
+          },
+          "unique_honest": 1019,
+          "honest_revoked_in_any_run": 148
+        }
+      }
+    },
+    "detected_pct_per_attack": {
+      "accelerationMultiplication": {
+        "mean": 99.9,
+        "std": 0.22360679774997896,
+        "runs": [
+          100.0,
+          100.0,
+          99.5,
+          100.0,
+          100.0
+        ]
+      },
+      "constantPositionOffset": {
+        "mean": 60.2,
+        "std": 4.950252518811539,
+        "runs": [
+          67.0,
+          59.1,
+          53.7,
+          58.6,
+          62.6
+        ]
+      },
+      "constantSpeedOffset": {
+        "mean": 99.5,
+        "std": 0.0,
+        "runs": [
+          99.5,
+          99.5,
+          99.5,
+          99.5,
+          99.5
+        ]
+      },
+      "dataReplay": {
+        "mean": 99.5,
+        "std": 0.0,
+        "runs": [
+          99.5,
+          99.5,
+          99.5,
+          99.5,
+          99.5
+        ]
+      },
+      "dosAttack": {
+        "mean": 100.0,
+        "std": 0.0,
+        "runs": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "feignedBraking": {
+        "mean": 99.5,
+        "std": 0.0,
+        "runs": [
+          99.5,
+          99.5,
+          99.5,
+          99.5,
+          99.5
+        ]
+      },
+      "positionMirroring": {
+        "mean": 96.1,
+        "std": 0.0,
+        "runs": [
+          96.1,
+          96.1,
+          96.1,
+          96.1,
+          96.1
+        ]
+      },
+      "randomPositionOffset": {
+        "mean": 100.0,
+        "std": 0.0,
+        "runs": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "randomSpeedOffset": {
+        "mean": 100.0,
+        "std": 0.0,
+        "runs": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "reversedHeading": {
+        "mean": 100.0,
+        "std": 0.0,
+        "runs": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ]
+      },
+      "suddenConstantSpeed": {
+        "mean": 65.72,
+        "std": 1.2853015210447702,
+        "runs": [
+          66.7,
+          66.7,
+          63.6,
+          66.1,
+          65.5
+        ]
+      },
+      "suddenStop": {
+        "mean": 99.08,
+        "std": 0.6942621983083889,
+        "runs": [
+          97.9,
+          99.5,
+          99.5,
+          99.0,
+          99.5
+        ]
+      },
+      "timeDelayAttack": {
+        "mean": 7.3,
+        "std": 0.22360679774997896,
+        "runs": [
+          7.4,
+          7.4,
+          7.4,
+          6.9,
+          7.4
+        ]
+      },
+      "trafficCongestionSybil": {
+        "mean": 98.74,
+        "std": 0.15165750888103646,
+        "runs": [
+          98.9,
+          98.9,
+          98.6,
+          98.6,
+          98.7
+        ]
+      },
+      "zeroSpeedReport": {
+        "mean": 100.0,
+        "std": 0.0,
+        "runs": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ]
+      }
+    },
+    "revoked_pct_per_attack": {
+      "accelerationMultiplication": {
+        "mean": 96.1,
+        "std": 0.0,
+        "runs": [
+          96.1,
+          96.1,
+          96.1,
+          96.1,
+          96.1
+        ]
+      },
+      "constantPositionOffset": {
+        "mean": 35.18,
+        "std": 4.512981276274032,
+        "runs": [
+          39.9,
+          36.5,
+          29.1,
+          32.0,
+          38.4
+        ]
+      },
+      "constantSpeedOffset": {
+        "mean": 96.6,
+        "std": 0.0,
+        "runs": [
+          96.6,
+          96.6,
+          96.6,
+          96.6,
+          96.6
+        ]
+      },
+      "dataReplay": {
+        "mean": 96.1,
+        "std": 0.0,
+        "runs": [
+          96.1,
+          96.1,
+          96.1,
+          96.1,
+          96.1
+        ]
+      },
+      "dosAttack": {
+        "mean": 97.0,
+        "std": 0.0,
+        "runs": [
+          97.0,
+          97.0,
+          97.0,
+          97.0,
+          97.0
+        ]
+      },
+      "feignedBraking": {
+        "mean": 96.75999999999999,
+        "std": 0.21908902300206956,
+        "runs": [
+          97.0,
+          96.6,
+          96.6,
+          96.6,
+          97.0
+        ]
+      },
+      "positionMirroring": {
+        "mean": 88.0,
+        "std": 1.2549900398011131,
+        "runs": [
+          88.2,
+          89.7,
+          87.7,
+          86.2,
+          88.2
+        ]
+      },
+      "randomPositionOffset": {
+        "mean": 96.6,
+        "std": 0.0,
+        "runs": [
+          96.6,
+          96.6,
+          96.6,
+          96.6,
+          96.6
+        ]
+      },
+      "randomSpeedOffset": {
+        "mean": 95.1,
+        "std": 0.0,
+        "runs": [
+          95.1,
+          95.1,
+          95.1,
+          95.1,
+          95.1
+        ]
+      },
+      "reversedHeading": {
+        "mean": 98.5,
+        "std": 0.0,
+        "runs": [
+          98.5,
+          98.5,
+          98.5,
+          98.5,
+          98.5
+        ]
+      },
+      "suddenConstantSpeed": {
+        "mean": 33.44,
+        "std": 1.645600194457935,
+        "runs": [
+          35.8,
+          34.5,
+          32.1,
+          32.1,
+          32.7
+        ]
+      },
+      "suddenStop": {
+        "mean": 90.3,
+        "std": 0.5477225575051661,
+        "runs": [
+          90.2,
+          90.2,
+          90.2,
+          89.7,
+          91.2
+        ]
+      },
+      "timeDelayAttack": {
+        "mean": 0.5,
+        "std": 0.0,
+        "runs": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "trafficCongestionSybil": {
+        "mean": 0.0,
+        "std": 0.0,
+        "runs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "zeroSpeedReport": {
+        "mean": 98.0,
+        "std": 0.0,
+        "runs": [
+          98.0,
+          98.0,
+          98.0,
+          98.0,
+          98.0
+        ]
+      }
+    }
+  }
+}

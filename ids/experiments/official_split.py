@@ -229,8 +229,8 @@ class Detector:
     each window up by its bytes and falls back to the model if it is not there."""
     name = "xgboost"
 
-    def __init__(self, data: str, scenario: str, m: str, model_data: str):
-        self.booster, self.threshold = load_model(model_data, m, threads=1)
+    def __init__(self, data: str, scenario: str, m: str, model_data: str, seed: int = 0):
+        self.booster, self.threshold = load_model(model_data, m, threads=1, seed=seed)
         X = np.load(work(data, "features", f"{m}_Test_{scenario}.npz"))["X"]
         self.scores = {x.tobytes(): float(p) for x, p in zip(X, self.booster.inplace_predict(X))}
         self.road_map = OthersMap(data, "Test") if m == "others" else None

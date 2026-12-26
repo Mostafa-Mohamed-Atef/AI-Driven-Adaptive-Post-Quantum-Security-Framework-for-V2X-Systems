@@ -14,7 +14,7 @@
 
 **If you already copied text or numbers from an earlier version of this file, replace A1, A2, A3, A5, A6, A7, A9, A11, A12 and A13.** A17 (order of the tables) is new. A8, A10, A15 and A16 keep their numbers. In A14, only the notes on the discussion and conclusion changed.
 
-**What changed on 26 Dec 2026.** The main results (A12, A13) were rerun with a road map from separate traffic and with thresholds calibrated for urban traffic. They are lower than before and replace all earlier official-partition numbers.
+**What changed on 26 Dec 2026.** The main results (A12, A13) were rerun with a road map from separate traffic and with thresholds calibrated for urban traffic. They are lower than before and replace all earlier official-partition numbers. Later the same day, the complete pipeline and the fusion comparison were repeated with all five trained models, and the means replaced the single run. **If you copied A2, A5, A11, A12 or A13 before this, copy them again.**
 
 **Earlier changes.** The experiments behind Tables II–V were rerun with separate road maps and without double-counted broadcasts. On 25 Dec 2026 the `position_overlap` check was corrected (A5), and the live system was extended to message rates up to 10 Hz and dense traffic (A16).
 
@@ -22,14 +22,14 @@
 
 ### The findings that matter most
 
-1. The headline 91.3 % includes Sybil ghosts and a road map built partly from test vehicles. Without both, on the official test partitions, the classifier detects **75.5 ± 3.2 %** of attackers on the highway at a **0.6 ± 0.1 %** false-alarm rate, and **87.9 ± 0.4 %** in the city at **1.9 ± 0.3 %** (A12). With the physics rules, the complete pipeline detects 86.4 % and 88.4 %. On our own five splits the classifier detects 85.3 ± 2.4 % at 2.0 ± 1.5 % (A8).
-2. **"No honest vehicle is revoked" is no longer true.** On the official test partitions, none of the 476 honest highway vehicles but **12 of 1,019 honest city vehicles** are revoked (A12). On our own test split it is 1 of 97 (A8).
+1. The headline 91.3 % includes Sybil ghosts and a road map built partly from test vehicles. Without both, on the official test partitions, the classifier detects **75.5 ± 3.2 %** of attackers on the highway at a **0.6 ± 0.1 %** false-alarm rate, and **87.9 ± 0.4 %** in the city at **1.9 ± 0.3 %** (A12). With the physics rules, the complete pipeline detects 84.1 ± 1.6 % and 87.9 ± 0.4 %. On our own five splits the classifier detects 85.3 ± 2.4 % at 2.0 ± 1.5 % (A8).
+2. **"No honest vehicle is revoked" is no longer true.** On the official test partitions, **at most 1 of 476 honest highway vehicles and on average 13 of 1,019 honest city vehicles** are revoked (A12). On our own test split it is 1 of 97 (A8).
 3. **The road map does less than the paper says.** It exposes constant position offsets, and on the highway it lowers false alarms, but it does not raise the overall highway detection rate (A8, A12).
 4. The dataset labelling error is real but **smaller than the paper says**: 665 messages, not 1,285 (A7). The reviewer did not raise this.
 5. VeReMi NextGen has **15** attack types and the paper evaluates 14. The missing one, `constantSpeedOffset`, is now included in the official-partition results (A12).
 6. "In a containerised prototype all 14 attacks…" is not accurate. The runs in Table VI use **local processes**; only `suddenStop` was run in Docker, with an earlier detector. The new Table VI covers all 15 VeReMi attack types plus forgery, six runs each: 88 of 90 insider runs are revoked. The two misses are position mirroring in the innermost lane (A10).
 7. The adaptive threshold **did fall** below its trained value in one of our own runs, so "never more aggressive" is wrong (A5).
-8. **Fusion is what keeps honest vehicles safe.** With the same evidence but no fusion, 33 of 476 honest highway vehicles and 164 of 1,019 honest city vehicles are revoked, instead of 0 and 12 (A13).
+8. **Fusion is what keeps honest vehicles safe.** With the same evidence but no fusion, about 31 of 476 honest highway vehicles and 162 of 1,019 honest city vehicles are revoked, instead of at most 1 and 13 (A13).
 9. **Our detector is far ahead of the published one** (CaTch) on the same messages: F1 0.80 against 0.46 on the highway and 0.92 against 0.49 in the city (A13). The exception is urban constant position offsets, where CaTch is better.
 10. **Not all dataset pitfalls inflate results**, as the paper claims. Two do; the other two make the detector worse (A13).
 11. **The threshold can be poisoned.** Attackers that stay just below it push it to its upper limit. The harm is small: 497 instead of 507 of 522 ordinary attackers are revoked, and no honest vehicle (A14). "Was not steered by any poisoning attack" must go.
@@ -39,8 +39,8 @@
 15. **The old system revoked honest vehicles above 2 messages per second and in dense traffic. This is fixed** (A16): 6 instead of 1,431 of 2,570 honest vehicles are revoked on the same new simulated traffic, with the same 284 of 291 attackers.
 16. **"Median time to revocation 5.5 s" on VeReMi is wrong; it is 12.0 s** (A8). The evaluation measured to the first evidence instead of the report. No count changes.
 17. **An attacker could get an honest vehicle revoked by claiming a position beside it. This is fixed** (A10): in simulated time-delay and replay attacks, 0 instead of 47 of 1,719 honest vehicles are revoked. An attacker that deliberately follows one victim has not been tested.
-18. **Calibrating the thresholds for urban traffic did not solve the false revocations:** 12 instead of 14 honest city vehicles are revoked (A12). Do not present it as an improvement.
-19. **On the highway the classifier varies between training runs**, above all for Sybil identities (49 ± 17 % detected). The pipeline results use the first training run, which is the best of the five (A12).
+18. **Calibrating the thresholds for urban traffic did not solve the false revocations:** 12 instead of 14 honest city vehicles are revoked in the same training run (A12). Do not present it as an improvement.
+19. **On the highway the classifier varies between training runs**, above all for Sybil identities (49 ± 17 % detected). The complete pipeline is therefore now also reported as the mean of five training runs (A12).
 20. **Radio capacity is a tighter limit than processing.** 200 vehicles at 10 messages per second need about 21 Mbit/s with our message sizes (A5).
 21. **Two road-side units that hear the same message would revoke after one event** under the current rule. This must be solved before several units are used (A5).
 
@@ -83,7 +83,7 @@ Menoufia University, Menouf, Menoufia, 32951, Egypt\\
 
 ## A2. Abstract (lines 59–86)
 
-Replace the whole abstract. It has about 230 words (limit 250). It gives the false alarms of the full pipeline and the load limit, as the second review asks.
+Replace the whole abstract. It has about 240 words (limit 250). It gives the false alarms of the full pipeline and the load limit, as the second review asks.
 
 ```latex
 \begin{abstract}
@@ -96,10 +96,11 @@ gradient-boosted classifier produce explainable evidence, a fusion stage
 combines it into alerts, and the Misbehavior Authority revokes a certificate
 only on repeated reports. All evaluation data are simulated. On the predefined
 low-density test partitions of VeReMi NextGen, with a road map from separate
-traffic, the full pipeline detects 86.4\,\% of the non-Sybil attackers on the
-highway and 88.4\,\% in urban traffic, and revokes 66.4\,\% and 81.0\,\%. Over
-16 replays of the same traffic, it falsely alerts on 35 of 476 honest highway
-vehicles and 117 of 1{,}019 urban ones, and revokes none and 12 of them.
+traffic, the full pipeline detects 84.1\,\% of the non-Sybil attackers on the
+highway and 87.9\,\% in urban traffic, and revokes 64.0\,\% and 80.5\,\% (means of
+five training runs). Over 16 replays of the same traffic, it falsely alerts on
+34 of 476 honest highway vehicles and 109 of 1{,}019 urban ones, and revokes at
+most one and on average 13 of them.
 Constant message delays remain undetected. In a prototype built on a published
 SCMS implementation, 88 of 90 live insider runs lead to revocation, usually
 10--12\,s after the attack starts. On one laptop, one detector process handles
@@ -431,7 +432,7 @@ the MA must authenticate the reporters (Sec.~\ref{sec:threat}). We leave the
 implementation and evaluation of several RSUs to future work.
 ```
 
-**Why the second point matters.** If two units saw all the same traffic and both reported, every honest vehicle that is alerted at least once could be revoked: up to 35 of 476 on the highway instead of 0, and up to 117 of 1,019 in the city instead of 12 (A12). Do not present the two-reporter condition as a pure gain in safety.
+**Why the second point matters.** If two units saw all the same traffic and both reported, every honest vehicle that is alerted at least once could be revoked: about 34 of 476 on the highway instead of at most 1, and about 109 of 1,019 in the city instead of 13 (A12). Do not present the two-reporter condition as a pure gain in safety.
 
 ## A6. Threat model and data description (Sections III and VI)
 
@@ -1250,8 +1251,8 @@ attackers to protect honest vehicles. This trade-off depends on traffic: urban
 traffic, with intersections and lane changes, still produces false revocations,
 and thresholds calibrated on urban training data hardly reduced them. Better
 checks for turning vehicles are more promising than further tuning. An operator
-who cannot accept any false revocation can require strong evidence, at the cost
-shown in Table~\ref{tab:fusion}.
+who wants fewer false revocations in urban traffic can require strong evidence, at
+the cost shown in Table~\ref{tab:fusion}.
 
 \textbf{Dependence on the road map.} The map must come from earlier traffic on
 the same road. The classifier relies on it, and where the map is incomplete its
@@ -1279,7 +1280,8 @@ simulated, and the deployed model is trained on the simulator in which it is
 tested. We therefore base the detection claims on VeReMi NextGen and use the
 simulator only for integration, timing, load and adaptation. The dataset
 scenarios have low density and 1\,Hz messages; dense VeReMi traffic remains to be
-evaluated. The pipeline results come from one trained model per scenario.
+evaluated. The baseline comparison and the threshold and transfer tests use one
+trained model per scenario.
 
 \textbf{Credentials.} The Dilithium2 key of a DENM travels with the message and
 is not bound to the pseudonym certificate, so its signature proves integrity but
@@ -1299,8 +1301,9 @@ Signatures authenticate the sender of a V2X message; they cannot make its
 content truthful. We presented a detection system for an SCMS that combines
 certificate, physics and machine-learning evidence and leaves revocation to the
 MA. On the predefined low-density test partitions of VeReMi NextGen, it revokes
-66.4\,\% of the non-Sybil attackers on the highway and 81.0\,\% in urban traffic.
-It revokes none of 476 honest highway vehicles and 12 of 1{,}019 urban ones.
+64.0\,\% of the non-Sybil attackers on the highway and 80.5\,\% in urban traffic,
+averaged over five training runs. It revokes at most one of 476 honest highway
+vehicles and on average 13 of 1{,}019 urban ones.
 Evidence fusion is what keeps these numbers low. In the prototype, 88 of 90 live
 insider runs lead to revocation, usually 10--12\,s after the attack starts, and
 one laptop handles 200 vehicles at up to 10\,Hz, but not 400.
@@ -1330,12 +1333,12 @@ These are the main results of Section VII; the older 5-split results (Table II) 
 |---|---|---|
 | Highway, classifier detects / false alarms | 86.4 ± 0.8 % / 1.3 ± 0.4 % | 75.5 ± 3.2 % / 0.6 ± 0.1 % |
 | Urban, classifier detects / false alarms | 90.5 ± 0.2 % / 1.6 ± 0.2 % | 87.9 ± 0.4 % / 1.9 ± 0.3 % |
-| Highway, pipeline revokes / honest vehicles revoked | 70.4 % / 0 | 66.4 % / 0 |
-| Urban, pipeline revokes / honest vehicles revoked | 83.7 % / 10 | 81.0 % / 12 |
+| Highway, pipeline revokes / honest vehicles revoked | 70.4 % / 0 (1 run) | 64.0 ± 2.1 % / 0 or 1 (5 runs) |
+| Urban, pipeline revokes / honest vehicles revoked | 83.7 % / 10 (1 run) | 80.5 ± 0.5 % / 13 (5 runs) |
 
 On the highway, the ranking of vehicles hardly changed (AUC 0.959 against 0.960). The threshold learned from the training data is stricter (0.995 against 0.968 for the first seed), so fewer attackers and fewer honest vehicles are flagged. This table is background for the authors, not for the paper.
 
-Sources: `ids/experiments/results/official_split/separate_map/separate/` (`summary.md` has everything); script `ids/experiments/separate_map.py`.
+Sources: `ids/experiments/results/official_split/separate_map/separate/` (`summary.md`: run 0 and the classifier; `pipeline_seeds.json`: the pipeline over five runs); scripts `ids/experiments/separate_map.py` and `pipeline_seeds.py`.
 
 **Setup to state in Section VI:**
 
@@ -1391,22 +1394,32 @@ With corrected labels, the 5-seed averages are:
 | Urban, all | 85.4 ± 0.5 % | 1.9 ± 0.3 % |
 | Urban, unseen vehicles | 84.0 ± 0.4 % | 2.1 ± 0.3 % |
 
-**Complete pipeline (1 run, Sybil excluded)** (label `tab:pipeline`). Urban rows use the urban thresholds unless stated:
+**Complete pipeline (5 training runs, Sybil excluded)** (label `tab:pipeline`). Mean ± standard deviation over the runs; brackets give the lowest and highest run. Urban rows use the urban thresholds:
 
-| Test | Labels | Detected (95 % CI) | Revoked (95 % CI) | Honest vehicles alerted | Honest vehicles revoked |
+| Test | Labels | Detected | Revoked | Honest vehicles alerted | Honest vehicles revoked |
 |---|---|---|---|---|---|
-| Highway | official | 86.5 % (84.7–88.3) | 66.7 % (63.4–69.8) | 50/476 | 11/476 |
-| Highway | corrected | **86.4 %** (84.5–88.2) | **66.4 %** (63.3–69.4) | 35/476 | **0/476** (CI 0–0.8 %) |
-| Highway, unseen vehicles | corrected | 87.7 % (85.0–90.2) | 70.0 % (66.0–74.0) | 29/209 | 0/209 |
-| Highway, rules only | corrected | 67.1 % (64.6–69.5) | 40.6 % (37.4–43.6) | 31/476 | 0/476 |
-| Urban | official | 89.4 % (88.3–90.5) | 83.1 % (81.5–84.6) | 158/1,019 | 24/1,019 |
-| Urban | corrected | **88.4 %** (87.2–89.5) | **81.0 %** (79.4–82.6) | 117/1,019 | **12/1,019** (1.2 %, CI 0.6–2.0 %) |
-| Urban, unseen vehicles | corrected | 86.7 % (85.1–88.4) | 78.1 % (75.9–80.5) | 53/549 | 7/549 |
-| Urban, rules only | corrected | 67.8 % (66.0–69.4) | 51.5 % (49.6–53.4) | 75/1,019 | 4/1,019 |
-| Urban, highway thresholds | corrected | 88.5 % (87.4–89.7) | 81.1 % (79.5–82.6) | 119/1,019 | 14/1,019 |
-| Urban, highway model and thresholds | corrected | 89.8 % (88.7–90.9) | 80.1 % (78.4–81.8) | 158/1,019 | 36/1,019 |
+| Highway | official | 84.2 ± 1.6 % | 64.2 ± 2.2 % | 49 (48–50) of 476 | 11 (every run) of 476 |
+| Highway | corrected | **84.1 ± 1.6 %** | **64.0 ± 2.1 %** | 34 (33–35) of 476 | **0.6** (0–1) of 476 |
+| Highway, unseen vehicles | corrected | 84.5 ± 2.1 % | 67.6 ± 2.5 % | 28 (27–29) of 209 | 0.6 (0–1) of 209 |
+| Highway, rules only (no training) | corrected | 67.1 % | 40.6 % | 31 of 476 | 0 of 476 |
+| Urban | official | 89.0 ± 0.4 % | 82.6 ± 0.5 % | 151 (145–158) of 1,019 | 24 (21–27) of 1,019 |
+| Urban | corrected | **87.9 ± 0.4 %** | **80.5 ± 0.5 %** | 109 (103–117) of 1,019 | **13** (11–16) of 1,019 |
+| Urban, unseen vehicles | corrected | 86.2 ± 0.3 % | 77.6 ± 0.5 % | 51 (48–53) of 549 | 7 (6–9) of 549 |
+| Urban, rules only (no training) | corrected | 67.8 % | 51.5 % | 75 of 1,019 | 4 of 1,019 |
 
-"Honest vehicles" counts a vehicle if it is alerted or revoked in at least one of the 16 files. **State in the caption that the pipeline uses training seed 0.** On the highway this seed is the best of the five: its classifier detects 80.0 %, against 75.5 % on average (range 71.7–80.0 %). The highway pipeline results are therefore probably somewhat optimistic. We always used seed 0 and did not pick it for this reason. In the city, seed 0 is also the highest, but only slightly (88.3 % against 87.9 %). The median time to revocation is 17.0 s and 17.5 s.
+**Two comparisons were run with training run 0 only** (corrected labels). Compare them with run 0 of the main system, not with the mean:
+
+| Urban, run 0 | Detected | Revoked | Honest vehicles alerted | Honest vehicles revoked |
+|---|---|---|---|---|
+| Main system | 88.4 % | 81.0 % | 117/1,019 | 12/1,019 |
+| Highway thresholds | 88.5 % | 81.1 % | 119/1,019 | 14/1,019 |
+| Highway model and thresholds | 89.8 % | 80.1 % | 158/1,019 | 36/1,019 |
+
+"Honest vehicles" counts a vehicle if it is alerted or revoked in at least one of the 16 files. Every run used the same messages, road map and thresholds; only the trained classifier differs. The earlier version of this section used run 0 only, which is the best of the five for attackers (highway: 86.4 % detected and 66.4 % revoked). The means replace it.
+
+- **Uncertainty from the choice of vehicles is larger than from training.** In the single runs, the 95 % intervals for revocation lie between 58.3 and 69.4 % on the highway and between 78.3 and 82.6 % in the city.
+- **The same vehicles are revoked again and again.** On the highway it is one vehicle, in three of the five runs. In the city, 11 vehicles are revoked in every run and 17 in at least one.
+- The median time to revocation is 17.0 s on the highway and 17.6 s in the city.
 
 "Corrected" counts the `suddenConstantSpeed` vehicles that changed their speed by more than 1 m/s but are never labelled as attackers (22 on the highway, 86 in the city).
 
@@ -1414,21 +1427,23 @@ With corrected labels, the 5-seed averages are:
 
 | Attack | Highway | Urban |
 |---|---|---|
-| accelerationMultiplication | 92.5 / 68.8 % | 100 / 96.1 % |
-| constantPositionOffset | 92.6 / 67.4 % | 67.0 / 39.9 % |
-| constantSpeedOffset | 97.9 / 72.6 % | 99.5 / 96.6 % |
-| dataReplay | 97.9 / 70.5 % | 99.5 / 96.1 % |
-| dosAttack | 100 / 91.6 % | 100 / 97.0 % |
-| feignedBraking | 97.9 / 82.1 % | 99.5 / 97.0 % |
-| positionMirroring | 49.5 / 26.3 % | 96.1 / 88.2 % |
-| randomPositionOffset | 100 / 83.2 % | 100 / 96.6 % |
+| accelerationMultiplication | 87.3 / 66.7 % | 99.9 / 96.1 % |
+| constantPositionOffset | 82.3 / 49.9 % | 60.2 / 35.2 % |
+| constantSpeedOffset | 97.7 / 70.9 % | 99.5 / 96.6 % |
+| dataReplay | 97.9 / 69.3 % | 99.5 / 96.1 % |
+| dosAttack | 100 / 91.8 % | 100 / 97.0 % |
+| feignedBraking | 96.6 / 81.3 % | 99.5 / 96.8 % |
+| positionMirroring | 45.5 / 23.0 % | 96.1 / 88.0 % |
+| randomPositionOffset | 100 / 85.1 % | 100 / 96.6 % |
 | randomSpeedOffset | 100 / 90.5 % | 100 / 95.1 % |
-| reversedHeading | 100 / 94.7 % | 100 / 98.5 % |
-| suddenConstantSpeed | 80.4 / 53.6 % | 66.7 / 35.8 % |
-| suddenStop | 92.2 / 33.3 % | 97.9 / 90.2 % |
-| timeDelayAttack | 6.3 / 0.0 % | 7.4 / 0.5 % |
-| zeroSpeedReport | 100 / 88.4 % | 100 / 98.0 % |
-| Sybil identities (detected only) | 77.7 % | 98.9 % |
+| reversedHeading | 100 / 94.5 % | 100 / 98.5 % |
+| suddenConstantSpeed | 78.6 / 50.7 % | 65.7 / 33.4 % |
+| suddenStop | 82.9 / 26.4 % | 99.1 / 90.3 % |
+| timeDelayAttack | 6.3 / 0.0 % | 7.3 / 0.5 % |
+| zeroSpeedReport | 100 / 88.2 % | 100 / 98.0 % |
+| Sybil identities (detected only) | 49.3 ± 17.2 % | 98.7 ± 0.2 % |
+
+Means of five training runs. On the highway, constant position offsets vary most between runs (72.6–92.6 % detected, 33.7–67.4 % revoked).
 
 **Text for Section VII** (first results, before Table II):
 
@@ -1442,23 +1457,25 @@ model raises 3.2\,\% false alarms and the AUC falls from 0.959 to 0.915. Its
 detection of Sybil identities varies strongly between training seeds
 ($49.3\pm17.2$\,\%), whereas the urban model detects almost all of them.
 
-Table~\ref{tab:pipeline} gives the complete pipeline with the model of the first
-training seed, which on the highway is the best of the five. The physics rules add
-detections that the classifier misses, so the system detects 86.4\,\% on the
-highway and 88.4\,\% in urban traffic, and revokes 66.4\,\% and 81.0\,\%. No
-honest highway vehicle is revoked, but 12 of 1{,}019 urban ones are, five of them
-even in the file without any attack. Calibrating the thresholds on urban traffic
-hardly changes this: with the highway thresholds, 14 are revoked. Training on
-urban traffic matters more, because the highway model causes 36 false
-revocations there. Table~\ref{tab:officialattack} shows that most attacks are
-detected almost completely. The exceptions are constant delays, position
-mirroring on the highway, constant position offsets in urban traffic and sudden
-constant speed.
+Table~\ref{tab:pipeline} gives the complete pipeline, also over five training
+runs. The physics rules add detections that the classifier misses and do not
+depend on training, so the system detects $84.1\pm1.6$\,\% on the highway and
+$87.9\pm0.4$\,\% in urban traffic, and revokes $64.0\pm2.1$\,\% and
+$80.5\pm0.5$\,\%. On the highway, one honest vehicle is revoked in three of the
+five runs and none in the other two. In urban traffic, 13 of 1{,}019 honest
+vehicles are revoked on average (11--16), five to seven of them even in the file
+without any attack. Calibrating the thresholds on urban traffic hardly changes
+this: in the first run, 14 vehicles are revoked with the highway thresholds and
+12 with the urban ones. Training on urban traffic matters more, because the
+highway model causes 36 false revocations there.
+Table~\ref{tab:officialattack} shows that most attacks are detected almost
+completely. The exceptions are constant delays, position mirroring on the
+highway, constant position offsets and sudden constant speed.
 ```
 
 **What the text must also say:**
 
-- **Do not claim that the road map raises detection on the highway.** With the map, the classifier detects about the same share (80.0 % against 80.6 %, seed 0) at far fewer false alarms (0.6 % against 3.2 %). In the city it raises detection from 83.0 % to 88.3 %. Constant position offsets need it on both roads: the classifier finds 1.1 % on the highway and 2.0 % in the city without a map, and 92.6 % and 65.0 % with it.
+- **Do not claim that the road map raises detection on the highway.** With the map, the classifier detects no more attackers (80.0 % in run 0 and 75.5 % on average, against 80.6 %), but at far fewer false alarms (0.6 % against 3.2 %). In the city it raises detection from 83.0 % to 88.3 %. Constant position offsets need it on both roads: the classifier finds 1.1 % on the highway and 2.0 % in the city without a map, and 92.6 % and 65.0 % with it (run 0).
 - **The highway model does not transfer well to the city any more:** 7.6 % false alarms against 2.1 %, and 36 false revocations against 14 at the same thresholds.
 - **High density is not evaluated.** We used only the benign part of the dense 7 AM scenarios, for the maps. State this as a limitation.
 
@@ -1468,44 +1485,44 @@ constant speed.
 
 **Updated on 26 Dec 2026** with the road map from separate traffic and the urban thresholds (A12). The pitfall study at the end was not repeated; see the note there.
 
-Three experiments on the official partitions: the system without fusion, the effect of each dataset pitfall, and a published detector on the same data. Sources: `fusion_<road>.json` and `catch_<road>.json` in `ids/experiments/results/official_split/separate_map/separate/`, and `pitfalls.json` (highway) in `ids/experiments/results/official_split/highway/`.
+Three experiments on the official partitions: the system without fusion, the effect of each dataset pitfall, and a published detector on the same data. Sources: `pipeline_seeds.json` (fusion) and `catch_<road>.json` in `ids/experiments/results/official_split/separate_map/separate/`, and `pitfalls.json` (highway) in `ids/experiments/results/official_split/highway/`.
 
 ### Ablation: evidence fusion
 
-Same traffic, same evidence, same revocation rule at the MA. Only the step that turns evidence into reports differs. Corrected labels, Sybil excluded, 1 run (training seed 0). The first row reproduces A12 vehicle by vehicle.
+Same traffic, same evidence, same revocation rule at the MA. Only the step that turns evidence into reports differs. Corrected labels, Sybil excluded, mean of five training runs (± standard deviation). The first row is the main system of A12. The rules do not depend on training.
 
-| | Highway: attackers revoked (95 % CI) | Highway: honest alerted / revoked, of 476 | Urban: attackers revoked (95 % CI) | Urban: honest alerted / revoked, of 1,019 |
+| | Highway: attackers revoked | Highway: honest alerted / revoked, of 476 | Urban: attackers revoked | Urban: honest alerted / revoked, of 1,019 |
 |---|---|---|---|---|
-| **Fusion (used)** | **66.4 %** (63.3–69.4) | **35 / 0** | **81.0 %** (79.4–82.6) | **117 / 12** |
-| Strong evidence only, nothing combined | 50.9 % (47.3–54.4) | 4 / 0 | 77.0 % (75.0–78.8) | 56 / 0 |
-| No weighting: any single hit raises the alert | 67.1 % (63.9–70.1) | 81 / 11 | 82.1 % (80.5–83.6) | 395 / 95 |
-| No fusion: every hit is a report | 83.8 % (81.8–85.8) | 81 / 33 | 87.1 % (85.9–88.3) | 395 / 164 |
-| Rules only, with fusion | 40.6 % (37.4–43.6) | 31 / 0 | 51.5 % (49.6–53.4) | 75 / 4 |
-| Rules only, no fusion | 63.2 % (60.7–65.8) | 77 / 29 | 65.9 % (64.2–67.6) | 375 / 148 |
+| **Fusion (used)** | 64.0 ± 2.1 % | 34 / 0.6 | 80.5 ± 0.5 % | 109 / 13 |
+| Strong evidence only, nothing combined | 47.2 ± 2.7 % | 3 / 0.6 | 76.5 ± 0.5 % | 48 / 0 |
+| No weighting: any single hit raises the alert | 64.9 ± 1.9 % | 80 / 12 | 81.5 ± 0.5 % | 391 / 93 |
+| No fusion: every hit is a report | 80.6 ± 2.1 % | 80 / 31 | 86.7 ± 0.4 % | 391 / 162 |
+| Rules only, with fusion | 40.6 % | 31 / 0 | 51.5 % | 75 / 4 |
+| Rules only, no fusion | 63.2 % | 77 / 29 | 65.9 % | 375 / 148 |
 
 Add to Section VII, directly after the official-partition results (A12), with the first four rows as a table (label `tab:fusion`):
 
 ```latex
 \textbf{Ablation: evidence fusion.} Table~\ref{tab:fusion} gives the same
-evidence and the same revocation rule to four ways of forming reports. If every
-piece of evidence is reported on its own, the MA revokes more attackers
-(83.8\,\% on the highway and 87.1\,\% in urban traffic), and faster, but also 33
-of 476 and 164 of 1{,}019 honest vehicles, against 0 and 12 with fusion. If one
-weak observation is enough for an alert, revocation of attackers hardly changes
-(67.1\,\% and 82.1\,\%), while 11 and 95 honest vehicles are revoked. The
-weighting therefore prevents false revocations at almost no cost. Combining
-weak evidence also has a price: with strong evidence only, no honest vehicle is
-revoked in either scenario, but 15.5 percentage points fewer attackers are
-revoked on the highway and 4.0 fewer in urban traffic.
+evidence and the same revocation rule to four ways of forming reports, over five
+training runs. If every piece of evidence is reported on its own, the MA revokes
+more attackers (80.6\,\% on the highway and 86.7\,\% in urban traffic), and
+faster, but also about 31 of 476 and 162 of 1{,}019 honest vehicles, against 0.6
+and 13 with fusion. If one weak observation is enough for an alert, revocation
+of attackers hardly changes (64.9\,\% and 81.5\,\%), while 12 and 93 honest
+vehicles are revoked. The weighting therefore prevents false revocations at
+almost no cost. Combining weak evidence also has a price: with strong evidence
+only, no honest urban vehicle is revoked, but 16.8 percentage points fewer
+attackers are revoked on the highway and 4.0 fewer in urban traffic.
 ```
 
-**Be open about the second row.** All 12 false revocations in the city need weak evidence. "Strong evidence only" looks safer there, but it nearly switches off the physics rules (2.6 % of highway attackers detected by the rules alone, instead of 67.1 %), so the system would depend on the classifier. We saw this on the test partition, so we did not change the system because of it.
+**Be open about the second row.** In every run, all false revocations in the city need weak evidence. The single one on the highway does not: it also occurs with strong evidence only. "Strong evidence only" looks safer there, but it nearly switches off the physics rules (2.6 % of highway attackers detected by the rules alone, instead of 67.1 %), so the system would depend on the classifier. We saw this on the test partition, so we did not change the system because of it.
 
 ### A published baseline: CaTch
 
 CaTch (Kamel et al., WCNC 2019) is the detector the dataset authors use in their own paper. We re-implemented their published code and used the parameters they publish for these two scenarios. **The re-implementation reproduces their published results:** for all 30 combinations of road and attack, the F1 score agrees within 0.001, and no count (true or false positives or negatives) differs by more than 5 messages on the highway and 31 in the city.
 
-Both detectors are then scored on the same messages (each broadcast once, 15 attack files, official labels, training seed 0).
+Both detectors are then scored on the same messages (each broadcast once, 15 attack files, official labels). **This comparison uses training run 0 only**, which is the best of the five (highway classifier: 80.0 % against 75.5 % on average). Say so in the caption. The distance to CaTch is much larger than this difference.
 
 | Message level | Highway: F1 | Highway: mean F1 over attacks | Highway: false positives | Urban: F1 | Urban: mean F1 over attacks | Urban: false positives |
 |---|---|---|---|---|---|---|

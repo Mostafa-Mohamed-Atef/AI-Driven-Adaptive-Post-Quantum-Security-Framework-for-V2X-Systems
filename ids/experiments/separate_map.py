@@ -336,8 +336,8 @@ def calibrate(m: str, workers: int) -> dict:
 class MapDetector(o.Detector):
     """official_split.Detector with the separate map."""
 
-    def __init__(self, data: str, scenario: str, m: str, model_data: str):
-        super().__init__(data, scenario, m, model_data)
+    def __init__(self, data: str, scenario: str, m: str, model_data: str, seed: int = 0):
+        super().__init__(data, scenario, m, model_data, seed)
         if m == "separate":
             self.road_map = RoadMap.load(map_path(data))
 
